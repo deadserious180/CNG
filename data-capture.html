@@ -1,0 +1,2402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Application Data Capture | ComplianceNG</title>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --ink:       #0E1A14;
+  --forest:    #0D5C3A;
+  --green:     #1A8C58;
+  --lime:      #C6F135;
+  --lime-dim:  #E8F9A0;
+  --paper:     #F5F3EE;
+  --white:     #FFFFFF;
+  --muted:     #6B7068;
+  --border:    #D8D5CE;
+  --red:       #C0392B;
+
+  --radius:    14px;
+  --radius-sm: 8px;
+  --shadow:    0 2px 12px rgba(14,26,20,.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+h1, h2, h3 { font-family: 'Syne', sans-serif; }
+
+/* ── HEADER ───────────────────────────────────────────── */
+.header {
+  position: sticky; top: 0; z-index: 99;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1.5rem;
+  height: 58px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; color: var(--forest); text-decoration: none; }
+.logo span { color: var(--green); }
+.whatsapp-btn {
+  display: flex; align-items: center; gap: 6px;
+  background: #25D366; color: #fff;
+  border: none; border-radius: 20px;
+  padding: 7px 16px; font-size: 13px; font-weight: 600;
+  cursor: pointer; text-decoration: none; font-family: inherit;
+}
+
+/* ── INNER PAGE SHELL ─────────────────────────────────── */
+.inner-page {
+  max-width: 720px; margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+.back-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 600; color: var(--muted);
+  background: none; border: none; cursor: pointer;
+  font-family: inherit; margin-bottom: 1.75rem;
+  padding: 0;
+}
+.back-btn:hover { color: var(--forest); }
+
+.page-header { margin-bottom: 2rem; }
+.page-eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--green);
+  margin-bottom: .5rem;
+}
+.page-title { font-size: 26px; font-weight: 800; line-height: 1.2; }
+.page-subtitle { font-size: 14px; color: var(--muted); margin-top: .5rem; line-height: 1.6; }
+
+/* ── FORM ELEMENTS ────────────────────────────────────── */
+.form-group { margin-bottom: 1.25rem; }
+.form-group:last-child { margin-bottom: 0; }
+label.field-label {
+  display: block;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: .04em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 7px;
+}
+.field-input, select.field-input, textarea.field-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 15px; color: var(--ink);
+  background: var(--white);
+  font-family: inherit;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+textarea.field-input { resize: vertical; min-height: 80px; }
+.field-input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(26,140,88,.1);
+}
+.field-hint { font-size: 12px; color: var(--muted); margin-top: 5px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } }
+.field-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+@media (max-width: 640px) { .field-row-3 { grid-template-columns: 1fr; } }
+
+.contact-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-divider-title {
+  font-size: 12px; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted);
+  display: flex; align-items: center; gap: 10px;
+  margin: 1.75rem 0 1rem;
+}
+.section-divider-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+.privacy-note {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 1rem; background: var(--paper);
+  border-radius: var(--radius-sm);
+  font-size: 12px; color: var(--muted); line-height: 1.5;
+  margin-top: 1.25rem;
+}
+.disclaimer-note {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: .9rem 1.1rem;
+  background: #FFFBEB;
+  border: 1.5px solid #F5DEA0;
+  border-radius: var(--radius-sm);
+  font-size: 11.5px; color: #6B5410; line-height: 1.55;
+}
+.disclaimer-note .d-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+.disclaimer-note strong { color: #4A3A0A; }
+
+.continue-btn {
+  background: var(--green); color: var(--white);
+  border: none; border-radius: 50px;
+  padding: 12px 28px; font-size: 14px; font-weight: 700;
+  cursor: pointer; font-family: 'Syne', sans-serif;
+  white-space: nowrap; transition: background .15s;
+}
+.continue-btn:hover { background: var(--forest); }
+.continue-btn:disabled { background: var(--border); color: var(--muted); cursor: not-allowed; }
+
+.ghost-btn {
+  background: var(--white); color: var(--forest);
+  border: 1.5px solid var(--green); border-radius: 50px;
+  padding: 9px 18px; font-size: 13px; font-weight: 700;
+  cursor: pointer; font-family: 'Syne', sans-serif;
+  transition: all .15s;
+}
+.ghost-btn:hover { background: #F0FAF4; }
+
+.remove-btn {
+  background: none; border: none; color: var(--red);
+  font-size: 12px; font-weight: 700; cursor: pointer;
+  font-family: inherit; padding: 4px 0;
+}
+.remove-btn:hover { text-decoration: underline; }
+
+.error-msg { font-size: 12px; color: var(--red); margin-top: 5px; display: none; }
+.error-msg.show { display: block; }
+
+/* ── TRUSTEE / OBJECTIVE REPEATER CARDS ───────────────── */
+.repeater-card {
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+.repeater-card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 1.25rem;
+  background: #F0FAF4;
+  border-bottom: 1.5px solid var(--border);
+}
+.repeater-card-title {
+  font-size: 14px; font-weight: 700; color: var(--forest);
+  display: flex; align-items: center; gap: 8px;
+}
+.repeater-card-num {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--forest); color: #fff;
+  font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.repeater-card-body { padding: 1.5rem 1.25rem; }
+
+.subsection-label {
+  font-size: 11px; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--green);
+  margin: 1.25rem 0 .85rem;
+}
+.subsection-label:first-child { margin-top: 0; }
+
+.checkbox-row {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink); font-weight: 500;
+  margin-bottom: 1rem; cursor: pointer; user-select: none;
+}
+.checkbox-row input { width: 16px; height: 16px; accent-color: var(--green); }
+
+.objective-row {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin-bottom: .85rem;
+}
+.objective-row .field-input { flex: 1; }
+.objective-num {
+  width: 30px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: var(--muted);
+  flex-shrink: 0;
+}
+
+.add-row-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: none; border: 1.5px dashed var(--green);
+  border-radius: var(--radius-sm);
+  color: var(--forest); font-size: 13px; font-weight: 700;
+  padding: 10px 16px; cursor: pointer; font-family: inherit;
+  width: 100%; justify-content: center;
+  transition: all .15s;
+}
+.add-row-btn:hover { background: #F0FAF4; }
+
+.min-trustee-note {
+  font-size: 12px; color: var(--muted); margin-top: -.5rem; margin-bottom: 1.25rem;
+}
+
+.file-input-wrap {
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.1rem;
+  background: var(--paper);
+}
+.file-input-wrap input[type="file"] { width: 100%; font-size: 13px; }
+
+/* ── FULL-SCREEN SUCCESS VIEW ─────────────────────────── */
+.success-screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 480px;
+  margin: 4rem auto;
+  padding: 2.5rem 2rem;
+}
+.success-screen.show { display: flex; }
+.success-screen-icon {
+  font-size: 48px;
+  width: 88px; height: 88px;
+  display: flex; align-items: center; justify-content: center;
+  background: #F0FAF4; border: 2px solid #B8E8CB;
+  border-radius: 50%;
+  margin-bottom: 1.5rem;
+}
+.success-screen-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 26px; font-weight: 700; color: var(--ink);
+  margin-bottom: .75rem;
+}
+.success-screen-text {
+  font-size: 15px; line-height: 1.6; color: var(--muted);
+}
+
+/* ── ALREADY SUBMITTED SCREEN ─────────────────────────── */
+.already-card {
+  display: none;
+  background: #FFF9EC; border: 1.5px solid #F0DDA4;
+  border-radius: var(--radius-sm);
+  padding: 1.5rem;
+}
+.already-card.show { display: block; }
+.already-card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px; font-weight: 700; color: var(--ink);
+  margin-bottom: .4rem;
+}
+.already-card-sub {
+  font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-bottom: 1.1rem;
+}
+.already-data-row {
+  display: flex; justify-content: space-between; gap: 1rem;
+  font-size: 14px; padding: 7px 0;
+  border-bottom: 1px dashed var(--border);
+}
+.already-data-row:last-of-type { border-bottom: none; }
+.already-data-row .a-label { color: var(--muted); font-weight: 600; flex-shrink: 0; }
+.already-data-row .a-value { font-weight: 700; color: var(--ink); text-align: right; }
+.already-actions { margin-top: 1.25rem; }
+
+/* ── PREVIEW / REVIEW SCREEN ──────────────────────────── */
+.preview-screen { display: none; }
+.preview-screen.show { display: block; }
+.preview-intro {
+  font-size: 13.5px; color: var(--muted); line-height: 1.5;
+  margin-bottom: 1.25rem;
+}
+.preview-section {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); padding: 1.1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+.preview-section-title {
+  font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--forest); margin-bottom: .7rem;
+}
+.preview-row {
+  display: flex; justify-content: space-between; gap: 1rem;
+  font-size: 14px; padding: 6px 0;
+  border-bottom: 1px dashed var(--border);
+}
+.preview-row:last-of-type { border-bottom: none; }
+.preview-row .p-label { color: var(--muted); font-weight: 600; flex-shrink: 0; }
+.preview-row .p-value { font-weight: 700; color: var(--ink); text-align: right; }
+.preview-trustee-block {
+  padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 14px;
+}
+.preview-trustee-block:last-of-type { border-bottom: none; }
+.preview-trustee-block .pt-name { font-weight: 700; color: var(--ink); }
+.preview-trustee-block .pt-detail { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.preview-objective { font-size: 14px; padding: 5px 0; }
+.confirm-checkbox-row {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: #FFF9EC; border: 1.5px solid #F0DDA4;
+  border-radius: var(--radius-sm); padding: 1rem 1.1rem;
+  margin: 1.25rem 0;
+}
+.confirm-checkbox-row input[type="checkbox"] {
+  margin-top: 3px; width: 17px; height: 17px; flex-shrink: 0; cursor: pointer;
+}
+.confirm-checkbox-row label {
+  font-size: 13.5px; color: var(--ink); font-weight: 600; line-height: 1.5; cursor: pointer;
+}
+.preview-actions { display: flex; gap: .75rem; }
+.preview-actions .ghost-btn { flex: 1; }
+.preview-actions .continue-btn { flex: 2; }
+
+/* ── REFERENCE VERIFICATION ───────────────────────────── */
+.verify-row { display: flex; gap: .6rem; align-items: flex-start; }
+.verify-row .field-input { flex: 1; }
+.verify-btn {
+  background: var(--forest); color: var(--white);
+  border: none; border-radius: var(--radius-sm);
+  padding: 0 20px; height: 46px; font-size: 13px; font-weight: 700;
+  cursor: pointer; font-family: 'Syne', sans-serif;
+  white-space: nowrap; transition: background .15s;
+  flex-shrink: 0;
+}
+.verify-btn:hover { background: #0A4A2E; }
+.verify-btn:disabled { background: var(--border); color: var(--muted); cursor: not-allowed; }
+
+.confirm-card {
+  display: none;
+  margin-top: 1rem;
+  background: #F0FAF4;
+  border: 1.5px solid #B8E8CB;
+  border-radius: var(--radius-sm);
+  padding: 1.1rem 1.25rem;
+}
+.confirm-card.show { display: block; }
+.confirm-card-title {
+  font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--forest); margin-bottom: .75rem;
+}
+.confirm-row {
+  display: flex; justify-content: space-between; gap: 1rem;
+  font-size: 14px; padding: 6px 0;
+  border-bottom: 1px dashed var(--border);
+}
+.confirm-row:last-of-type { border-bottom: none; }
+.confirm-row .c-label { color: var(--muted); font-weight: 600; }
+.confirm-row .c-value { font-weight: 700; color: var(--ink); text-align: right; }
+.confirm-actions { display: flex; gap: .75rem; margin-top: 1rem; }
+.confirm-ack-note { font-size: 11.5px; color: var(--muted); margin-top: .7rem; line-height: 1.5; }
+
+.verified-locked {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  background: #F0FAF4; border: 1.5px solid #B8E8CB;
+  border-radius: var(--radius-sm); padding: .9rem 1.1rem;
+  font-size: 13px; color: var(--forest); font-weight: 600;
+}
+.verified-locked .change-ref-btn {
+  background: none; border: none; color: var(--forest);
+  font-size: 12px; font-weight: 700; text-decoration: underline;
+  cursor: pointer; font-family: inherit; flex-shrink: 0;
+}
+
+/* ── PAYMENT REQUIRED ─────────────────────────────────── */
+.payment-required-card {
+  display: none;
+  background: #FFF9EC; border: 1.5px solid #F0DDA4;
+  border-radius: var(--radius-sm);
+  padding: 1.5rem;
+}
+.payment-required-card.show { display: block; }
+.payment-required-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px; font-weight: 700; color: var(--ink);
+  margin-bottom: .4rem;
+}
+.payment-required-msg {
+  font-size: 13.5px; color: var(--muted); line-height: 1.55; margin-bottom: 1.1rem;
+}
+.payment-required-amount-row {
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+  padding: .9rem 1.1rem; margin-bottom: 1rem;
+}
+.payment-required-amount-row .pr-label { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.payment-required-amount-row .pr-value { font-family: 'Syne', sans-serif; font-size: 19px; font-weight: 800; color: var(--red); }
+.payment-required-pay-btn {
+  width: 100%; padding: 13px; background: var(--forest); color: var(--white);
+  border: none; border-radius: 50px; font-family: 'Syne', sans-serif;
+  font-weight: 700; font-size: 14px; cursor: pointer; transition: background .15s;
+}
+.payment-required-pay-btn:hover { background: var(--green); }
+.payment-required-pay-btn:disabled { background: var(--border); color: var(--muted); cursor: not-allowed; }
+.payment-required-note { font-size: 11.5px; color: var(--muted); margin-top: .75rem; text-align: center; }
+.payment-required-custom-toggle {
+  display: block; text-align: center; font-size: 12.5px; font-weight: 600; color: var(--muted);
+  margin-top: .7rem; cursor: pointer; text-decoration: underline;
+}
+.payment-required-custom-wrap { display: none; margin-top: .7rem; gap: 8px; }
+.payment-required-custom-wrap.show { display: flex; }
+.payment-required-custom-wrap input {
+  flex: 1; padding: 11px 12px; border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+  font-size: 14px; font-family: inherit;
+}
+
+/* ── SERVICE NOT YET SUPPORTED ─────────────────────────── */
+.service-unavailable-card {
+  display: none;
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); padding: 1.5rem; text-align: center;
+}
+.service-unavailable-card.show { display: block; }
+.service-unavailable-icon { font-size: 28px; margin-bottom: .6rem; }
+.service-unavailable-title {
+  font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; margin-bottom: .5rem;
+}
+.service-unavailable-detail { font-size: 13.5px; color: var(--muted); line-height: 1.55; margin-bottom: 1.1rem; }
+
+@media (max-width: 600px) {
+  .contact-card, .repeater-card-body { padding: 1.25rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <a href="index.html" class="logo">Compliance<span>NG</span></a>
+  <a class="whatsapp-btn" href="https://wa.me/2347047381886" target="_blank">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    Chat with us
+  </a>
+</header>
+
+<div class="inner-page">
+
+  <div id="form-view">
+
+  <div class="page-header">
+    <div class="page-eyebrow">NGO Registration (Incorporated Trustees)</div>
+    <h2 class="page-title">A few more details, please</h2>
+    <p class="page-subtitle">To prepare your CAC filing, we need the registered office address, your constitution details, your aims &amp; objectives, and the details of every trustee. This form saves everything straight to your application file.</p>
+  </div>
+
+  <form id="ngo-form" onsubmit="return false;">
+
+    <!-- APPLICATION REFERENCE -->
+    <div class="contact-card" id="reference-card">
+      <div class="form-group" id="reference-input-group">
+        <label class="field-label">Application Reference Number <span style="color:var(--red)">*</span></label>
+        <input class="field-input" type="text" id="inp-reference" placeholder="e.g. CNG-2026-000123" style="margin-bottom:.9rem;">
+
+        <label class="field-label">Email Address Used During Registration <span style="color:var(--red)">*</span></label>
+        <div class="verify-row">
+          <input class="field-input" type="email" id="inp-verify-email" placeholder="you@example.com">
+          <button type="button" class="verify-btn" id="verify-btn" onclick="verifyReference()">Verify</button>
+        </div>
+        <div class="field-hint">Enter both your reference number and the email address you registered with — we'll pull up your details so you can confirm it's you before continuing.</div>
+        <div class="error-msg" id="err-reference">Please enter your application reference number</div>
+        <div class="error-msg" id="err-verify-email">Please enter the email address you registered with</div>
+        <div class="error-msg" id="verify-error">Could not find a matching application.</div>
+      </div>
+
+      <!-- Shown once a matching Airtable record is found -->
+      <div class="confirm-card" id="applicant-confirm-card">
+        <div class="confirm-card-title">Is this you?</div>
+        <div class="confirm-row"><span class="c-label">Name</span><span class="c-value" id="confirm-name">—</span></div>
+        <div class="confirm-row"><span class="c-label">Email</span><span class="c-value" id="confirm-email">—</span></div>
+        <div class="confirm-row"><span class="c-label">Service</span><span class="c-value" id="confirm-service">—</span></div>
+        <div class="confirm-actions">
+          <button type="button" class="continue-btn" id="confirm-applicant-btn" onclick="confirmApplicant()">Yes, that's me — Continue</button>
+          <button type="button" class="ghost-btn" onclick="rejectApplicant()">That's not me</button>
+        </div>
+        <div class="confirm-ack-note">By continuing, you're confirming the service above is what you're about to provide details for.</div>
+      </div>
+
+      <!-- Shown if this reference already has a submitted "Application Additional Details" record -->
+      <div class="already-card" id="already-submitted-card">
+        <div class="already-card-title">You've already submitted these details</div>
+        <div class="already-card-sub">Here's what we have on file for this reference. If anything needs to change, please reach out to us on WhatsApp and our team will help update it — you can't resubmit this form.</div>
+        <div id="already-data-rows"></div>
+        <div class="already-actions">
+          <a class="whatsapp-btn" href="https://wa.me/2347047381886" target="_blank">Chat with us on WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- Shown once we've confirmed it's them, but their payment isn't fully settled yet -->
+      <div class="payment-required-card" id="payment-required-card">
+        <div class="payment-required-title" id="payment-required-title">Payment not yet received</div>
+        <div class="payment-required-msg" id="payment-required-msg">This application hasn't been paid for yet. Please complete payment to continue.</div>
+
+        <div id="payment-required-paybox">
+          <div class="payment-required-amount-row">
+            <span class="pr-label">Amount due</span>
+            <span class="pr-value" id="payment-required-amount">₦0</span>
+          </div>
+          <button type="button" class="payment-required-pay-btn" id="payment-required-pay-btn" onclick="payOutstandingBalance()">
+            🔒 Pay <span id="payment-required-pay-btn-amount">₦0</span> now
+          </button>
+          <span class="payment-required-custom-toggle" id="payment-required-custom-toggle" onclick="togglePaymentCustomAmount()">Prefer to pay in installments instead?</span>
+          <div class="payment-required-custom-wrap" id="payment-required-custom-wrap">
+            <input type="number" id="payment-required-custom-amount" placeholder="Amount in ₦" min="1">
+            <button type="button" class="payment-required-pay-btn" style="width:auto; padding:11px 16px" onclick="payOutstandingBalance(true)">Pay</button>
+          </div>
+          <div class="payment-required-note">Secured by Paystack. Having trouble? <a href="https://wa.me/2347047381886" target="_blank">Message us on WhatsApp</a> instead.</div>
+        </div>
+
+        <div id="payment-required-quotebox" style="display:none;">
+          <a class="whatsapp-btn" href="https://wa.me/2347047381886" target="_blank">Chat with us on WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- Shown once paid, but this application's service doesn't have an online details form yet -->
+      <div class="service-unavailable-card" id="service-unavailable-card">
+        <div class="service-unavailable-icon">🛠️</div>
+        <div class="service-unavailable-title">This form isn't ready for your service yet</div>
+        <div class="service-unavailable-detail" id="service-unavailable-detail">We're still building the online details form for this service. Our team will reach out directly to collect what's needed.</div>
+        <a class="whatsapp-btn" href="https://wa.me/2347047381886" target="_blank">Chat with us on WhatsApp</a>
+      </div>
+
+      <!-- Shown after confirmation, replaces the input -->
+      <div class="verified-locked" id="reference-locked" style="display:none;">
+        <span>✅ Verified: <strong id="locked-ref-text"></strong></span>
+        <button type="button" class="change-ref-btn" onclick="unlockReference()">Change</button>
+      </div>
+    </div>
+
+    <div id="form-sections" style="display:none;">
+
+    <div data-group="ngo_incorporated_trustees">
+
+    <!-- 1. ORGANIZATION NAME -->
+    <div class="section-divider-title">1. Organization Name</div>
+    <div class="contact-card">
+      <div class="form-group">
+        <label class="field-label">Organization Name <span style="color:var(--red)">*</span></label>
+        <input class="field-input" type="text" id="ngo-org-name" placeholder="e.g. Bright Future Foundation">
+        <div class="field-hint" id="ngo-org-name-hint"></div>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label class="field-label">Alternative Organization Name <span style="font-weight:400;text-transform:none;color:#999">(optional — in case your first choice isn't available)</span></label>
+        <input class="field-input" type="text" id="ngo-org-name-alt" placeholder="e.g. Bright Future Initiative">
+      </div>
+    </div>
+
+    <!-- 2. REGISTERED OFFICE ADDRESS -->
+    <div class="section-divider-title">2. Organization Registered Office Address</div>
+    <div class="contact-card">
+      <div class="field-row">
+        <div class="form-group">
+          <label class="field-label">State <span style="color:var(--red)">*</span></label>
+          <select class="field-input" id="inp-office-state"></select>
+        </div>
+        <div class="form-group">
+          <label class="field-label">LGA <span style="color:var(--red)">*</span></label>
+          <input class="field-input" type="text" id="inp-office-lga" placeholder="e.g. Amac">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="form-group">
+          <label class="field-label">City / Town / Village <span style="color:var(--red)">*</span></label>
+          <input class="field-input" type="text" id="inp-office-city" placeholder="e.g. Lugbe">
+        </div>
+        <div class="form-group">
+          <label class="field-label">Post Code (optional)</label>
+          <input class="field-input" type="text" id="inp-office-postcode" placeholder="Enter post code">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="field-label">House Number / Building Name <span style="color:var(--red)">*</span></label>
+          <input class="field-input" type="text" id="inp-office-house" placeholder="e.g. 14">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="field-label">Street Name <span style="color:var(--red)">*</span></label>
+          <input class="field-input" type="text" id="inp-office-street" placeholder="e.g. Minimum Street">
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. CONSTITUTION -->
+    <div class="section-divider-title">3. Constitution</div>
+    <div class="contact-card">
+      <div class="field-row">
+        <div class="form-group">
+          <label class="field-label">Minimum Number of Trustees <span style="color:var(--red)">*</span></label>
+          <input class="field-input" type="number" id="inp-min-trustees" min="2" value="2">
+        </div>
+        <div class="form-group">
+          <label class="field-label">Maximum Number of Trustees <span style="color:var(--red)">*</span></label>
+          <input class="field-input" type="number" id="inp-max-trustees" min="2" placeholder="e.g. 5">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="field-label">Trustee Tenure</label>
+        <input class="field-input" type="text" id="inp-tenure" placeholder="e.g. 3 years, renewable">
+      </div>
+      <div class="form-group">
+        <label class="field-label">Custodian of Common Seal</label>
+        <input class="field-input" type="text" id="inp-custodian-seal" placeholder="e.g. Chairman and Secretary jointly">
+        <div class="field-hint">Who will keep and authorize use of the organization's official seal?</div>
+      </div>
+      <div class="form-group">
+        <label class="field-label">Governing Body</label>
+        <input class="field-input" type="text" id="inp-governing-body" placeholder="e.g. Board of Trustees, meets quarterly">
+      </div>
+      <div class="form-group">
+        <label class="field-label">Application of Funds</label>
+        <textarea class="field-input" id="inp-application-funds" placeholder="Briefly describe how the organization's funds will be applied"></textarea>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label class="field-label">Keeping of Accounts</label>
+        <input class="field-input" type="text" id="inp-keeping-accounts" placeholder="e.g. Financial year ends December; audited annually">
+      </div>
+    </div>
+
+    <!-- 3. AIMS & OBJECTIVES -->
+    <div class="section-divider-title">4. Aims &amp; Objectives</div>
+    <div class="contact-card">
+      <div class="field-hint" style="margin-bottom:1rem;">You must enter at least one (1) object to proceed.</div>
+      <div id="objectives-container"></div>
+      <button type="button" class="add-row-btn" onclick="addObjective()">+ Add another objective</button>
+    </div>
+
+    <!-- 4. TRUSTEES -->
+    <div class="section-divider-title">5. Trustees</div>
+    <div class="min-trustee-note" id="trustee-min-note">A minimum of 2 trustees is required.</div>
+    <div id="trustees-container"></div>
+    <button type="button" class="add-row-btn" onclick="addTrustee()">+ Add another trustee</button>
+
+    <!-- 5. SUPPORTING DOCUMENTS -->
+    <div class="section-divider-title">6. Upload Supporting Documents</div>
+    <div class="contact-card">
+      <div class="field-hint" style="margin-bottom:1rem;">All documents below are optional. Max file size: 1.5MB each.</div>
+      <div class="form-group">
+        <label class="field-label">Supporting Document 1</label>
+        <div class="file-input-wrap"><input type="file" id="doc-1"></div>
+        <div class="field-hint">e.g. passport photographs of all trustees</div>
+      </div>
+      <div class="form-group">
+        <label class="field-label">Supporting Document 2</label>
+        <div class="file-input-wrap"><input type="file" id="doc-2"></div>
+        <div class="field-hint">e.g. means of identification for all trustees</div>
+      </div>
+      <div class="form-group">
+        <label class="field-label">Supporting Document 3</label>
+        <div class="file-input-wrap"><input type="file" id="doc-3"></div>
+        <div class="field-hint">e.g. proof of address / utility bill</div>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label class="field-label">Supporting Document 4</label>
+        <div class="file-input-wrap"><input type="file" id="doc-4"></div>
+        <div class="field-hint">Any other supporting document</div>
+      </div>
+    </div>
+
+    </div><!-- /data-group="ngo_incorporated_trustees" -->
+
+    <div data-group="llc_company_registration">
+
+    <!-- 1. COMPANY DETAILS -->
+    <div class="section-divider-title">1. Company Details</div>
+    <div class="contact-card">
+      <div class="form-group">
+        <label class="field-label">Company Name <span style="color:var(--red)">*</span></label>
+        <input class="field-input" type="text" id="llc-company-name" placeholder="e.g. Acme Ventures Limited">
+        <div class="field-hint" id="llc-company-name-hint"></div>
+      </div>
+      <div class="form-group">
+        <label class="field-label">Alternative Company Name <span style="font-weight:400;text-transform:none;color:#999">(optional — in case your first choice isn't available)</span></label>
+        <input class="field-input" type="text" id="llc-company-name-alt" placeholder="e.g. Acme Holdings Limited">
+      </div>
+      <div class="form-group">
+        <label class="field-label">Principal Business Activity <span style="color:var(--red)">*</span></label>
+        <input class="field-input" type="text" id="llc-principal-activity" placeholder="e.g. Information and Communication">
+      </div>
+      <div class="form-group">
+        <label class="field-label">Specific Business Activity <span style="color:var(--red)">*</span></label>
+        <input class="field-input" type="text" id="llc-specific-activity" placeholder="e.g. Software Development">
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label class="field-label">Description of the Business Activity <span style="color:var(--red)">*</span></label>
+        <textarea class="field-input" id="llc-activity-description" placeholder="Briefly describe what the company will actually do"></textarea>
+      </div>
+    </div>
+
+    <!-- 2. CONTACT DETAILS -->
+    <div class="section-divider-title">2. Contact Details</div>
+    <div class="contact-card">
+      <div class="field-row">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="field-label">Email <span style="color:var(--red)">*</span></label>
+          <input class="field-input" type="email" id="llc-company-email">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="field-label">Phone Number <span style="color:var(--red)">*</span></label>
+          <input class="field-input" type="tel" id="llc-company-phone" placeholder="+234...">
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. REGISTERED OFFICE ADDRESS -->
+    <div class="section-divider-title">3. Registered Office Address</div>
+    <div class="contact-card">
+      <div class="field-row">
+        <div class="form-group">
+          <label class="field-label">State <span style="color:var(--red)">*</span></label>
+          <select class="field-input" id="llc-office-state"></select>
+        </div>
+        <div class="form-group">
+          <label class="field-label">LGA <span style="color:var(--red)">*</span></label>
+          <input class="field-input" type="text" id="llc-office-lga" placeholder="e.g. Amac">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="field-label">City / Town / Village <span style="color:var(--red)">*</span></label>
+          <input class="field-input" type="text" id="llc-office-city" placeholder="e.g. Lugbe">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="field-label">House Number / Building Name <span style="color:var(--red)">*</span></label>
+          <input class="field-input" type="text" id="llc-office-house" placeholder="e.g. 14">
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:0; margin-top:1rem;">
+        <label class="field-label">Street Name <span style="color:var(--red)">*</span></label>
+        <input class="field-input" type="text" id="llc-office-street" placeholder="e.g. Minimum Street">
+      </div>
+    </div>
+
+    <!-- 4. OBJECTS OF MEMORANDUM -->
+    <div class="section-divider-title">4. Objects of Memorandum</div>
+    <div class="contact-card">
+      <div class="field-hint" style="margin-bottom:1rem;">You must enter at least one (1) object to proceed.</div>
+      <div id="llc-objects-container"></div>
+      <button type="button" class="add-row-btn" onclick="addMemorandumObject()">+ Add another object</button>
+    </div>
+
+    <!-- 5. DIRECTORS / SECRETARY -->
+    <div class="section-divider-title">5. Directors / Secretary</div>
+    <div class="min-trustee-note" id="director-min-note">Private companies must have at least one (1) director to proceed.</div>
+    <div id="llc-directors-container"></div>
+    <button type="button" class="add-row-btn" onclick="addDirector()">+ Add Director</button>
+
+    <!-- 6. SHARE DETAILS BREAKDOWN -->
+    <div class="section-divider-title">6. Share Details Breakdown</div>
+    <div class="contact-card">
+      <div class="subsection-label">Share Issue Capital</div>
+      <div class="field-row">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="field-label">Total Company Issued Share Capital (₦) <span style="color:var(--red)">*</span></label>
+          <input class="field-input" type="number" id="llc-share-capital" min="1" placeholder="e.g. 1000000">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="field-label">Divided Into (Number of Units) <span style="color:var(--red)">*</span></label>
+          <input class="field-input" type="number" id="llc-share-units" min="1" placeholder="e.g. 1000000">
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. DOCUMENTS -->
+    <div class="section-divider-title">7. Documents</div>
+    <div class="contact-card">
+      <div class="field-hint" style="margin-bottom:1rem;">Documents must be PDF, JPEG, or PNG, and no larger than 2MB each.</div>
+      <div class="form-group">
+        <label class="field-label">Means of Identification <span style="color:var(--red)">*</span></label>
+        <div class="file-input-wrap"><input type="file" id="llc-doc-idmeans" accept=".pdf,.jpg,.jpeg,.png"></div>
+        <div class="field-hint">Valid ID for the company's shareholder(s)</div>
+      </div>
+      <div class="form-group">
+        <label class="field-label">Signature of Shareholder <span style="color:var(--red)">*</span></label>
+        <div class="file-input-wrap"><input type="file" id="llc-doc-signature" accept=".pdf,.jpg,.jpeg,.png"></div>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label class="field-label">Other Document</label>
+        <div class="file-input-wrap"><input type="file" id="llc-doc-other" accept=".pdf,.jpg,.jpeg,.png"></div>
+        <div class="field-hint">Optional — anything else supporting this registration</div>
+      </div>
+    </div>
+
+    </div><!-- /data-group="llc_company_registration" -->
+
+    <div class="privacy-note">
+      🔒 Your details and your trustees' details are only used for this application and are not shared with third parties.
+    </div>
+
+    <button type="button" class="continue-btn" style="width:100%; padding:14px; margin-top:1.25rem;" id="submit-btn" onclick="showPreview()">
+      Review Details →
+    </button>
+
+    </div><!-- /#form-sections -->
+
+    <!-- PREVIEW / CONFIRM SCREEN — shown after "Review Details", before anything is saved -->
+    <div id="preview-screen" class="preview-screen">
+      <div class="preview-intro">Please check everything below carefully. Once submitted, changes can only be made by contacting support on WhatsApp.</div>
+      <div id="preview-content"></div>
+
+      <div class="confirm-checkbox-row">
+        <input type="checkbox" id="inp-confirm-accurate" onchange="onConfirmCheckboxChange()">
+        <label for="inp-confirm-accurate">I confirm that the information above is accurate to the best of my knowledge.</label>
+      </div>
+
+      <div class="preview-actions">
+        <button type="button" class="ghost-btn" onclick="backToEdit()">← Back to Edit</button>
+        <button type="button" class="continue-btn" id="confirm-submit-btn" disabled onclick="confirmSubmit()">Confirm &amp; Submit ✅</button>
+      </div>
+    </div>
+
+  </form>
+
+  </div><!-- /#form-view -->
+
+  <!-- FULL-SCREEN SUCCESS VIEW — replaces the form entirely once submission completes -->
+  <div id="success-screen" class="success-screen">
+    <div class="success-screen-icon">✅</div>
+    <h2 class="success-screen-title">Details Received</h2>
+    <p class="success-screen-text" id="success-screen-text">
+      Thanks! Your NGO registration details have been received. Our team will review and reach out shortly.
+    </p>
+    <a class="whatsapp-btn" href="https://wa.me/2347047381886" target="_blank" style="margin-top:1.5rem;">
+      Chat with us on WhatsApp
+    </a>
+  </div>
+
+</div>
+
+<script>
+// ── AIRTABLE CONFIG ──────────────────────────────────────────────────────
+// Same pattern as app.html: Airtable calls go through our own serverless
+// proxy instead of hitting api.airtable.com directly — the real token and
+// Base ID live server-side only (e.g. Vercel env vars), never in this file.
+// See /api/airtable.js.
+const CNG_CONFIG = {
+  API_BASE: '/api',
+
+  // Table used to look up the applicant by their reference number, before this form unlocks.
+  TABLE_APPLICATIONS: 'Applications',        // ← Replace with your Airtable table name
+
+  // Table this form itself saves into — also used to check whether a reference
+  // has already been submitted, so the same NGO can't submit twice.
+  TABLE_SUBMISSIONS: 'Application Additional Details', // ← Shared submissions table across all services; 'Service' field distinguishes which one each record belongs to
+
+  // Public keys are meant to be client-side — safe to keep here.
+  PAYSTACK_KEY: 'pk_live_1b3df5e2a5de04cc89faf451ce1b88eef0d7dbc8',
+};
+
+// Field names — safe to keep client-side, these are just column names, not credentials.
+// NOTE: 'Reference' matches the field name used across checkout.js and
+// track-application.js — keep this in sync with those if your Airtable
+// field is ever renamed, since the payment-verification step on this page
+// calls track-application.js directly and needs the same field name.
+const APPLICATIONS_REF_FIELD   = 'Reference';           // ← Field in "Applications" holding the reference (e.g. BUS-2026-48213)
+const APPLICATIONS_NAME_FIELD  = 'Name';                // ← Field in "Applications" holding the applicant's name
+const APPLICATIONS_EMAIL_FIELD = 'Email';               // ← Field in "Applications" holding the applicant's email
+const APPLICATIONS_SERVICES_FIELD = 'Services';         // ← Field in "Applications" holding the itemized service(s) paid for (e.g. "Incorporated Trustees Registration, Fast-Track Filing"). Category is just the broad bucket (e.g. "Business Compliance") — too coarse to know what was actually bought, so this is what drives both the acknowledgment display and which form fields get shown.
+const APPLICATIONS_CRITICAL_DATA_FIELD = 'Critical Data'; // ← Field in "Applications" holding the JSON string recorded at checkout, e.g. {"Business Name Registration":"...","Limited Liability Company":"...","Business Name Upgrade to LLC":"...","Incorporated Trustees (NGO/Church)":"..."} — the value for each key is whatever business/NGO name the customer proposed at checkout time.
+const SUBMISSIONS_REF_FIELD    = 'Application Reference'; // ← Field in "Application Additional Details" holding the reference number
+
+// ── AIRTABLE HELPER ──────────────────────────────────────────────────────
+// Calls our own serverless proxy (/api/airtable) instead of Airtable
+// directly, so no credentials ever ship to the browser. Mirrors the
+// airtableFetch() helper in app.html — path is the table/query portion
+// that would normally follow https://api.airtable.com/v0/{BASE_ID}/
+//
+// Attachment uploads (see uploadAttachment() below) route to
+// content.airtable.com instead via { target: 'content', table: '...' } —
+// the content-API path has no table name in it, so the proxy needs the
+// table hint to apply that table's normal POST permission.
+async function airtableFetch(path, options = {}) {
+  const targetParam = options.target === 'content' ? '&target=content' : '';
+  const tableParam = options.table ? `&table=${encodeURIComponent(options.table)}` : '';
+  const res = await fetch(`${CNG_CONFIG.API_BASE}/airtable?path=${encodeURIComponent(path)}${targetParam}${tableParam}`, {
+    method: options.method || 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(options.headers || {})
+    },
+    body: options.body
+  });
+
+  let body;
+  try { body = await res.json(); } catch (e) { body = {}; }
+
+  if (!res.ok) {
+    const msg = body?.error?.message || body?.error || `HTTP ${res.status}`;
+    throw new Error(`API ${res.status}: ${msg}`);
+  }
+
+  return body;
+}
+
+// Holds the confirmed applicant record once verified: { id, reference, name, email }
+let verifiedApplication = null;
+let activeGroup = null; // which data-group's fields to validate/collect/save — set in proceedPastPayment()
+
+// ── REFERENCE LOOKUP ─────────────────────────────────────────────────────
+// Requires BOTH the reference number and the registered email to match —
+// knowing/guessing just the reference number is no longer enough to see
+// anyone's Name/Email (email comparison is case-insensitive on both sides).
+async function fetchApplicationByReference(ref, email) {
+  const safeRef = ref.replace(/"/g, '\\"');
+  const safeEmail = email.trim().toLowerCase().replace(/"/g, '\\"');
+  const formula = encodeURIComponent(
+    `AND({${APPLICATIONS_REF_FIELD}} = "${safeRef}", LOWER({${APPLICATIONS_EMAIL_FIELD}}) = "${safeEmail}")`
+  );
+  const data = await airtableFetch(
+    `${encodeURIComponent(CNG_CONFIG.TABLE_APPLICATIONS)}?filterByFormula=${formula}&maxRecords=1`
+  );
+  return (data.records && data.records.length) ? data.records[0] : null;
+}
+
+// Checks whether this reference has already been submitted to the SUBMISSIONS table.
+async function fetchExistingSubmission(ref) {
+  const safeRef = ref.replace(/"/g, '\\"');
+  const formula = encodeURIComponent(`{${SUBMISSIONS_REF_FIELD}} = "${safeRef}"`);
+  const data = await airtableFetch(
+    `${encodeURIComponent(CNG_CONFIG.TABLE_SUBMISSIONS)}?filterByFormula=${formula}&maxRecords=1`
+  );
+  return (data.records && data.records.length) ? data.records[0] : null;
+}
+
+async function verifyReference() {
+  const refInput = document.getElementById('inp-reference');
+  const emailInput = document.getElementById('inp-verify-email');
+  const ref = refInput.value.trim();
+  const email = emailInput.value.trim();
+
+  hideError('err-reference');
+  hideError('err-verify-email');
+  hideError('verify-error');
+  document.getElementById('applicant-confirm-card').classList.remove('show');
+  verifiedApplication = null;
+
+  let ok = true;
+  if (!ref) { showError('err-reference'); ok = false; }
+  if (!email || !email.includes('@')) { showError('err-verify-email'); ok = false; }
+  if (!ok) return;
+
+  const btn = document.getElementById('verify-btn');
+  btn.disabled = true;
+  btn.textContent = 'Checking...';
+
+  try {
+    const record = await fetchApplicationByReference(ref, email);
+
+    if (!record) {
+      document.getElementById('verify-error').textContent =
+        "We couldn't find an application matching that reference number and email address. Please double-check both and try again, or reach us on WhatsApp.";
+      showError('verify-error');
+      return;
+    }
+
+    verifiedApplication = {
+      id: record.id,
+      reference: ref,
+      name: record.fields[APPLICATIONS_NAME_FIELD] || '',
+      email: record.fields[APPLICATIONS_EMAIL_FIELD] || '',
+      service: record.fields[APPLICATIONS_SERVICES_FIELD] || '',
+      criticalDataRaw: record.fields[APPLICATIONS_CRITICAL_DATA_FIELD] || ''
+    };
+
+    document.getElementById('confirm-name').textContent = verifiedApplication.name || '—';
+    document.getElementById('confirm-email').textContent = verifiedApplication.email || '—';
+    document.getElementById('confirm-service').textContent = verifiedApplication.service || '—';
+    document.getElementById('applicant-confirm-card').classList.add('show');
+
+  } catch (e) {
+    console.error(e);
+    document.getElementById('verify-error').textContent =
+      'Something went wrong looking up your reference. Please check your connection and try again.';
+    showError('verify-error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Verify';
+  }
+}
+
+// ── SERVICE → FORM FIELD GROUPS ─────────────────────────────────────────
+// Maps keywords (matched against the *Services* field — the itemized
+// purchase, not the broad Category bucket) to the field-group(s) that
+// service needs. An order can match more than one entry if multiple
+// services were bought together; the groups needed are the UNION of every
+// match (a Set naturally dedupes any group two matched services share, so
+// nothing gets asked twice).
+//
+// Two services have fields built now: NGO/Incorporated Trustees, and
+// Limited Liability Company registration. When a third service gets its
+// own fields, add a new entry here; if it shares something with an
+// existing form (e.g. an office address), pull that section out into its
+// own data-group and list it in both entries' groups[] instead of
+// duplicating it.
+const SERVICE_FORM_MAP = [
+  {
+    match: ['ngo', 'incorporated trustee', 'non-profit', 'nonprofit', 'church'],
+    groups: ['ngo_incorporated_trustees'],
+  },
+  {
+    // Deliberately does NOT match 'business name' — that's CAC's simpler,
+    // different registration type (no directors/shares/memorandum) and
+    // has no form built here.
+    match: ['limited liability', 'llc', 'private company', 'company limited by shares', 'company registration', 'incorporation'],
+    groups: ['llc_company_registration'],
+  },
+];
+
+// Returns the Set of field-group keys needed for whatever's in the
+// Services text — empty if nothing matched (i.e. no form built yet for
+// any of what was paid for).
+function getRequiredGroups(servicesText) {
+  const haystack = (servicesText || '').toLowerCase();
+  const groups = new Set();
+  SERVICE_FORM_MAP.forEach(entry => {
+    if (entry.match.some(kw => haystack.includes(kw))) {
+      entry.groups.forEach(g => groups.add(g));
+    }
+  });
+  return groups;
+}
+
+// Shows only the field-groups this order actually needs (elements tagged
+// data-group="..."), hiding the rest. Returns the Set of groups shown, so
+// the caller can tell whether anything matched at all.
+function showApplicableSections(servicesText) {
+  const required = getRequiredGroups(servicesText);
+  document.querySelectorAll('[data-group]').forEach(el => {
+    el.style.display = required.has(el.dataset.group) ? '' : 'none';
+  });
+  return required;
+}
+
+// Maps each field group to the EXACT key used in the Critical Data JSON
+// blob recorded at checkout (app.html writes one key per CAC-registration
+// service, keyed by the service's display name as it existed at checkout
+// time). Only CAC registration services carry a proposed name this way —
+// deliberately not extended to every group.
+const CRITICAL_DATA_NAME_KEYS = {
+  'ngo_incorporated_trustees': 'Incorporated Trustees (NGO/Church)',
+  'llc_company_registration': 'Limited Liability Company',
+  // Not yet built as their own groups, but the same Critical Data keys
+  // already exist from checkout — wire these up the same way once those
+  // groups get built: 'Business Name Registration', 'Business Name Upgrade to LLC'
+};
+
+// Pulls the business/NGO name the customer originally proposed at
+// checkout, for the given group — so they can see (and, if needed,
+// correct) what they're actually registering before they submit further
+// details. Returns null if there's nothing to extract (wrong group, no
+// Critical Data on the record, or it doesn't parse as JSON).
+function extractProposedName(criticalDataRaw, group) {
+  const key = CRITICAL_DATA_NAME_KEYS[group];
+  if (!key || !criticalDataRaw) return null;
+  try {
+    const parsed = JSON.parse(criticalDataRaw);
+    return parsed[key] || null;
+  } catch (e) {
+    console.warn('Could not parse Critical Data as JSON:', e.message);
+    return null;
+  }
+}
+
+// Pre-fills the group's primary name field with whatever was proposed at
+// checkout (verifiedApplication.proposedName) and shows a clear hint under
+// it — this is the actual "so the user can see he's updating the right
+// application" mechanism. The field stays a normal editable input, not
+// read-only: they can change it if it's wrong, or leave it if it's right.
+function prefillProposedName() {
+  const name = verifiedApplication.proposedName;
+  const fieldByGroup = {
+    'ngo_incorporated_trustees': { input: 'ngo-org-name', hint: 'ngo-org-name-hint' },
+    'llc_company_registration': { input: 'llc-company-name', hint: 'llc-company-name-hint' },
+  };
+  const target = fieldByGroup[activeGroup];
+  if (!target) return;
+
+  const input = document.getElementById(target.input);
+  const hint = document.getElementById(target.hint);
+  if (!input) return;
+
+  if (name) {
+    input.value = name;
+    if (hint) hint.textContent = "This is the name you gave us at checkout — change it here if you need to.";
+  } else if (hint) {
+    // No Critical Data name found for this reference — not an error, just
+    // means it wasn't captured at checkout (or this is an older order) —
+    // the field is simply left blank for them to fill in fresh.
+    hint.textContent = '';
+  }
+}
+
+// Looks up payment/order status via the same public endpoint used by
+// track-application.html — reference + contact must match, exactly like
+// there, so this doesn't open a new way to probe other people's orders.
+async function fetchPaymentInfo(reference, contact) {
+  const res = await fetch(`${CNG_CONFIG.API_BASE}/track-application`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ reference, contact })
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.error || 'Could not verify your application status');
+  return body;
+}
+
+async function confirmApplicant() {
+  if (!verifiedApplication) return;
+
+  const btn = document.getElementById('confirm-applicant-btn');
+  btn.disabled = true;
+  btn.textContent = 'Checking...';
+
+  try {
+    document.getElementById('applicant-confirm-card').classList.remove('show');
+    document.getElementById('reference-input-group').style.display = 'none';
+    document.getElementById('locked-ref-text').textContent = verifiedApplication.reference;
+    document.getElementById('reference-locked').style.display = 'flex';
+
+    // STEP 1: verify payment before anything else — no form, no "already
+    // submitted" check, nothing, until this reference has at least a
+    // payment started on it. Partially Paid is allowed through too now —
+    // only a genuinely unpaid order or one still awaiting a custom quote
+    // gets stopped here.
+    const paymentInfo = await fetchPaymentInfo(verifiedApplication.reference, verifiedApplication.email);
+    const payable = paymentInfo.paymentStatus === 'Paid' || paymentInfo.paymentStatus === 'Partially Paid';
+
+    if (!payable) {
+      showPaymentRequired(paymentInfo);
+      return;
+    }
+
+    await proceedPastPayment(paymentInfo);
+
+  } catch (e) {
+    console.error(e);
+    alert('Something went wrong checking your application. Please check your connection and try again, or reach us on WhatsApp.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Yes, that's me — Continue";
+  }
+}
+
+// Runs once payment is confirmed Paid/Partially Paid: checks for a prior
+// submission, then STEP 2 — works out which field-groups this order's
+// actual Services require, and shows only those. If nothing paid for has a
+// form built yet, falls through to the WhatsApp hand-off card.
+async function proceedPastPayment(paymentInfo) {
+  hidePaymentRequired();
+
+  const existing = await fetchExistingSubmission(verifiedApplication.reference);
+  if (existing) {
+    renderExistingSubmission(existing);
+    document.getElementById('already-submitted-card').classList.add('show');
+    return;
+  }
+
+  const required = showApplicableSections(paymentInfo.services || verifiedApplication.service);
+  if (required.size === 0) {
+    showServiceUnavailable(paymentInfo);
+    return;
+  }
+  // Single active group for now — NGO registration and LLC company
+  // registration are mutually exclusive services in practice, so the
+  // form only ever needs to validate/collect/save one group's fields at
+  // a time. If a future service genuinely needs two groups active at
+  // once, this (and validateForm/buildPayload/etc. below) would need to
+  // become multi-group aware rather than picking just the first match.
+  activeGroup = [...required][0];
+  verifiedApplication.proposedName = extractProposedName(verifiedApplication.criticalDataRaw, activeGroup);
+  prefillProposedName();
+
+  document.getElementById('form-sections').style.display = 'block';
+  document.getElementById('form-sections').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function showServiceUnavailable(info) {
+  document.getElementById('service-unavailable-detail').textContent =
+    `Your application (${info.services || info.category || 'this service'}) doesn't have an online details form yet — our team will collect the rest of what's needed directly.`;
+  document.getElementById('service-unavailable-card').classList.add('show');
+}
+
+// ── PAYMENT REQUIRED ──────────────────────────────────────────────────────
+// Only ever reached now for a genuinely unpaid order (no record at all) or
+// one still awaiting a custom quote — Partially Paid is handled upstream in
+// confirmApplicant() and proceeds without ever showing this card.
+function showPaymentRequired(info) {
+  const card = document.getElementById('payment-required-card');
+  const status = info.paymentStatus; // null | 'Unpaid' | 'Pending Quote' | 'Partial — Quote Pending'
+  const grandTotal = Number(info.grandTotal) || 0;
+  const payBox = document.getElementById('payment-required-paybox');
+  const quoteBox = document.getElementById('payment-required-quotebox');
+
+  let amountDue;
+  if (status === 'Pending Quote' || status === 'Partial — Quote Pending') {
+    document.getElementById('payment-required-title').textContent = 'Awaiting a custom quote';
+    document.getElementById('payment-required-msg').textContent =
+      "Part of your order needs pricing confirmed by our team before you can pay. We'll reach out shortly — once that's settled, come back here to continue.";
+    payBox.style.display = 'none';
+    quoteBox.style.display = 'block';
+    amountDue = 0;
+  } else {
+    amountDue = grandTotal;
+    document.getElementById('payment-required-title').textContent = 'Payment not yet received';
+    document.getElementById('payment-required-msg').textContent =
+      `This application hasn't been paid for yet. Please complete payment of ₦${grandTotal.toLocaleString()} to continue — or pay in installments if that works better for you.`;
+    payBox.style.display = 'block';
+    quoteBox.style.display = 'none';
+  }
+
+  document.getElementById('payment-required-amount').textContent = '₦' + amountDue.toLocaleString();
+  document.getElementById('payment-required-pay-btn-amount').textContent = '₦' + amountDue.toLocaleString();
+  document.getElementById('payment-required-custom-amount').max = amountDue;
+  document.getElementById('payment-required-custom-amount').value = '';
+  document.getElementById('payment-required-custom-wrap').classList.remove('show');
+  card.dataset.amountDue = amountDue;
+  card.classList.add('show');
+}
+
+function hidePaymentRequired() {
+  document.getElementById('payment-required-card').classList.remove('show');
+}
+
+function togglePaymentCustomAmount() {
+  document.getElementById('payment-required-custom-wrap').classList.toggle('show');
+}
+
+// Charges either the full amount due, or a smaller installment amount if the
+// applicant opts for that — checkout.js's 'balance' stage handles both the
+// same way (it's this order's first-ever payment either way, since this
+// card only shows for an unpaid order).
+function payOutstandingBalance(useCustomAmount) {
+  const card = document.getElementById('payment-required-card');
+  const maxAmount = Number(card.dataset.amountDue) || 0;
+  if (maxAmount <= 0) return;
+
+  let amount = maxAmount;
+  if (useCustomAmount) {
+    amount = parseInt(document.getElementById('payment-required-custom-amount').value) || 0;
+    if (amount <= 0) { alert('Please enter a valid amount.'); return; }
+    if (amount > maxAmount) { alert(`That's more than the amount due of ₦${maxAmount.toLocaleString()}.`); return; }
+  }
+
+  const btn = useCustomAmount ? null : document.getElementById('payment-required-pay-btn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Opening secure payment...'; }
+
+  // Unique reference per attempt — see app.html: reusing the order
+  // reference across multiple Paystack initializations can cause Paystack
+  // to reload/settle against a stale prior attempt.
+  const paystackRef = `${verifiedApplication.reference}-bal-${Date.now()}`;
+
+  const handler = PaystackPop.setup({
+    key: CNG_CONFIG.PAYSTACK_KEY,
+    email: verifiedApplication.email,
+    amount: amount * 100, // kobo
+    currency: 'NGN',
+    ref: paystackRef,
+    metadata: {
+      custom_fields: [
+        { display_name: 'Reference', variable_name: 'reference', value: verifiedApplication.reference },
+        { display_name: 'Payment Type', variable_name: 'payment_type', value: 'NGO details form payment' },
+      ]
+    },
+    callback: function (response) { onOutstandingPaymentSuccess(response, amount); },
+    onClose: function () { if (btn) resetPayBtn(); }
+  });
+  handler.openIframe();
+}
+
+function resetPayBtn() {
+  const btn = document.getElementById('payment-required-pay-btn');
+  btn.disabled = false;
+  btn.textContent = '🔒 Pay ' + document.getElementById('payment-required-pay-btn-amount').textContent + ' now';
+}
+
+// Any successful payment here — full or a partial installment — is enough
+// to proceed. checkout.js's 'balance' stage saves it (creating the order's
+// first Confirmed Payments record); we just re-fetch the fresh status
+// (needed for the service-type check in proceedPastPayment) and move on.
+async function onOutstandingPaymentSuccess(response, amountPaid) {
+  try {
+    const res = await fetch(`${CNG_CONFIG.API_BASE}/checkout`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        stage: 'balance',
+        reference: verifiedApplication.reference,
+        contact: verifiedApplication.email,
+        amountPaid,
+        paymentReference: response.reference,
+      })
+    });
+    const result = await res.json();
+    if (!res.ok) throw new Error(result.error || 'Something went wrong confirming your payment');
+
+    const refreshed = await fetchPaymentInfo(verifiedApplication.reference, verifiedApplication.email);
+    if (result.balanceRemaining > 0) {
+      alert(`Payment received! You still have a remaining balance of ₦${result.balanceRemaining.toLocaleString()}, which you can pay anytime from the Track Application page. Continuing to your details form now...`);
+    } else {
+      alert('Payment received in full! Continuing to your details form...');
+    }
+    await proceedPastPayment(refreshed);
+  } catch (e) {
+    alert(`We could not confirm your payment: ${e.message}\n\nIf you were charged, please contact us on WhatsApp with your reference: ${verifiedApplication.reference}`);
+    resetPayBtn();
+  }
+}
+
+// Renders a read-only summary of a prior submission using the field names
+// saved by saveToAirtable() further down this file.
+function renderExistingSubmission(record) {
+  const f = record.fields;
+  const isLlc = !!f['Company Name'];
+
+  const rows = isLlc ? [
+    ['Service', f['Service'] || (verifiedApplication && verifiedApplication.service) || ''],
+    ['Company Name', f['Company Name']],
+    ['Alternative Company Name', f['Alternative Company Name']],
+    ['Office Address', [f['Office House No.'], f['Office Street'], f['Office City/Town/Village'], f['Office LGA'], f['Office State']].filter(Boolean).join(', ')],
+    ['Number of Directors', f['Number of Directors']],
+    ['Total Issued Share Capital', f['Total Issued Share Capital'] ? '₦' + Number(f['Total Issued Share Capital']).toLocaleString() : ''],
+    ['Submitted At', f['Submitted At'] ? new Date(f['Submitted At']).toLocaleString() : '']
+  ] : [
+    ['Service', f['Service'] || (verifiedApplication && verifiedApplication.service) || ''],
+    ['Organization Name', f['Organization Name']],
+    ['Alternative Organization Name', f['Alternative Organization Name']],
+    ['Office Address', [f['Office House No.'], f['Office Street'], f['Office City/Town/Village'], f['Office LGA'], f['Office State']].filter(Boolean).join(', ')],
+    ['Number of Trustees', f['Number of Trustees']],
+    ['Trustee Tenure', f['Trustee Tenure']],
+    ['Governing Body', f['Governing Body']],
+    ['Submitted At', f['Submitted At'] ? new Date(f['Submitted At']).toLocaleString() : '']
+  ];
+
+  const html = rows
+    .filter(([, val]) => val !== undefined && val !== null && val !== '')
+    .map(([label, val]) => `<div class="already-data-row"><span class="a-label">${label}</span><span class="a-value">${escapeHtml(String(val))}</span></div>`)
+    .join('');
+
+  document.getElementById('already-data-rows').innerHTML = html || '<div class="already-data-row"><span class="a-label">On file</span><span class="a-value">Yes</span></div>';
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function rejectApplicant() {
+  verifiedApplication = null;
+  activeGroup = null;
+  document.getElementById('applicant-confirm-card').classList.remove('show');
+  document.getElementById('already-submitted-card').classList.remove('show');
+  document.getElementById('payment-required-card').classList.remove('show');
+  document.getElementById('service-unavailable-card').classList.remove('show');
+  document.getElementById('inp-reference').value = '';
+  document.getElementById('inp-verify-email').value = '';
+  document.getElementById('inp-reference').focus();
+}
+
+function unlockReference() {
+  verifiedApplication = null;
+  activeGroup = null;
+  document.getElementById('form-sections').style.display = 'none';
+  document.getElementById('preview-screen').classList.remove('show');
+  document.getElementById('already-submitted-card').classList.remove('show');
+  document.getElementById('payment-required-card').classList.remove('show');
+  document.getElementById('service-unavailable-card').classList.remove('show');
+  document.getElementById('reference-locked').style.display = 'none';
+  document.getElementById('reference-input-group').style.display = 'block';
+  document.getElementById('inp-reference').value = '';
+  document.getElementById('inp-verify-email').value = '';
+  document.getElementById('inp-reference').focus();
+}
+
+// ── NIGERIAN STATES ──────────────────────────────────────────────────────
+const NIGERIAN_STATES = ["Abia","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno",
+"Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu","FCT","Gombe","Imo","Jigawa","Kaduna","Kano",
+"Katsina","Kebbi","Kogi","Kwara","Lagos","Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau",
+"Rivers","Sokoto","Taraba","Yobe","Zamfara"];
+
+function populateStateSelect(select) {
+  select.innerHTML = '<option value="">-- Select State --</option>' +
+    NIGERIAN_STATES.map(s => `<option value="${s}">${s}</option>`).join('');
+}
+populateStateSelect(document.getElementById('inp-office-state'));
+populateStateSelect(document.getElementById('llc-office-state'));
+
+// ── OBJECTIVES REPEATER ───────────────────────────────────────────────────
+let objectiveCount = 0;
+function addObjective(value) {
+  objectiveCount++;
+  const id = 'obj-' + objectiveCount;
+  const container = document.getElementById('objectives-container');
+  const row = document.createElement('div');
+  row.className = 'objective-row';
+  row.id = 'row-' + id;
+  row.innerHTML = `
+    <div class="objective-num">${objectiveCount}.</div>
+    <textarea class="field-input" id="${id}" style="min-height:52px;" placeholder="e.g. To promote access to quality education for underprivileged children">${value || ''}</textarea>
+    <button type="button" class="remove-btn" style="margin-top:12px;" onclick="removeObjective('${id}')">Remove</button>
+  `;
+  container.appendChild(row);
+  renumberObjectives();
+}
+function removeObjective(id) {
+  const rows = document.querySelectorAll('#objectives-container .objective-row');
+  if (rows.length <= 1) { alert('At least one objective is required.'); return; }
+  document.getElementById('row-' + id).remove();
+  renumberObjectives();
+}
+function renumberObjectives() {
+  document.querySelectorAll('#objectives-container .objective-row').forEach((row, i) => {
+    row.querySelector('.objective-num').textContent = (i + 1) + '.';
+  });
+}
+addObjective(); // start with one
+
+// ── TRUSTEES REPEATER ─────────────────────────────────────────────────────
+let trusteeCount = 0;
+const ID_TYPES = ["National ID Card (NIN)", "International Passport", "Driver's License", "Voter's Card"];
+
+function trusteeAddressBlock(prefix) {
+  return `
+    <div class="field-row">
+      <div class="form-group">
+        <label class="field-label">Country</label>
+        <input class="field-input" type="text" id="${prefix}-country" value="Nigeria">
+      </div>
+      <div class="form-group">
+        <label class="field-label">State</label>
+        <select class="field-input" id="${prefix}-state"></select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="form-group">
+        <label class="field-label">LGA</label>
+        <input class="field-input" type="text" id="${prefix}-lga" placeholder="e.g. Ikeja">
+      </div>
+      <div class="form-group">
+        <label class="field-label">Postal Code (optional)</label>
+        <input class="field-input" type="text" id="${prefix}-postcode" placeholder="Optional">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="form-group">
+        <label class="field-label">City / Town / Village</label>
+        <input class="field-input" type="text" id="${prefix}-city" placeholder="e.g. Oregun">
+      </div>
+      <div class="form-group">
+        <label class="field-label">House No. / Building Name</label>
+        <input class="field-input" type="text" id="${prefix}-house" placeholder="e.g. 14">
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:0;">
+      <label class="field-label">Street Name</label>
+      <input class="field-input" type="text" id="${prefix}-street" placeholder="e.g. Oshin Street">
+    </div>
+  `;
+}
+
+function addTrustee() {
+  trusteeCount++;
+  const n = trusteeCount;
+  const container = document.getElementById('trustees-container');
+  const card = document.createElement('div');
+  card.className = 'repeater-card';
+  card.id = 'trustee-' + n;
+  card.innerHTML = `
+    <div class="repeater-card-header">
+      <div class="repeater-card-title"><span class="repeater-card-num">${n}</span> Trustee ${n}</div>
+      <button type="button" class="remove-btn" onclick="removeTrustee(${n})">Remove</button>
+    </div>
+    <div class="repeater-card-body">
+
+      <div class="subsection-label">Personal Details</div>
+      <div class="field-row-3">
+        <div class="form-group">
+          <label class="field-label">Last Name <span style="color:var(--red)">*</span></label>
+          <input class="field-input" type="text" id="t${n}-lastname">
+        </div>
+        <div class="form-group">
+          <label class="field-label">First Name <span style="color:var(--red)">*</span></label>
+          <input class="field-input" type="text" id="t${n}-firstname">
+        </div>
+        <div class="form-group">
+          <label class="field-label">Other Name</label>
+          <input class="field-input" type="text" id="t${n}-othername">
+        </div>
+      </div>
+      <div class="field-row-3">
+        <div class="form-group">
+          <label class="field-label">Date of Birth <span style="color:var(--red)">*</span></label>
+          <input class="field-input" type="date" id="t${n}-dob">
+        </div>
+        <div class="form-group">
+          <label class="field-label">Gender <span style="color:var(--red)">*</span></label>
+          <select class="field-input" id="t${n}-gender">
+            <option value="">-- Select --</option>
+            <option value="MALE">Male</option>
+            <option value="FEMALE">Female</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="field-label">Nationality <span style="color:var(--red)">*</span></label>
+          <input class="field-input" type="text" id="t${n}-nationality" value="Nigerian">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="field-label">Occupation <span style="color:var(--red)">*</span></label>
+        <input class="field-input" type="text" id="t${n}-occupation">
+      </div>
+
+      <div class="subsection-label">Contact Detail</div>
+      <div class="field-row">
+        <div class="form-group">
+          <label class="field-label">Phone Number <span style="color:var(--red)">*</span></label>
+          <input class="field-input" type="tel" id="t${n}-phone" placeholder="+234...">
+        </div>
+        <div class="form-group">
+          <label class="field-label">Email Address <span style="color:var(--red)">*</span></label>
+          <input class="field-input" type="email" id="t${n}-email">
+        </div>
+      </div>
+
+      <div class="subsection-label">Address</div>
+      ${trusteeAddressBlock('t' + n + '-addr')}
+
+      <div class="subsection-label">Means of Identification</div>
+      <div class="field-row">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="field-label">ID Type <span style="color:var(--red)">*</span></label>
+          <select class="field-input" id="t${n}-idtype">
+            <option value="">-- Select --</option>
+            ${ID_TYPES.map(t => `<option value="${t}">${t}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="field-label">ID Number <span style="color:var(--red)">*</span></label>
+          <input class="field-input" type="text" id="t${n}-idnumber">
+        </div>
+      </div>
+
+    </div>
+  `;
+  container.appendChild(card);
+  populateStateSelect(document.getElementById(`t${n}-addr-state`));
+  updateTrusteeNote();
+}
+
+function removeTrustee(n) {
+  const cards = document.querySelectorAll('#trustees-container .repeater-card');
+  if (cards.length <= 2) { alert('A minimum of 2 trustees is required for NGO registration.'); return; }
+  document.getElementById('trustee-' + n).remove();
+  updateTrusteeNote();
+}
+
+function updateTrusteeNote() {
+  const count = document.querySelectorAll('#trustees-container .repeater-card').length;
+  document.getElementById('trustee-min-note').textContent =
+    `${count} trustee${count === 1 ? '' : 's'} added — a minimum of 2 is required.`;
+}
+
+// Start with 2 trustees (CAC minimum)
+addTrustee();
+addTrustee();
+
+// ── LLC: OBJECTS OF MEMORANDUM REPEATER (mirrors addObjective above) ──────
+let memorandumObjectCount = 0;
+function addMemorandumObject(value) {
+  memorandumObjectCount++;
+  const id = 'mo-' + memorandumObjectCount;
+  const container = document.getElementById('llc-objects-container');
+  const row = document.createElement('div');
+  row.className = 'objective-row';
+  row.id = 'row-' + id;
+  row.innerHTML = `
+    <div class="objective-num">${memorandumObjectCount}.</div>
+    <textarea class="field-input" id="${id}" style="min-height:52px;" placeholder="e.g. To carry on business as software developers and IT consultants">${value || ''}</textarea>
+    <button type="button" class="remove-btn" style="margin-top:12px;" onclick="removeMemorandumObject('${id}')">Remove</button>
+  `;
+  container.appendChild(row);
+  renumberMemorandumObjects();
+}
+function removeMemorandumObject(id) {
+  const rows = document.querySelectorAll('#llc-objects-container .objective-row');
+  if (rows.length <= 1) { alert('At least one object of the memorandum is required.'); return; }
+  document.getElementById('row-' + id).remove();
+  renumberMemorandumObjects();
+}
+function renumberMemorandumObjects() {
+  document.querySelectorAll('#llc-objects-container .objective-row').forEach((row, i) => {
+    row.querySelector('.objective-num').textContent = (i + 1) + '.';
+  });
+}
+addMemorandumObject(); // start with one
+
+// ── LLC: DIRECTORS REPEATER (mirrors addTrustee above) ──────────────────
+let directorCount = 0;
+
+function directorAddressBlock(prefix) {
+  return `
+    <div class="field-row">
+      <div class="form-group">
+        <label class="field-label">Country</label>
+        <input class="field-input" type="text" id="${prefix}-country" value="Nigeria">
+      </div>
+      <div class="form-group">
+        <label class="field-label">State</label>
+        <select class="field-input" id="${prefix}-state"></select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="form-group">
+        <label class="field-label">LGA</label>
+        <input class="field-input" type="text" id="${prefix}-lga" placeholder="e.g. Ikeja">
+      </div>
+      <div class="form-group">
+        <label class="field-label">City</label>
+        <input class="field-input" type="text" id="${prefix}-city" placeholder="e.g. Oregun">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="form-group" style="margin-bottom:0;">
+        <label class="field-label">House No. / Building Name</label>
+        <input class="field-input" type="text" id="${prefix}-house" placeholder="e.g. 14">
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label class="field-label">Street Name</label>
+        <input class="field-input" type="text" id="${prefix}-street" placeholder="e.g. Oshin Street">
+      </div>
+    </div>
+  `;
+}
+
+function addDirector() {
+  directorCount++;
+  const n = directorCount;
+  const container = document.getElementById('llc-directors-container');
+  const card = document.createElement('div');
+  card.className = 'repeater-card';
+  card.id = 'director-' + n;
+  card.innerHTML = `
+    <div class="repeater-card-header">
+      <div class="repeater-card-title"><span class="repeater-card-num">${n}</span> Director ${n}</div>
+      <button type="button" class="remove-btn" onclick="removeDirector(${n})">Remove</button>
+    </div>
+    <div class="repeater-card-body">
+
+      <div class="subsection-label">Personal Details</div>
+      <div class="field-row-3">
+        <div class="form-group">
+          <label class="field-label">Surname <span style="color:var(--red)">*</span></label>
+          <input class="field-input" type="text" id="d${n}-surname">
+        </div>
+        <div class="form-group">
+          <label class="field-label">First Name <span style="color:var(--red)">*</span></label>
+          <input class="field-input" type="text" id="d${n}-firstname">
+        </div>
+        <div class="form-group">
+          <label class="field-label">Other Name (optional)</label>
+          <input class="field-input" type="text" id="d${n}-othername">
+        </div>
+      </div>
+      <div class="field-row-3">
+        <div class="form-group">
+          <label class="field-label">Date of Birth <span style="color:var(--red)">*</span></label>
+          <input class="field-input" type="date" id="d${n}-dob">
+        </div>
+        <div class="form-group">
+          <label class="field-label">Gender <span style="color:var(--red)">*</span></label>
+          <select class="field-input" id="d${n}-gender">
+            <option value="">-- Select --</option>
+            <option value="MALE">Male</option>
+            <option value="FEMALE">Female</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="field-label">Nationality <span style="color:var(--red)">*</span></label>
+          <input class="field-input" type="text" id="d${n}-nationality" value="Nigerian">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="form-group">
+          <label class="field-label">Former Name (if any)</label>
+          <input class="field-input" type="text" id="d${n}-formername">
+        </div>
+        <div class="form-group">
+          <label class="field-label">Former Nationality (if any)</label>
+          <input class="field-input" type="text" id="d${n}-formernationality">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="field-label">Occupation <span style="color:var(--red)">*</span></label>
+        <input class="field-input" type="text" id="d${n}-occupation">
+      </div>
+
+      <div class="subsection-label">Contact Details</div>
+      <div class="field-row">
+        <div class="form-group">
+          <label class="field-label">Phone Number <span style="color:var(--red)">*</span></label>
+          <input class="field-input" type="tel" id="d${n}-phone" placeholder="+234...">
+        </div>
+        <div class="form-group">
+          <label class="field-label">Email Address <span style="color:var(--red)">*</span></label>
+          <input class="field-input" type="email" id="d${n}-email">
+        </div>
+      </div>
+
+      <div class="subsection-label">Address</div>
+      ${directorAddressBlock('d' + n + '-addr')}
+
+      <div class="subsection-label">Means of Identification</div>
+      <div class="field-row">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="field-label">ID Type <span style="color:var(--red)">*</span></label>
+          <select class="field-input" id="d${n}-idtype">
+            <option value="">-- Select Option --</option>
+            ${ID_TYPES.map(t => `<option value="${t}">${t}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="field-label">Identity Number <span style="color:var(--red)">*</span></label>
+          <input class="field-input" type="text" id="d${n}-idnumber">
+        </div>
+      </div>
+
+    </div>
+  `;
+  container.appendChild(card);
+  populateStateSelect(document.getElementById(`d${n}-addr-state`));
+  updateDirectorNote();
+}
+
+function removeDirector(n) {
+  const cards = document.querySelectorAll('#llc-directors-container .repeater-card');
+  if (cards.length <= 1) { alert('At least one director is required for a private company.'); return; }
+  document.getElementById('director-' + n).remove();
+  updateDirectorNote();
+}
+
+function updateDirectorNote() {
+  const count = document.querySelectorAll('#llc-directors-container .repeater-card').length;
+  document.getElementById('director-min-note').textContent =
+    `${count} director${count === 1 ? '' : 's'} added — a minimum of 1 is required.`;
+}
+
+addDirector(); // start with one (CAC minimum for a private company)
+
+// ── VALIDATION ────────────────────────────────────────────────────────────
+function showError(id) { const el = document.getElementById(id); if (el) el.classList.add('show'); }
+function hideError(id) { const el = document.getElementById(id); if (el) el.classList.remove('show'); }
+function req(id, errId) {
+  const val = document.getElementById(id).value.trim();
+  if (!val) { showError(errId); return false; }
+  hideError(errId); return true;
+}
+
+function validateForm() {
+  if (activeGroup === 'llc_company_registration') return validateLlcForm();
+  return validateNgoForm();
+}
+
+function validateNgoForm() {
+  let ok = true;
+  ok = req('inp-reference', 'err-reference') && ok;
+
+  if (!verifiedApplication || verifiedApplication.reference !== document.getElementById('inp-reference').value.trim()) {
+    ok = false;
+  }
+
+  if (!document.getElementById('ngo-org-name').value.trim()) ok = false;
+
+  document.querySelectorAll('#objectives-container textarea').forEach(t => {
+    if (!t.value.trim()) ok = false;
+  });
+
+  const trustees = document.querySelectorAll('#trustees-container .repeater-card');
+  if (trustees.length < 2) ok = false;
+  trustees.forEach(card => {
+    card.querySelectorAll('input[required], input[id$="-lastname"], input[id$="-firstname"], input[id$="-dob"], input[id$="-occupation"], input[id$="-phone"], input[id$="-email"], input[id$="-idnumber"]').forEach(inp => {
+      if (!inp.value.trim()) ok = false;
+    });
+  });
+
+  return ok;
+}
+
+function validateLlcForm() {
+  let ok = true;
+  ok = req('inp-reference', 'err-reference') && ok;
+  if (!verifiedApplication || verifiedApplication.reference !== document.getElementById('inp-reference').value.trim()) {
+    ok = false;
+  }
+
+  ['llc-company-name', 'llc-principal-activity', 'llc-specific-activity', 'llc-activity-description',
+   'llc-company-email', 'llc-company-phone',
+   'llc-office-state', 'llc-office-lga', 'llc-office-city', 'llc-office-house', 'llc-office-street',
+   'llc-share-capital', 'llc-share-units'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el || !el.value.trim()) ok = false;
+  });
+
+  document.querySelectorAll('#llc-objects-container textarea').forEach(t => {
+    if (!t.value.trim()) ok = false;
+  });
+
+  const directors = document.querySelectorAll('#llc-directors-container .repeater-card');
+  if (directors.length < 1) ok = false;
+  directors.forEach(card => {
+    card.querySelectorAll('input[id$="-surname"], input[id$="-firstname"], input[id$="-dob"], select[id$="-gender"], input[id$="-nationality"], input[id$="-occupation"], input[id$="-phone"], input[id$="-email"], select[id$="-idtype"], input[id$="-idnumber"]').forEach(inp => {
+      if (!inp.value.trim()) ok = false;
+    });
+  });
+
+  if (!document.getElementById('llc-doc-idmeans').files[0]) ok = false;
+  if (!document.getElementById('llc-doc-signature').files[0]) ok = false;
+
+  return ok;
+}
+
+// ── COLLECT DATA ──────────────────────────────────────────────────────────
+function collectTrustees() {
+  const cards = document.querySelectorAll('#trustees-container .repeater-card');
+  return Array.from(cards).map((card, i) => {
+    const n = card.id.replace('trustee-', '');
+    const g = id => (document.getElementById(id) || {}).value || '';
+    return {
+      trustee_no: i + 1,
+      last_name: g(`t${n}-lastname`),
+      first_name: g(`t${n}-firstname`),
+      other_name: g(`t${n}-othername`),
+      dob: g(`t${n}-dob`),
+      gender: g(`t${n}-gender`),
+      nationality: g(`t${n}-nationality`),
+      occupation: g(`t${n}-occupation`),
+      phone: g(`t${n}-phone`),
+      email: g(`t${n}-email`),
+      address: {
+        country: g(`t${n}-addr-country`), state: g(`t${n}-addr-state`), lga: g(`t${n}-addr-lga`),
+        postcode: g(`t${n}-addr-postcode`), city: g(`t${n}-addr-city`),
+        house: g(`t${n}-addr-house`), street: g(`t${n}-addr-street`)
+      },
+      id_type: g(`t${n}-idtype`),
+      id_number: g(`t${n}-idnumber`)
+    };
+  });
+}
+
+function collectObjectives() {
+  return Array.from(document.querySelectorAll('#objectives-container textarea'))
+    .map(t => t.value.trim()).filter(Boolean);
+}
+
+function collectDirectors() {
+  const cards = document.querySelectorAll('#llc-directors-container .repeater-card');
+  return Array.from(cards).map((card, i) => {
+    const n = card.id.replace('director-', '');
+    const g = id => (document.getElementById(id) || {}).value || '';
+    return {
+      director_no: i + 1,
+      surname: g(`d${n}-surname`),
+      first_name: g(`d${n}-firstname`),
+      other_name: g(`d${n}-othername`),
+      dob: g(`d${n}-dob`),
+      gender: g(`d${n}-gender`),
+      nationality: g(`d${n}-nationality`),
+      former_name: g(`d${n}-formername`),
+      former_nationality: g(`d${n}-formernationality`),
+      occupation: g(`d${n}-occupation`),
+      phone: g(`d${n}-phone`),
+      email: g(`d${n}-email`),
+      address: {
+        country: g(`d${n}-addr-country`), state: g(`d${n}-addr-state`), lga: g(`d${n}-addr-lga`),
+        city: g(`d${n}-addr-city`), house: g(`d${n}-addr-house`), street: g(`d${n}-addr-street`)
+      },
+      id_type: g(`d${n}-idtype`),
+      id_number: g(`d${n}-idnumber`)
+    };
+  });
+}
+
+function collectMemorandumObjects() {
+  return Array.from(document.querySelectorAll('#llc-objects-container textarea'))
+    .map(t => t.value.trim()).filter(Boolean);
+}
+
+// NGO documents: max 1.5MB each (matches this table's original limit).
+// LLC documents: max 2MB each (matches CAC's stated limit for this service).
+const MAX_FILE_SIZE_NGO = 1.5 * 1024 * 1024;
+const MAX_FILE_SIZE_LLC = 2 * 1024 * 1024;
+
+function getDocFiles() {
+  if (activeGroup === 'llc_company_registration') {
+    return [
+      document.getElementById('llc-doc-idmeans').files[0] || null,
+      document.getElementById('llc-doc-signature').files[0] || null,
+      document.getElementById('llc-doc-other').files[0] || null,
+    ];
+  }
+  return [1, 2, 3, 4].map(i => document.getElementById('doc-' + i).files[0] || null);
+}
+
+function validateFileSizes() {
+  const files = getDocFiles();
+  const maxSize = activeGroup === 'llc_company_registration' ? MAX_FILE_SIZE_LLC : MAX_FILE_SIZE_NGO;
+  const maxLabel = activeGroup === 'llc_company_registration' ? '2MB' : '1.5MB';
+  const docLabels = activeGroup === 'llc_company_registration'
+    ? ['Means of Identification', 'Signature of Shareholder', 'Other Document']
+    : ['Supporting Document 1', 'Supporting Document 2', 'Supporting Document 3', 'Supporting Document 4'];
+  for (let i = 0; i < files.length; i++) {
+    const f = files[i];
+    if (f && f.size > maxSize) {
+      alert(`"${f.name}" is larger than ${maxLabel}. Please choose a smaller file for ${docLabels[i]}.`);
+      return false;
+    }
+  }
+  return true;
+}
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(',')[1]);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+// ── PAYLOAD ──────────────────────────────────────────────────────────────
+function buildPayload() {
+  if (activeGroup === 'llc_company_registration') return buildLlcPayload();
+  return buildNgoPayload();
+}
+
+function buildNgoPayload() {
+  const trustees = collectTrustees();
+  const objectives = collectObjectives();
+
+  return {
+    group: 'ngo_incorporated_trustees',
+    reference: document.getElementById('inp-reference').value.trim(),
+    applicant_name: verifiedApplication.name,
+    applicant_email: verifiedApplication.email,
+    application_record_id: verifiedApplication.id,
+    service: verifiedApplication.service,
+
+    org_name: document.getElementById('ngo-org-name').value.trim(),
+    org_name_alt: document.getElementById('ngo-org-name-alt').value.trim(),
+
+    office_state: document.getElementById('inp-office-state').value,
+    office_lga: document.getElementById('inp-office-lga').value.trim(),
+    office_city: document.getElementById('inp-office-city').value.trim(),
+    office_postcode: document.getElementById('inp-office-postcode').value.trim(),
+    office_house: document.getElementById('inp-office-house').value.trim(),
+    office_street: document.getElementById('inp-office-street').value.trim(),
+
+    min_trustees: Number(document.getElementById('inp-min-trustees').value) || 0,
+    max_trustees: Number(document.getElementById('inp-max-trustees').value) || 0,
+    trustee_tenure: document.getElementById('inp-tenure').value.trim(),
+    custodian_of_seal: document.getElementById('inp-custodian-seal').value.trim(),
+    governing_body: document.getElementById('inp-governing-body').value.trim(),
+    application_of_funds: document.getElementById('inp-application-funds').value.trim(),
+    keeping_of_accounts: document.getElementById('inp-keeping-accounts').value.trim(),
+
+    objectives: objectives,
+    trustee_count: trustees.length,
+    trustees: trustees,
+
+    submitted_at: new Date().toISOString()
+  };
+}
+
+function buildLlcPayload() {
+  const directors = collectDirectors();
+  const objects = collectMemorandumObjects();
+  const g = id => (document.getElementById(id) || {}).value || '';
+
+  return {
+    group: 'llc_company_registration',
+    reference: document.getElementById('inp-reference').value.trim(),
+    applicant_name: verifiedApplication.name,
+    applicant_email: verifiedApplication.email,
+    application_record_id: verifiedApplication.id,
+    service: verifiedApplication.service,
+
+    company_name: g('llc-company-name').trim(),
+    company_name_alt: g('llc-company-name-alt').trim(),
+    principal_activity: g('llc-principal-activity').trim(),
+    specific_activity: g('llc-specific-activity').trim(),
+    activity_description: g('llc-activity-description').trim(),
+
+    company_email: g('llc-company-email').trim(),
+    company_phone: g('llc-company-phone').trim(),
+
+    office_state: g('llc-office-state'),
+    office_lga: g('llc-office-lga').trim(),
+    office_city: g('llc-office-city').trim(),
+    office_house: g('llc-office-house').trim(),
+    office_street: g('llc-office-street').trim(),
+
+    memorandum_objects: objects,
+    director_count: directors.length,
+    directors: directors,
+
+    share_capital: Number(g('llc-share-capital')) || 0,
+    share_units: Number(g('llc-share-units')) || 0,
+
+    submitted_at: new Date().toISOString()
+  };
+}
+
+// Holds the payload built when "Review Details" is clicked, used by confirmSubmit().
+let pendingPayload = null;
+
+// ── PREVIEW ──────────────────────────────────────────────────────────────
+function showPreview() {
+  if (!verifiedApplication) {
+    alert('Please verify your application reference number first.');
+    return;
+  }
+  if (!validateForm()) {
+    const msg = activeGroup === 'llc_company_registration'
+      ? 'Please fill in all required fields (marked *) — including at least one object of the memorandum, full details for every director, and both required documents.'
+      : 'Please fill in all required fields (marked *) — including at least one objective and full details for every trustee.';
+    alert(msg);
+    return;
+  }
+  if (!validateFileSizes()) {
+    return;
+  }
+
+  pendingPayload = buildPayload();
+
+  document.getElementById('preview-content').innerHTML = renderPreviewHtml(pendingPayload);
+  document.getElementById('inp-confirm-accurate').checked = false;
+  document.getElementById('confirm-submit-btn').disabled = true;
+
+  document.getElementById('form-sections').style.display = 'none';
+  document.getElementById('preview-screen').classList.add('show');
+  document.getElementById('preview-screen').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function backToEdit() {
+  document.getElementById('preview-screen').classList.remove('show');
+  document.getElementById('form-sections').style.display = 'block';
+  document.getElementById('form-sections').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function onConfirmCheckboxChange() {
+  document.getElementById('confirm-submit-btn').disabled = !document.getElementById('inp-confirm-accurate').checked;
+}
+
+function renderPreviewHtml(p) {
+  if (p.group === 'llc_company_registration') return renderLlcPreview(p);
+  return renderNgoPreview(p);
+}
+
+function renderNgoPreview(p) {
+  const row = (label, val) => `<div class="preview-row"><span class="p-label">${escapeHtml(label)}</span><span class="p-value">${escapeHtml(val || '—')}</span></div>`;
+
+  const nameSection = `
+    <div class="preview-section">
+      <div class="preview-section-title">Organization Name</div>
+      ${row('Organization Name', p.org_name)}
+      ${p.org_name_alt ? row('Alternative Name', p.org_name_alt) : ''}
+    </div>`;
+
+  const officeSection = `
+    <div class="preview-section">
+      <div class="preview-section-title">Registered Office Address</div>
+      ${row('State', p.office_state)}
+      ${row('LGA', p.office_lga)}
+      ${row('City / Town / Village', p.office_city)}
+      ${row('Post Code', p.office_postcode)}
+      ${row('House No.', p.office_house)}
+      ${row('Street', p.office_street)}
+    </div>`;
+
+  const constitutionSection = `
+    <div class="preview-section">
+      <div class="preview-section-title">Constitution Details</div>
+      ${row('Minimum Trustees', String(p.min_trustees))}
+      ${row('Maximum Trustees', String(p.max_trustees))}
+      ${row('Trustee Tenure', p.trustee_tenure)}
+      ${row('Custodian of Common Seal', p.custodian_of_seal)}
+      ${row('Governing Body', p.governing_body)}
+      ${row('Application of Funds', p.application_of_funds)}
+      ${row('Keeping of Accounts', p.keeping_of_accounts)}
+    </div>`;
+
+  const objectivesSection = `
+    <div class="preview-section">
+      <div class="preview-section-title">Aims &amp; Objectives</div>
+      ${p.objectives.map((o, i) => `<div class="preview-objective">${i + 1}. ${escapeHtml(o)}</div>`).join('') || '<div class="preview-objective">—</div>'}
+    </div>`;
+
+  const trusteesSection = `
+    <div class="preview-section">
+      <div class="preview-section-title">Trustees (${p.trustees.length})</div>
+      ${p.trustees.map(t => `
+        <div class="preview-trustee-block">
+          <div class="pt-name">${escapeHtml([t.first_name, t.other_name, t.last_name].filter(Boolean).join(' ')) || 'Unnamed trustee'}</div>
+          <div class="pt-detail">${escapeHtml([t.occupation, t.phone, t.email].filter(Boolean).join(' · '))}</div>
+        </div>`).join('')}
+    </div>`;
+
+  const files = getDocFiles();
+  const fileNames = files.map((f, i) => f ? `Supporting Document ${i + 1}: ${escapeHtml(f.name)}` : null).filter(Boolean);
+  const docsSection = `
+    <div class="preview-section">
+      <div class="preview-section-title">Supporting Documents</div>
+      ${fileNames.length ? fileNames.map(n => `<div class="preview-row"><span class="p-value" style="text-align:left;">${n}</span></div>`).join('') : '<div class="preview-row"><span class="p-value" style="text-align:left;">None uploaded</span></div>'}
+    </div>`;
+
+  return nameSection + officeSection + constitutionSection + objectivesSection + trusteesSection + docsSection;
+}
+
+function renderLlcPreview(p) {
+  const row = (label, val) => `<div class="preview-row"><span class="p-label">${escapeHtml(label)}</span><span class="p-value">${escapeHtml(val || '—')}</span></div>`;
+
+  const companySection = `
+    <div class="preview-section">
+      <div class="preview-section-title">Company Details</div>
+      ${row('Company Name', p.company_name)}
+      ${p.company_name_alt ? row('Alternative Name', p.company_name_alt) : ''}
+      ${row('Principal Business Activity', p.principal_activity)}
+      ${row('Specific Business Activity', p.specific_activity)}
+      ${row('Description', p.activity_description)}
+      ${row('Email', p.company_email)}
+      ${row('Phone', p.company_phone)}
+    </div>`;
+
+  const officeSection = `
+    <div class="preview-section">
+      <div class="preview-section-title">Registered Office Address</div>
+      ${row('State', p.office_state)}
+      ${row('LGA', p.office_lga)}
+      ${row('City / Town / Village', p.office_city)}
+      ${row('House No.', p.office_house)}
+      ${row('Street', p.office_street)}
+    </div>`;
+
+  const objectsSection = `
+    <div class="preview-section">
+      <div class="preview-section-title">Objects of Memorandum</div>
+      ${p.memorandum_objects.map((o, i) => `<div class="preview-objective">${i + 1}. ${escapeHtml(o)}</div>`).join('') || '<div class="preview-objective">—</div>'}
+    </div>`;
+
+  const directorsSection = `
+    <div class="preview-section">
+      <div class="preview-section-title">Directors (${p.directors.length})</div>
+      ${p.directors.map(d => `
+        <div class="preview-trustee-block">
+          <div class="pt-name">${escapeHtml([d.first_name, d.other_name, d.surname].filter(Boolean).join(' ')) || 'Unnamed director'}</div>
+          <div class="pt-detail">${escapeHtml([d.occupation, d.phone, d.email].filter(Boolean).join(' · '))}</div>
+        </div>`).join('')}
+    </div>`;
+
+  const shareSection = `
+    <div class="preview-section">
+      <div class="preview-section-title">Share Details</div>
+      ${row('Total Issued Share Capital', '₦' + (p.share_capital || 0).toLocaleString())}
+      ${row('Divided Into (Units)', (p.share_units || 0).toLocaleString())}
+    </div>`;
+
+  const files = getDocFiles();
+  const docLabels = ['Means of Identification', 'Signature of Shareholder', 'Other Document'];
+  const fileNames = files.map((f, i) => f ? `${docLabels[i]}: ${escapeHtml(f.name)}` : null).filter(Boolean);
+  const docsSection = `
+    <div class="preview-section">
+      <div class="preview-section-title">Documents</div>
+      ${fileNames.length ? fileNames.map(n => `<div class="preview-row"><span class="p-value" style="text-align:left;">${n}</span></div>`).join('') : '<div class="preview-row"><span class="p-value" style="text-align:left;">None uploaded</span></div>'}
+    </div>`;
+
+  return companySection + officeSection + objectsSection + directorsSection + shareSection + docsSection;
+}
+
+// ── FINAL SUBMIT ─────────────────────────────────────────────────────────
+async function confirmSubmit() {
+  if (!pendingPayload) return;
+
+  const btn = document.getElementById('confirm-submit-btn');
+  btn.disabled = true;
+  document.getElementById('inp-confirm-accurate').disabled = true;
+  document.querySelector('.preview-actions .ghost-btn').disabled = true;
+  btn.textContent = 'Saving your details...';
+
+  try {
+    await saveToAirtable(pendingPayload, (msg) => { btn.textContent = msg; });
+
+    // Everything (record + all attachment uploads) is confirmed saved at this point —
+    // now swap the entire form out for the full-screen success view.
+    const successText = pendingPayload.group === 'llc_company_registration'
+      ? `Thanks! Your company registration details (Ref: ${pendingPayload.reference}) have been received, along with any supporting documents you uploaded. Our team will review and reach out shortly.`
+      : `Thanks! Your NGO registration details (Ref: ${pendingPayload.reference}) have been received, along with any supporting documents you uploaded. Our team will review and reach out shortly.`;
+    document.getElementById('success-screen-text').textContent = successText;
+    document.getElementById('form-view').style.display = 'none';
+    document.getElementById('success-screen').classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  } catch (e) {
+    console.error(e);
+    document.getElementById('inp-confirm-accurate').disabled = false;
+    document.querySelector('.preview-actions .ghost-btn').disabled = false;
+    btn.disabled = false;
+    btn.textContent = 'Confirm & Submit ✅';
+    alert('Something went wrong saving your details:\n\n' + e.message + '\n\nPlease check your connection and try again, or reach us on WhatsApp.');
+  }
+}
+
+// ── AIRTABLE SAVE ────────────────────────────────────────────────────────
+// Field names below must be attachment-type fields in your Airtable table
+// so the actual uploaded files can attach to them.
+const DOC_FIELD_NAMES_NGO = ['Supporting Document 1', 'Supporting Document 2', 'Supporting Document 3', 'Supporting Document 4'];
+const DOC_FIELD_NAMES_LLC = ['Means of Identification', 'Signature of Shareholder', 'Other Document'];
+
+// Shared fields (Application Reference, Applicant Name/Email, Service,
+// Office*, Aims & Objectives, Submitted At) are reused across BOTH
+// services rather than duplicated under different names — a registered
+// office address or a list of objects/objectives is the same underlying
+// concept whether it's an NGO or an LLC. Fields that mean genuinely
+// different things (trustees vs. directors, share capital) get their own
+// distinct columns instead, so an admin scanning the table never sees
+// director data sitting in a field called "Trustees (JSON)".
+function buildAirtableFields(data) {
+  if (data.group === 'llc_company_registration') {
+    return {
+      'Application Reference':   data.reference,
+      'Applicant Name':          data.applicant_name,
+      'Applicant Email':         data.applicant_email,
+      'Service':                 data.service,
+
+      'Company Name':            data.company_name,
+      'Alternative Company Name': data.company_name_alt,
+      'Principal Business Activity': data.principal_activity,
+      'Specific Business Activity':  data.specific_activity,
+      'Business Activity Description': data.activity_description,
+      'Company Email':           data.company_email,
+      'Company Phone':           data.company_phone,
+
+      'Office State':            data.office_state,
+      'Office LGA':              data.office_lga,
+      'Office City/Town/Village':data.office_city,
+      'Office House No.':        data.office_house,
+      'Office Street':           data.office_street,
+
+      'Aims & Objectives':       data.memorandum_objects.map((o, i) => `${i + 1}. ${o}`).join('\n'),
+
+      'Number of Directors':     data.director_count,
+      'Directors (JSON)':        JSON.stringify(data.directors, null, 2),
+
+      'Total Issued Share Capital': data.share_capital,
+      'Share Units':              data.share_units,
+
+      'Submitted At':            data.submitted_at
+    };
+  }
+
+  return {
+    'Application Reference':   data.reference,
+    'Applicant Name':          data.applicant_name,
+    'Applicant Email':         data.applicant_email,
+    'Service':                 data.service,
+
+    'Organization Name':       data.org_name,
+    'Alternative Organization Name': data.org_name_alt,
+
+    'Office State':            data.office_state,
+    'Office LGA':               data.office_lga,
+    'Office City/Town/Village': data.office_city,
+    'Office Post Code':         data.office_postcode,
+    'Office House No.':         data.office_house,
+    'Office Street':            data.office_street,
+
+    'Minimum Trustees':        data.min_trustees,
+    'Maximum Trustees':        data.max_trustees,
+    'Trustee Tenure':          data.trustee_tenure,
+    'Custodian of Common Seal':data.custodian_of_seal,
+    'Governing Body':          data.governing_body,
+    'Application of Funds':    data.application_of_funds,
+    'Keeping of Accounts':     data.keeping_of_accounts,
+
+    'Aims & Objectives':       data.objectives.map((o, i) => `${i + 1}. ${o}`).join('\n'),
+    'Number of Trustees':      data.trustee_count,
+    'Trustees (JSON)':         JSON.stringify(data.trustees, null, 2),
+
+    'Submitted At':            data.submitted_at
+  };
+}
+
+async function saveToAirtable(data, onProgress) {
+  const notify = (msg) => { if (typeof onProgress === 'function') onProgress(msg); };
+  const fields = buildAirtableFields(data);
+
+  // 1) Create the record first, via the proxy
+  let record;
+  try {
+    record = await airtableFetch(encodeURIComponent(CNG_CONFIG.TABLE_SUBMISSIONS), {
+      method: 'POST',
+      body: JSON.stringify({ fields })
+    });
+  } catch (e) {
+    console.error('Airtable rejected the record:', e);
+    throw e;
+  }
+
+  // 2) Upload each selected file directly to its attachment field on the new record.
+  // The function only returns (and confirmSubmit only shows the success message) once
+  // every one of these uploads has finished — none are fired-and-forgotten.
+  const docFieldNames = data.group === 'llc_company_registration' ? DOC_FIELD_NAMES_LLC : DOC_FIELD_NAMES_NGO;
+  const files = getDocFiles();
+  const totalFiles = files.filter(Boolean).length;
+  let uploadedSoFar = 0;
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
+    if (!file) continue;
+    uploadedSoFar++;
+    notify(`Uploading document ${uploadedSoFar} of ${totalFiles}...`);
+    await uploadAttachment(record.id, docFieldNames[i], file);
+  }
+
+  return record;
+}
+
+// Uploads a real file's bytes to an Airtable attachment field via the Content API,
+// routed through the same serverless proxy with target:'content' so it's sent to
+// content.airtable.com instead of api.airtable.com.
+async function uploadAttachment(recordId, fieldName, file) {
+  const base64 = await fileToBase64(file);
+  const path = `${recordId}/${encodeURIComponent(fieldName)}/uploadAttachment`;
+  await airtableFetch(path, {
+    method: 'POST',
+    target: 'content',
+    table: CNG_CONFIG.TABLE_SUBMISSIONS,
+    body: JSON.stringify({
+      contentType: file.type || 'application/octet-stream',
+      filename: file.name,
+      file: base64
+    })
+  });
+}
+
+// Prefill from a link like data-capture.html?ref=BUS-2026-48213&email=you@example.com
+// (e.g. the "Continue to submit your details" button on app.html's post-payment
+// screen). Auto-runs the lookup so they land straight on the "Is this you?" card
+// instead of retyping what they just entered — but that card's own "Yes, that's
+// me — Continue" button stays a manual click, since it's a deliberate
+// acknowledgment step, not something to skip on their behalf.
+(function prefillFromQueryString() {
+  const params = new URLSearchParams(window.location.search);
+  const ref = params.get('ref');
+  const email = params.get('email');
+  if (ref) document.getElementById('inp-reference').value = ref;
+  if (email) document.getElementById('inp-verify-email').value = email;
+  if (ref && email) verifyReference();
+})();
+</script>
+</body>
+</html>

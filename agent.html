@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ComplianceNG — Agent Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#F5F3EE;color:#0E1A14;min-height:100vh}
+
+.field-label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#6B7068;margin-bottom:6px}
+.field-input{width:100%;padding:12px 14px;border:1.5px solid #D8D5CE;border-radius:8px;font-size:14px;color:#0E1A14;font-family:inherit;outline:none}
+.field-input:focus{border-color:#0D5C3A;box-shadow:0 0 0 3px rgba(13,92,58,.1)}
+.field-input[readonly]{background:#F5F3EE;color:#6B7068}
+.field-error{font-size:11px;color:#C0392B;margin-top:5px;display:none}
+.field-error.show{display:block}
+.field-hint{font-size:11px;color:#6B7068;margin-top:5px}
+
+/* ── LOGIN ── */
+.login-screen{min-height:100vh;background:#0D5C3A;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.login-card{background:#fff;border-radius:16px;padding:48px 40px;width:100%;max-width:400px;box-shadow:0 8px 40px rgba(0,0,0,.25)}
+.logo{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#0D5C3A}
+.logo span{color:#1A8C58}
+.login-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin:18px 0 6px}
+.login-sub{font-size:13px;color:#6B7068;margin-bottom:24px}
+.form-group{margin-bottom:16px}
+.login-btn{width:100%;background:#0D5C3A;color:#C6F135;border:none;border-radius:8px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Syne',sans-serif;transition:background .15s}
+.login-btn:hover{background:#085041}
+.login-btn:disabled{background:#D8D5CE;color:#999;cursor:not-allowed}
+.signup-link{text-align:center;font-size:13px;color:#6B7068;margin-top:16px}
+.signup-link a{color:#0D5C3A;font-weight:600;text-decoration:none}
+.forgot-link{text-align:right;font-size:12px;margin-top:-8px;margin-bottom:16px}
+.forgot-link a{color:#6B7068;text-decoration:none}
+.forgot-link a:hover{color:#0D5C3A}
+.err-general{font-size:12px;color:#C0392B;background:#FDEDEC;border:1px solid #F0B7B0;border-radius:6px;padding:9px 12px;margin-bottom:14px;display:none}
+.err-general.show{display:block}
+.success-general{font-size:12px;color:#0D5C3A;background:#E1F5EE;border:1px solid #B8E8CB;border-radius:6px;padding:9px 12px;margin-bottom:14px;display:none}
+.success-general.show{display:block}
+
+/* ── SHELL ── */
+.app{display:none}
+.app.active{display:flex;min-height:100vh}
+
+/* ── SIDEBAR ── */
+.sidebar{width:220px;background:#0E1A14;flex-shrink:0;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sidebar-logo{padding:24px 20px 20px;font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.sidebar-logo span{color:#C6F135}
+.sidebar-nav{padding:16px 0;flex:1}
+.nav-item{display:flex;align-items:center;gap:10px;padding:11px 20px;font-size:13px;font-weight:600;color:rgba(255,255,255,.55);cursor:pointer;transition:all .15s;border-left:3px solid transparent;text-decoration:none}
+.nav-item:hover{color:rgba(255,255,255,.9);background:rgba(255,255,255,.05)}
+.nav-item.active{color:#C6F135;background:rgba(198,241,53,.08);border-left-color:#C6F135}
+.nav-item .icon{font-size:16px;width:20px;text-align:center;flex-shrink:0}
+.nav-section-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.25);padding:16px 20px 6px}
+.sidebar-footer{padding:16px 20px;border-top:1px solid rgba(255,255,255,.08)}
+.logout-btn-side{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.6);padding:9px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.sidebar-verify-badge{margin:0 20px 14px;padding:8px 10px;border-radius:8px;font-size:11px;font-weight:600;text-align:center}
+.sidebar-verify-badge.verified{background:rgba(198,241,53,.12);color:#C6F135;border:1px solid rgba(198,241,53,.3)}
+.sidebar-verify-badge.unverified{background:rgba(255,179,71,.12);color:#FFB347;border:1px solid rgba(255,179,71,.3)}
+
+/* ── MAIN ── */
+.main{flex:1;overflow-y:auto}
+.topbar{background:#fff;border-bottom:1px solid #E2DFD8;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.page-title-bar{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:#0E1A14}
+.page-wrap{padding:24px 28px 60px;max-width:980px}
+.page{display:none}
+.page.active{display:block}
+
+/* ── HERO REFERRAL ── */
+.ref-hero{background:#0D5C3A;border-radius:14px;padding:28px;margin-bottom:20px;position:relative;overflow:hidden}
+.ref-hero::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;border:28px dashed rgba(198,241,53,.1)}
+.ref-hero-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:6px}
+.ref-hero-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:#fff;margin-bottom:16px}
+.ref-link-row{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.07);border-radius:8px;padding:10px 14px;margin-bottom:10px}
+.ref-link-text{flex:1;font-size:13px;color:#C6F135;font-family:monospace;word-break:break-all}
+.copy-link-btn{background:#C6F135;color:#0D5C3A;border:none;border-radius:6px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;flex-shrink:0}
+.copy-link-btn:hover{background:#B0DC20}
+.ref-share-row{display:flex;gap:8px;flex-wrap:wrap}
+.share-btn{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.8);padding:7px 14px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;text-decoration:none;transition:background .15s}
+.share-btn:hover{background:rgba(255,255,255,.18)}
+.share-btn.whatsapp{background:rgba(37,211,102,.2);border-color:rgba(37,211,102,.4);color:#4AF985}
+.share-btn.whatsapp:hover{background:rgba(37,211,102,.3)}
+.share-btn.community{background:rgba(198,241,53,.15);border-color:rgba(198,241,53,.35);color:#C6F135}
+.share-btn.community:hover{background:rgba(198,241,53,.25)}
+
+/* ── STATS ── */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.stat-card{background:#fff;border:1.5px solid #D8D5CE;border-radius:12px;padding:18px 16px}
+.stat-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#6B7068;margin-bottom:6px}
+.stat-value{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:#0D5C3A}
+.stat-sub{font-size:11px;color:#6B7068;margin-top:3px}
+
+/* ── COMMISSION CARD ── */
+.commission-card{background:#fff;border:1.5px solid #D8D5CE;border-radius:12px;padding:20px 22px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.commission-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#6B7068;margin-bottom:4px}
+.commission-value{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:#0D5C3A}
+.commission-desc{font-size:12px;color:#6B7068;margin-top:4px;line-height:1.5;max-width:420px}
+.commission-badge{background:#E1F5EE;color:#0D5C3A;border:1.5px solid #B8E8CB;border-radius:8px;padding:10px 18px;text-align:center;flex-shrink:0}
+.commission-badge-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#0D5C3A;margin-bottom:2px}
+.commission-badge-val{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:#085041}
+
+/* ── SECTIONS / CARDS ── */
+.section-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:#0E1A14;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.section-divider{flex:1;height:1px;background:#D8D5CE}
+.card{background:#fff;border:1.5px solid #D8D5CE;border-radius:12px;overflow:hidden;margin-bottom:20px}
+.card-pad{padding:24px}
+
+table{width:100%;border-collapse:collapse}
+thead tr{background:#F5F3EE}
+th{text-align:left;padding:10px 16px;font-size:10px;font-weight:700;color:#6B7068;text-transform:uppercase;letter-spacing:.06em}
+td{padding:12px 16px;font-size:13px;border-top:1px solid #F5F3EE}
+tr:hover td{background:#FAFAF8}
+.status-badge{display:inline-block;font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;letter-spacing:.04em}
+.status-paid{background:#E1F5EE;color:#0D5C3A}
+.status-unpaid{background:#FFF3E0;color:#E65100}
+.status-partial{background:#EDE7F6;color:#4527A0}
+.empty-state{text-align:center;padding:48px;color:#6B7068;font-size:14px}
+.empty-icon{font-size:32px;margin-bottom:10px}
+.loading{text-align:center;padding:32px;color:#6B7068;font-size:13px}
+
+/* ── PROFILE PAGE ── */
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.profile-avatar{width:64px;height:64px;border-radius:50%;background:#0D5C3A;color:#C6F135;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:24px;font-weight:800;margin-bottom:14px}
+.btn-primary-sm{background:#0D5C3A;color:#C6F135;border:none;border-radius:8px;padding:11px 22px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Syne',sans-serif}
+.btn-primary-sm:hover{background:#085041}
+.btn-primary-sm:disabled{background:#D8D5CE;color:#999;cursor:not-allowed}
+.save-msg{font-size:12px;margin-top:10px;display:none}
+.save-msg.success{color:#0D5C3A;display:block}
+.save-msg.error{color:#C0392B;display:block}
+
+/* ── VERIFICATION ── */
+.verify-banner{display:flex;align-items:center;gap:14px;background:#FFF8E8;border:1.5px solid #F5DEA0;border-radius:12px;padding:18px 20px;margin-bottom:20px}
+.verify-banner.verified{background:#E1F5EE;border-color:#B8E8CB}
+.verify-icon{font-size:28px;flex-shrink:0}
+.verify-text{flex:1}
+.verify-title{font-size:14px;font-weight:700;color:#92660B;margin-bottom:2px}
+.verify-banner.verified .verify-title{color:#0D5C3A}
+.verify-desc{font-size:12.5px;color:#6B7068;line-height:1.5}
+.verify-cta-btn{background:#0D5C3A;color:#C6F135;border:none;border-radius:8px;padding:9px 18px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:'Syne',sans-serif;white-space:nowrap;flex-shrink:0}
+
+.upload-zone{border:2px dashed #D8D5CE;border-radius:10px;padding:24px;text-align:center;cursor:pointer;transition:all .15s;position:relative;background:#F5F3EE}
+.upload-zone:hover{border-color:#0D5C3A;background:#F0FAF4}
+.upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.upload-icon{font-size:24px;margin-bottom:6px}
+.upload-text{font-size:13px;color:#6B7068}
+.upload-text strong{color:#0D5C3A}
+.upload-preview-name{font-size:12px;color:#0D5C3A;font-weight:600;margin-top:8px}
+
+/* ── WITHDRAWAL ── */
+.balance-card{background:#0D5C3A;border-radius:14px;padding:28px;margin-bottom:20px;color:#fff;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.balance-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:6px}
+.balance-value{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:#C6F135}
+.balance-sub{font-size:12px;color:rgba(255,255,255,.5);margin-top:4px}
+.withdraw-btn{background:#C6F135;color:#0D5C3A;border:none;border-radius:8px;padding:13px 26px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Syne',sans-serif;white-space:nowrap}
+.withdraw-btn:hover{background:#B0DC20}
+.withdraw-btn:disabled{background:rgba(255,255,255,.15);color:rgba(255,255,255,.4);cursor:not-allowed}
+.withdraw-locked-note{font-size:11.5px;color:#FFB347;margin-top:8px}
+
+.bank-display{display:flex;align-items:center;justify-content:space-between;background:#F5F3EE;border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.bank-display-info{font-size:13px}
+.bank-display-info strong{display:block;font-size:14px;margin-bottom:2px}
+.bank-display-info span{color:#6B7068;font-size:12px}
+.edit-bank-btn{background:#fff;border:1.5px solid #D8D5CE;border-radius:7px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;color:#0D5C3A}
+
+/* ── MODALS ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:998;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:16px;padding:32px;width:100%;max-width:440px;max-height:90vh;overflow-y:auto;box-shadow:0 8px 40px rgba(0,0,0,.25)}
+.modal-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;margin-bottom:6px}
+.modal-sub{font-size:13px;color:#6B7068;margin-bottom:22px;line-height:1.5}
+.modal-actions{display:flex;gap:10px;margin-top:20px}
+.btn-modal-cancel{flex:1;padding:12px;background:#F5F3EE;border:1.5px solid #D8D5CE;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;color:#0E1A14}
+.btn-modal-save{flex:2;padding:12px;background:#0D5C3A;color:#C6F135;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Syne',sans-serif}
+.btn-modal-save:disabled{background:#D8D5CE;color:#999;cursor:not-allowed}
+
+/* ── ID CARD PAGE ── */
+.idcard-locked{text-align:center;padding:60px 24px}
+.idcard-locked-icon{font-size:48px;margin-bottom:16px}
+.idcard-locked-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:8px}
+.idcard-locked-desc{font-size:13.5px;color:#6B7068;max-width:380px;margin:0 auto 20px;line-height:1.6}
+
+.idcard-wrap{display:flex;justify-content:center;padding:20px 0}
+.idcard{width:380px;background:#0D5C3A;border-radius:18px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.25);position:relative}
+.idcard-top{padding:24px 24px 18px;position:relative;overflow:hidden}
+.idcard-seal{position:absolute;top:-40px;right:-40px;width:140px;height:140px;border-radius:50%;border:18px dashed rgba(198,241,53,.12)}
+.idcard-logo{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:#fff;position:relative;z-index:2}
+.idcard-logo span{color:#C6F135}
+.idcard-badge-label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#C6F135;margin-top:14px;position:relative;z-index:2}
+.idcard-avatar{width:72px;height:72px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:#0D5C3A;margin:14px 0;position:relative;z-index:2;border:3px solid #C6F135}
+.idcard-name{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#fff;position:relative;z-index:2}
+.idcard-role{font-size:12px;color:rgba(255,255,255,.6);margin-top:2px;position:relative;z-index:2}
+.idcard-bottom{background:#fff;padding:18px 24px 22px}
+.idcard-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #F0EDE8;font-size:12.5px}
+.idcard-row:last-child{border-bottom:none}
+.idcard-row-label{color:#6B7068}
+.idcard-row-val{font-weight:700;color:#0E1A14}
+.idcard-verified-stamp{display:inline-flex;align-items:center;gap:5px;background:#E1F5EE;color:#0D5C3A;font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:20px;margin-top:10px}
+.idcard-link-box{background:#F5F3EE;border-radius:8px;padding:10px 12px;margin-top:12px;font-size:10.5px;font-family:monospace;color:#0D5C3A;word-break:break-all;text-align:center}
+.idcard-actions{display:flex;gap:10px;margin-top:16px;justify-content:center}
+
+/* ── MENU TOGGLE ── */
+.menu-toggle-btn {
+  background:none; border:none; font-size:20px;
+  cursor:pointer; color:#0E1A14; padding:2px 6px;
+  border-radius:6px; transition:background .15s;
+  line-height:1;
+}
+.menu-toggle-btn:hover { background:#F0EDE8; }
+.sidebar.collapsed { display:none; }
+
+/* ── STATS GRID 4-col ── */
+.stats-grid {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:14px; margin-bottom:20px;
+}
+
+/* ── FTAB (shared) ── */
+.ftab {
+  font-size:11.5px; font-weight:600; color:#6B7068;
+  background:#F5F3EE; border:1.5px solid #D8D5CE;
+  padding:5px 12px; border-radius:20px;
+  cursor:pointer; font-family:inherit; transition:all .15s;
+}
+.ftab:hover { border-color:#0D5C3A; color:#0D5C3A; }
+.ftab.active { background:#0D5C3A; color:#C6F135; border-color:#0D5C3A; }
+
+
+.toast{position:fixed;bottom:24px;right:24px;background:#0D5C3A;color:#C6F135;padding:10px 18px;border-radius:8px;font-size:13px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9999}
+.toast.show{opacity:1}
+
+.sidebar-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:999}
+.sidebar-backdrop.show{display:block}
+
+@media(max-width:860px){
+  .sidebar, .sidebar.collapsed{
+    display:flex;
+    position:fixed; left:0; top:0; height:100vh; width:250px; max-width:80vw;
+    transform:translateX(-100%); transition:transform .25s ease;
+    z-index:1000; box-shadow:2px 0 24px rgba(0,0,0,.3);
+  }
+  .sidebar.mobile-open{ transform:translateX(0); }
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .profile-grid{grid-template-columns:1fr}
+  .commission-card{flex-direction:column;align-items:flex-start}
+  .topbar{padding:14px 16px}
+  .page-wrap{padding:16px}
+  #table-content, #txns-full-table, #withdraw-history{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #table-content table, #txns-full-table table, #withdraw-history table{min-width:640px}
+  .modal{padding:24px 20px}
+}
+
+@media(max-width:480px){
+  .stats-grid{grid-template-columns:1fr}
+  .login-card{padding:32px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ LOGIN ══ -->
+<div class="login-screen" id="login-screen">
+  <div class="login-card">
+    <div class="logo">Compliance<span>NG</span></div>
+    <div class="login-title">Agent sign in</div>
+    <div class="login-sub">Access your referral dashboard and earnings</div>
+
+    <div class="err-general" id="err-general"></div>
+    <div class="success-general" id="success-general"></div>
+
+    <div class="form-group">
+      <label class="field-label">Email address</label>
+      <input class="field-input" type="email" id="l-email" placeholder="you@email.com"
+             onkeydown="if(event.key==='Enter') doLogin()">
+    </div>
+    <div class="form-group">
+      <label class="field-label">Password</label>
+      <input class="field-input" type="password" id="l-password" placeholder="Your password"
+             onkeydown="if(event.key==='Enter') doLogin()">
+    </div>
+    <div class="forgot-link"><a href="#" onclick="openForgotModal();return false;">Forgot password?</a></div>
+
+    <button class="login-btn" id="login-btn" onclick="doLogin()">Sign in →</button>
+    <div class="signup-link">Not an agent yet? <a href="agent-signup.html">Sign up free</a></div>
+  </div>
+</div>
+
+<!-- ══ APP ══ -->
+<div class="app" id="app">
+
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-logo">Compliance<span>NG</span></div>
+    <div class="sidebar-verify-badge unverified" id="sidebar-verify-badge">⏳ Pending verification</div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <div class="nav-item active" onclick="showPage('dashboard',this)"><span class="icon">📊</span> Dashboard</div>
+      <div class="nav-section-label">Activity</div>
+      <div class="nav-item" onclick="showPage('transactions',this)"><span class="icon">📋</span> Transactions</div>
+      <div class="nav-section-label">Account</div>
+      <div class="nav-item" onclick="showPage('profile',this)"><span class="icon">👤</span> Profile</div>
+      <div class="nav-item" onclick="showPage('verification',this)"><span class="icon">✅</span> Verification</div>
+      <div class="nav-item" onclick="showPage('idcard',this)"><span class="icon">🪪</span> Agent ID Card</div>
+      <div class="nav-section-label">Earnings</div>
+      <div class="nav-item" onclick="showPage('withdraw',this)"><span class="icon">💳</span> Withdraw</div>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="logout-btn-side" onclick="doLogout()">Sign out</button>
+    </div>
+  </div>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="closeSidebarMobile()"></div>
+
+  <div class="main">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="menu-toggle-btn" onclick="toggleSidebar()" id="menu-toggle-btn" title="Toggle menu">☰</button>
+        <div class="page-title-bar" id="page-title">Dashboard</div>
+      </div>
+    </div>
+
+    <div class="page-wrap">
+
+      <!-- ══════════ DASHBOARD ══════════ -->
+      <div class="page active" id="page-dashboard">
+
+        <!-- Referral hero -->
+        <div class="ref-hero">
+          <div class="ref-hero-label">Your referral link</div>
+          <div class="ref-hero-title">Share this link — earn on every order & every agent you recruit</div>
+          <div class="ref-link-row">
+            <div class="ref-link-text" id="ref-link-display">—</div>
+            <button class="copy-link-btn" onclick="copyRefLink()">Copy link</button>
+          </div>
+          <div class="ref-share-row">
+            <button class="share-btn whatsapp" onclick="shareWhatsApp()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              Share on WhatsApp
+            </button>
+            <button class="share-btn" onclick="copyRefLink()">📋 Copy link</button>
+            <a class="share-btn community" href="https://chat.whatsapp.com/IuPDcPKmAIn4bQfvaS2VVD" target="_blank">👥 Join Agent Community</a>
+          </div>
+        </div>
+
+        <!-- Earn ₦1,500 banner -->
+        <div style="background:linear-gradient(135deg,#0D5C3A,#085041);border-radius:12px;padding:16px 20px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="font-size:28px">🤝</span>
+            <div>
+              <div style="font-size:14px;font-weight:700;color:#fff">Earn ₦1,500 for every agent you recruit</div>
+              <div style="font-size:12px;color:rgba(255,255,255,.65);margin-top:2px">Share your link with friends who want to become agents. When they pay their registration fee, you earn ₦1,500.</div>
+            </div>
+          </div>
+          <button onclick="copyRecruitLink()" style="background:#C6F135;color:#0D5C3A;border:none;border-radius:8px;padding:10px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Syne',sans-serif;white-space:nowrap;flex-shrink:0">Copy agent recruit link</button>
+        </div>
+
+        <!-- Stats grid -->
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-label">Client referrals</div><div class="stat-value" id="stat-refs">—</div><div class="stat-sub">Clients you referred</div></div>
+          <div class="stat-card"><div class="stat-label">Converted</div><div class="stat-value" id="stat-conv">—</div><div class="stat-sub">Completed payments</div></div>
+          <div class="stat-card"><div class="stat-label">Agents recruited</div><div class="stat-value" id="stat-recruited">—</div><div class="stat-sub">Agents you invited</div></div>
+          <div class="stat-card"><div class="stat-label">Total earned</div><div class="stat-value" id="stat-earned">—</div><div class="stat-sub">All time</div></div>
+          <div class="stat-card"><div class="stat-label">Pending agent referral bonus</div><div class="stat-value" id="stat-recruit-bonus">—</div><div class="stat-sub">Not yet withdrawn</div></div>
+          <div class="stat-card"><div class="stat-label">Pending client commission</div><div class="stat-value" id="stat-awaiting-val">—</div><div class="stat-sub">Pending service done</div></div>
+          <div class="stat-card"><div class="stat-label">Available balance</div><div class="stat-value" id="stat-pending">—</div><div class="stat-sub">Ready to withdraw</div></div>
+          <div class="stat-card"><div class="stat-label">Commission rate</div><div class="stat-value" id="stat-rate-display">—</div><div class="stat-sub"><span id="agent-code-badge-inline">—</span></div></div>
+        </div>
+
+        <!-- Payment / registration fee card -->
+        <div class="section-title" style="margin-top:4px">Registration fee <div class="section-divider"></div>
+          <button onclick="showPage('verification',document.querySelectorAll('.nav-item')[3])" style="font-size:11px;padding:4px 12px;background:#F5F3EE;border:1.5px solid #D8D5CE;border-radius:20px;cursor:pointer;font-family:inherit;color:#0D5C3A;font-weight:700">Verification →</button>
+        </div>
+        <div class="card card-pad" style="margin-bottom:20px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+            <div>
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#6B7068;margin-bottom:6px">Agent type</div>
+              <div style="font-size:16px;font-weight:700;color:#0E1A14;margin-bottom:2px" id="agent-type-display">—</div>
+              <div style="font-size:12px;color:#6B7068" id="agent-type-desc">—</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0">
+              <div style="font-size:28px;font-weight:800;font-family:'Syne',sans-serif;color:#0D5C3A;margin-bottom:4px" id="fee-amount-display">—</div>
+              <div style="font-size:12px;font-weight:600;margin-bottom:10px" id="reg-fee-inline-status">—</div>
+              <button id="pay-reg-fee-dash-btn" onclick="payRegistrationFee()"
+                style="display:none;background:#0D5C3A;color:#C6F135;border:none;border-radius:8px;padding:11px 24px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Syne',sans-serif">
+                🔒 Pay registration fee
+              </button>
+            </div>
+          </div>
+          <div id="reg-fee-paid-details" style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid #F0EDE8;font-size:12px;color:#6B7068"></div>
+        </div>
+
+        <!-- Recent transactions (max 10) -->
+        <div class="section-title">Recent transactions <div class="section-divider"></div>
+          <button onclick="showPage('transactions',document.querySelectorAll('.nav-item')[6])" style="font-size:11px;padding:4px 12px;background:#F5F3EE;border:1.5px solid #D8D5CE;border-radius:20px;cursor:pointer;font-family:inherit;color:#0D5C3A;font-weight:700">View all →</button>
+        </div>
+        <div class="card"><div id="table-content"><div class="loading">Loading...</div></div></div>
+      </div>
+
+      <!-- ══════════ TRANSACTIONS ══════════ -->
+      <div class="page" id="page-transactions">
+        <!-- Controls -->
+        <div style="background:#fff;border:1.5px solid #D8D5CE;border-radius:12px;padding:12px 16px;margin-bottom:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:180px;background:#F5F3EE;border:1.5px solid #D8D5CE;border-radius:8px;padding:7px 12px">
+            <span style="opacity:.55">🔍</span>
+            <input id="txn-search-agent" type="text" placeholder="Search by reference, service…"
+                   style="border:none;background:none;outline:none;font-size:13px;font-family:inherit;color:#0E1A14;width:100%"
+                   oninput="renderAgentTxns()">
+          </div>
+          <select id="txn-type-filter" onchange="renderAgentTxns()"
+            style="padding:7px 10px;border:1.5px solid #D8D5CE;border-radius:8px;font-size:12px;font-weight:600;font-family:inherit;background:#fff;outline:none;cursor:pointer">
+            <option value="all">All transactions</option>
+            <option value="client">Client referrals</option>
+            <option value="agent">Agent referrals</option>
+            <option value="withdrawal">Withdrawals</option>
+          </select>
+          <select id="txn-sort-agent" onchange="renderAgentTxns()"
+            style="padding:7px 10px;border:1.5px solid #D8D5CE;border-radius:8px;font-size:12px;font-weight:600;font-family:inherit;background:#fff;outline:none;cursor:pointer">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="amount-high">Highest amount</option>
+            <option value="amount-low">Lowest amount</option>
+          </select>
+          <div style="font-size:12px;font-weight:600;color:#6B7068;background:#F5F3EE;border:1.5px solid #D8D5CE;padding:5px 12px;border-radius:20px;white-space:nowrap" id="txn-agent-count">—</div>
+        </div>
+
+        <!-- Filter tabs -->
+        <div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap">
+          <button class="ftab active" onclick="setAgentTxnFilter('all',this)">All</button>
+          <button class="ftab" onclick="setAgentTxnFilter('Paid',this)">Paid</button>
+          <button class="ftab" onclick="setAgentTxnFilter('Unpaid',this)">Unpaid</button>
+          <button class="ftab" onclick="setAgentTxnFilter('Partially Paid',this)">Partial</button>
+        </div>
+
+        <div class="card"><div id="txns-full-table"><div class="loading">Loading...</div></div></div>
+
+        <!-- Pagination -->
+        <div id="txn-pagination" style="display:none;justify-content:center;align-items:center;gap:14px;margin-top:14px;padding:12px;background:#fff;border:1.5px solid #D8D5CE;border-radius:12px">
+          <button onclick="txnPageNav(-1)" id="txn-prev-btn" style="padding:8px 18px;background:#F5F3EE;border:1.5px solid #D8D5CE;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;color:#0D5C3A">← Prev</button>
+          <span id="txn-page-info" style="font-size:13px;font-weight:600;color:#6B7068;min-width:80px;text-align:center">Page 1</span>
+          <button onclick="txnPageNav(1)" id="txn-next-btn" style="padding:8px 18px;background:#F5F3EE;border:1.5px solid #D8D5CE;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;color:#0D5C3A">Next →</button>
+        </div>
+      </div>
+
+      <!-- ══════════ PROFILE ══════════ -->
+      <div class="page" id="page-profile">
+        <div class="card card-pad">
+          <div style="display:flex;align-items:center;gap:20px;margin-bottom:22px">
+            <div style="position:relative">
+              <div class="profile-avatar" id="profile-avatar">—</div>
+              <label style="position:absolute;bottom:-4px;right:-4px;width:24px;height:24px;background:#C6F135;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;border:2px solid #fff" title="Change photo">
+                ✏️
+                <input type="file" accept="image/*" style="display:none" onchange="uploadProfilePhoto(this)">
+              </label>
+            </div>
+            <div>
+              <div style="font-size:15px;font-weight:700" id="profile-name-display">—</div>
+              <div style="font-size:12px;color:#6B7068" id="profile-code-display">—</div>
+              <div id="photo-upload-status" style="font-size:11px;color:#0D5C3A;margin-top:4px"></div>
+            </div>
+          </div>
+          <div class="profile-grid">
+            <div class="form-group">
+              <label class="field-label">Full name</label>
+              <input class="field-input" id="pf-name" type="text">
+            </div>
+            <div class="form-group">
+              <label class="field-label">Phone (WhatsApp)</label>
+              <input class="field-input" id="pf-phone" type="tel">
+            </div>
+            <div class="form-group">
+              <label class="field-label">Email address</label>
+              <input class="field-input" id="pf-email" type="email" readonly>
+              <div class="field-hint">Email cannot be changed. Contact support if needed.</div>
+            </div>
+            <div class="form-group">
+              <label class="field-label">Agent code</label>
+              <input class="field-input" id="pf-code" type="text" readonly>
+            </div>
+          </div>
+          <button class="btn-primary-sm" onclick="saveProfile()" id="profile-save-btn">Save changes</button>
+          <div class="save-msg" id="profile-save-msg"></div>
+        </div>
+
+        <div class="section-title">Security <div class="section-divider"></div></div>
+        <div class="card card-pad">
+          <div class="form-group">
+            <label class="field-label">Current password</label>
+            <input class="field-input" id="pw-current" type="password" placeholder="Enter current password">
+          </div>
+          <div class="profile-grid">
+            <div class="form-group">
+              <label class="field-label">New password</label>
+              <input class="field-input" id="pw-new" type="password" placeholder="Min. 8 characters">
+            </div>
+            <div class="form-group">
+              <label class="field-label">Confirm new password</label>
+              <input class="field-input" id="pw-confirm" type="password" placeholder="Repeat new password">
+            </div>
+          </div>
+          <button class="btn-primary-sm" onclick="changePassword()" id="pw-save-btn">Update password</button>
+          <div class="save-msg" id="pw-save-msg"></div>
+        </div>
+
+        <div class="card" style="padding:20px">
+          <div style="font-size:14px;font-weight:700;margin-bottom:4px">Your data</div>
+          <div style="font-size:12.5px;color:#6B7068;margin-bottom:16px">Under the Nigeria Data Protection Act, you can download a copy of your data or request your account be deleted at any time.</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn-primary-sm" style="background:#F5F3EE;color:#0E1A14;border:1.5px solid #D8D5CE" onclick="downloadMyData()">⬇️ Download my data</button>
+            <button class="btn-primary-sm" style="background:#FDEDEC;color:#C0392B;border:1.5px solid #F0B7B0" onclick="openDeletionRequestModal()">🗑️ Request account deletion</button>
+          </div>
+          <div class="save-msg" id="privacy-action-msg"></div>
+        </div>
+      </div>
+
+      <!-- ══════════ VERIFICATION ══════════ -->
+      <div class="page" id="page-verification">
+        <div class="verify-banner" id="verify-banner-main">
+          <div class="verify-icon" id="verify-banner-icon">⏳</div>
+          <div class="verify-text">
+            <div class="verify-title" id="verify-banner-title">Verification pending</div>
+            <div class="verify-desc" id="verify-banner-desc">Submit your details below to get verified. Verification unlocks withdrawals and your digital Agent ID card.</div>
+          </div>
+        </div>
+
+        <div class="card card-pad" id="verify-form-card">
+          <div class="form-group">
+            <label class="field-label">Full legal name (as on ID)</label>
+            <input class="field-input" id="vf-legal-name" type="text" placeholder="e.g. Adebayo Tunde Okafor">
+          </div>
+          <div class="form-group">
+            <label class="field-label">ID type</label>
+            <select class="field-input" id="vf-id-type">
+              <option value="NIN">National ID (NIN)</option>
+              <option value="Voters Card">Voter's Card</option>
+              <option value="Drivers License">Driver's Licence</option>
+              <option value="International Passport">International Passport</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="field-label">ID number</label>
+            <input class="field-input" id="vf-id-number" type="text" placeholder="Enter your ID number">
+          </div>
+          <div class="form-group">
+            <label class="field-label">Upload ID document (photo or scan)</label>
+            <div class="upload-zone" id="vf-upload-zone">
+              <input type="file" accept="image/*,.pdf" onchange="handleIdUpload(this)">
+              <div class="upload-icon">📎</div>
+              <div class="upload-text"><strong>Click to upload</strong> your ID document</div>
+              <div class="upload-preview-name" id="vf-upload-preview"></div>
+            </div>
+            <div class="field-hint">Photo will be stored securely. Accepted: JPG, PNG, PDF. Max 5MB.</div>
+          </div>
+          <div class="form-group">
+            <label class="field-label">Store / Kiosk front photo <span id="vf-store-label-tag" style="color:#6B7068;font-weight:400;text-transform:none">(optional)</span></label>
+            <div class="upload-zone" id="vf-store-zone">
+              <input type="file" accept="image/*" onchange="handleStoreUpload(this)">
+              <div class="upload-icon">🏪</div>
+              <div class="upload-text"><strong>Click to upload</strong> a photo of your store or office front</div>
+              <div class="upload-preview-name" id="vf-store-preview"></div>
+            </div>
+          </div>
+
+          <div style="background:#FFF8E8;border:1.5px solid #F5DEA0;border-radius:10px;padding:14px 16px;margin-bottom:18px">
+            <div style="font-size:13px;font-weight:700;color:#92660B;margin-bottom:4px">⚠️ Registration fee required</div>
+            <div style="font-size:12.5px;color:#6B7068;line-height:1.6">A one-time registration fee of <strong>₦<span id="vf-reg-fee-amount">10,000</span></strong> is required to complete your verification. You can pay this fee from your dashboard after submitting your documents. Verification will only be approved once payment is confirmed.</div>
+          </div>
+
+          <button class="btn-primary-sm" onclick="submitVerification()" id="verify-submit-btn">Submit for verification</button>
+          <div class="save-msg" id="verify-save-msg"></div>
+        </div>
+      </div>
+
+      <!-- ══════════ ID CARD ══════════ -->
+      <div class="page" id="page-idcard">
+        <div id="idcard-locked-view" class="card">
+          <div class="idcard-locked">
+            <div class="idcard-locked-icon">🔒</div>
+            <div class="idcard-locked-title">ID card locked</div>
+            <div class="idcard-locked-desc">Your digital Agent ID card unlocks once your account is verified. Complete the verification form to get your ID and start showcasing it in the field.</div>
+            <button class="btn-primary-sm" onclick="showPage('verification', document.querySelectorAll('.nav-item')[2])">Go to verification →</button>
+          </div>
+        </div>
+
+        <div id="idcard-unlocked-view" style="display:none">
+          <div class="idcard-wrap">
+            <div class="idcard">
+              <div class="idcard-top">
+                <div class="idcard-seal"></div>
+                <div class="idcard-logo">Compliance<span>NG</span></div>
+                <div class="idcard-badge-label">Official Field Agent</div>
+                <div class="idcard-avatar" id="idcard-avatar">—</div>
+                <div class="idcard-name" id="idcard-name">—</div>
+                <div class="idcard-role" id="idcard-code-role">Agent Code: —</div>
+              </div>
+              <div class="idcard-bottom">
+                <div class="idcard-row"><span class="idcard-row-label">Phone</span><span class="idcard-row-val" id="idcard-phone">—</span></div>
+                <div class="idcard-row"><span class="idcard-row-label">Joined</span><span class="idcard-row-val" id="idcard-joined">—</span></div>
+                <div class="idcard-row"><span class="idcard-row-label">Status</span><span class="idcard-row-val" style="color:#0D5C3A">Active Agent</span></div>
+                <div style="text-align:center"><span class="idcard-verified-stamp">✓ Verified Agent</span></div>
+                <div class="idcard-link-box" id="idcard-link-box">—</div>
+              </div>
+            </div>
+          </div>
+          <div class="idcard-actions">
+            <button class="btn-primary-sm" onclick="window.print()">🖨️ Print / Save as PDF</button>
+            <button class="btn-primary-sm" style="background:#C6F135;color:#0D5C3A" onclick="copyIdLink()">📋 Copy my link</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════ WITHDRAW ══════════ -->
+      <div class="page" id="page-withdraw">
+        <div class="balance-card">
+          <div>
+            <div class="balance-label">Available balance</div>
+            <div class="balance-value" id="withdraw-balance">₦0</div>
+            <div class="balance-sub">Minimum withdrawal: ₦5,000</div>
+          </div>
+          <div>
+            <button class="withdraw-btn" id="withdraw-btn" onclick="openWithdrawModal()">Request withdrawal</button>
+            <div class="withdraw-locked-note" id="withdraw-locked-note" style="display:none">🔒 Verify your account to enable withdrawals</div>
+          </div>
+        </div>
+
+        <div class="section-title">Registration fee <div class="section-divider"></div></div>
+        <div class="card card-pad" id="reg-fee-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+            <div>
+              <div style="font-size:14px;font-weight:700;margin-bottom:4px">One-time agent registration fee</div>
+              <div style="font-size:12.5px;color:#6B7068;line-height:1.55">This ₦<span id="reg-fee-card-amount">10,000</span> fee is required to complete your verification and unlock withdrawals. It is paid once only.</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0">
+              <div id="reg-fee-status-display" style="font-size:13px;font-weight:600;margin-bottom:8px">—</div>
+              <button id="pay-reg-fee-btn" onclick="payRegistrationFee()"
+                style="background:#C6F135;color:#0D5C3A;border:none;border-radius:8px;padding:11px 22px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Syne',sans-serif;display:none">
+                🔒 Pay ₦<span id="pay-reg-fee-btn-amount">5,000</span> now
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title">Withdrawal details <div class="section-divider"></div></div>
+        <div class="card card-pad" id="bank-form-card">
+          <div id="bank-display-view" style="display:none">
+            <div class="bank-display">
+              <div class="bank-display-info">
+                <strong id="bd-bank-name">—</strong>
+                <span id="bd-account-info">—</span>
+              </div>
+              <button class="edit-bank-btn" onclick="editBankDetails()">✏️ Edit</button>
+            </div>
+          </div>
+
+          <div id="bank-edit-view">
+            <div class="profile-grid">
+              <div class="form-group">
+                <label class="field-label">Bank name</label>
+                <input class="field-input" id="bk-bank-name" type="text" placeholder="e.g. GTBank">
+              </div>
+              <div class="form-group">
+                <label class="field-label">Account number</label>
+                <input class="field-input" id="bk-account-number" type="text" placeholder="10-digit account number" maxlength="10">
+              </div>
+              <div class="form-group">
+                <label class="field-label">Account name</label>
+                <input class="field-input" id="bk-account-name" type="text" placeholder="As it appears on your account">
+              </div>
+            </div>
+            <button class="btn-primary-sm" onclick="saveBankDetails()" id="bank-save-btn">Save withdrawal details</button>
+            <div class="save-msg" id="bank-save-msg"></div>
+          </div>
+        </div>
+
+        <div class="section-title">Withdrawal history <div class="section-divider"></div></div>
+        <div class="card"><div id="withdraw-history"><div class="loading">No withdrawal requests yet</div></div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══ WITHDRAW MODAL ══ -->
+<div class="modal-overlay" id="withdraw-modal">
+  <div class="modal">
+    <div class="modal-title">Request withdrawal</div>
+    <div class="modal-sub">Withdrawals are processed manually within 3–5 working days to your saved bank account.</div>
+    <div class="form-group">
+      <label class="field-label">Amount to withdraw (₦)</label>
+      <input class="field-input" id="wd-amount" type="number" min="5000" placeholder="Minimum ₦5,000">
+      <div class="field-hint" id="wd-balance-hint">Available: ₦0</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-modal-cancel" onclick="closeWithdrawModal()">Cancel</button>
+      <button class="btn-modal-save" id="wd-submit-btn" onclick="submitWithdrawal()">Submit request</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FORGOT PASSWORD MODAL ══ -->
+<div class="modal-overlay" id="forgot-modal">
+  <div class="modal">
+    <div class="modal-title">Reset your password</div>
+    <div class="modal-sub">Enter your registered email. Our team will manually verify and reset your password — you'll be contacted via WhatsApp or email.</div>
+    <div class="form-group">
+      <label class="field-label">Email address</label>
+      <input class="field-input" id="fp-email" type="email" placeholder="you@email.com">
+    </div>
+    <div class="save-msg" id="fp-msg"></div>
+    <div class="modal-actions">
+      <button class="btn-modal-cancel" onclick="closeForgotModal()">Cancel</button>
+      <button class="btn-modal-save" id="fp-submit-btn" onclick="submitForgotPassword()">Send request</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-overlay" id="deletion-request-modal">
+  <div class="modal">
+    <div class="modal-title">Request account deletion</div>
+    <div class="modal-sub">This submits a request to our team, who will review and confirm with you before anything is deleted — we may need to retain some records for tax/legal reasons even after your account is closed. This isn't instant.</div>
+    <div class="form-group">
+      <label class="field-label">Anything you'd like us to know? (optional)</label>
+      <textarea class="field-input" id="deletion-note" rows="3" style="resize:vertical;font-family:inherit" placeholder="e.g. reason for leaving, or specific data you want removed"></textarea>
+    </div>
+    <div class="save-msg" id="deletion-request-msg"></div>
+    <div class="modal-actions">
+      <button class="btn-modal-cancel" onclick="closeDeletionRequestModal()">Cancel</button>
+      <button class="btn-modal-save" id="deletion-request-btn" onclick="submitDeletionRequest()" style="background:#C0392B">Submit request</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════════════
+// CONFIG (all credentials here — edit only this block)
+// ════════════════════════════════════════════════════════════════
+const CNG_CONFIG = {
+  API_BASE: '/api',
+  TABLE_AGENTS:    'Agents',
+  TABLE_APPS:      'Applications',
+  TABLE_PAYMENTS:  'Confirmed Payments',
+  TABLE_WITHDRAWALS: 'Withdrawals',
+  SITE_URL: 'https://compliance.ng',
+  WA_NUMBER: '2347047381886',
+  WA_COMMUNITY_LINK: 'https://chat.whatsapp.com/IuPDcPKmAIn4bQfvaS2VVD',
+  DEFAULT_COMMISSION_RATE: 0.30,
+  MIN_WITHDRAWAL: 5000,
+  PAYSTACK_KEY: 'pk_live_1b3df5e2a5de04cc89faf451ce1b88eef0d7dbc8',  // ← paste your Paystack public key
+  FEE_DIGITAL:  5000,   // Agents without store — digital marketing materials
+  FEE_PHYSICAL: 5000,   // Agents with store/kiosk — physical branded materials
+};
+
+function getRegFeeAmount() {
+  const isPhysical = agentData?.['Agent Type'] === 'physical';
+  return isPhysical ? CNG_CONFIG.FEE_PHYSICAL : CNG_CONFIG.FEE_DIGITAL;
+}
+
+async function airtableFetch(path, options = {}) {
+  const agentToken = sessionStorage.getItem('cng_agent_token');
+  const res = await fetch(`${CNG_CONFIG.API_BASE}/airtable?path=${encodeURIComponent(path)}`, {
+    method: options.method || 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(agentToken ? { 'X-Agent-Token': agentToken } : {}),
+      ...(options.headers || {})
+    },
+    body: options.body
+  });
+  let body;
+  try { body = await res.json(); } catch(e) { body = {}; }
+  if (!res.ok) {
+    const msg = body?.error?.message || body?.error || `HTTP ${res.status}`;
+    throw new Error(`Airtable ${res.status}: ${msg}`);
+  }
+  return body;
+}
+
+let agentData = null;
+let allMyRecords = [];
+let allMyWithdrawals = [];
+let allActivity = [];
+let availableBalance = 0;
+
+// ══════════════════════════════════════════════════════════════
+// LOGIN / SESSION
+// ══════════════════════════════════════════════════════════════
+function decodeTokenExpiry(token) {
+  try {
+    const [payloadB64] = (token || '').split('.');
+    const payload = JSON.parse(atob(payloadB64));
+    return typeof payload.exp === 'number' ? payload.exp : 0;
+  } catch(e) { return 0; }
+}
+
+async function doLogin() {
+  const email = document.getElementById('l-email').value.trim().toLowerCase();
+  const pw    = document.getElementById('l-password').value;
+  const errEl = document.getElementById('err-general');
+  const btn   = document.getElementById('login-btn');
+
+  if (!email || !pw) {
+    errEl.textContent = 'Please enter your email and password.';
+    errEl.classList.add('show');
+    return;
+  }
+  btn.disabled = true; btn.textContent = 'Signing in...';
+  errEl.classList.remove('show');
+
+  try {
+    const res = await fetch(`${CNG_CONFIG.API_BASE}/agent`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'login', email, password: pw })
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(body.error || 'Login failed');
+
+    sessionStorage.setItem('cng_agent_token', body.token);
+    agentData = body.agent;
+    sessionStorage.setItem('cng_agent_session', JSON.stringify(agentData));
+    showDashboard();
+  } catch(e) {
+    errEl.textContent = e.message; errEl.classList.add('show');
+    btn.disabled = false; btn.textContent = 'Sign in →';
+  }
+}
+
+function doLogout() {
+  sessionStorage.removeItem('cng_agent_session');
+  sessionStorage.removeItem('cng_agent_token');
+  agentData = null;
+  document.getElementById('app').classList.remove('active');
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('l-password').value = '';
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const saved = sessionStorage.getItem('cng_agent_session');
+  const token = sessionStorage.getItem('cng_agent_token');
+  if (saved && token && decodeTokenExpiry(token) > Date.now()) {
+    try {
+      const parsed = JSON.parse(saved);
+      if (!parsed || !parsed.record_id) {
+        sessionStorage.removeItem('cng_agent_session');
+        sessionStorage.removeItem('cng_agent_token');
+      } else {
+        agentData = parsed;
+        showDashboard();
+      }
+    }
+    catch(e) {
+      sessionStorage.removeItem('cng_agent_session');
+      sessionStorage.removeItem('cng_agent_token');
+    }
+  } else if (saved || token) {
+    // Missing or expired token — discard whatever's left so the login
+    // screen shows cleanly instead of a broken dashboard.
+    sessionStorage.removeItem('cng_agent_session');
+    sessionStorage.removeItem('cng_agent_token');
+  }
+  if (sessionStorage.getItem('cng_open_forgot') === '1') {
+    sessionStorage.removeItem('cng_open_forgot');
+    setTimeout(openForgotModal, 200);
+  }
+});
+
+// ══════════════════════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════════════════════
+const PAGE_TITLES = {
+  dashboard:'Dashboard', transactions:'Transactions', profile:'Profile',
+  verification:'Verification', idcard:'Agent ID Card', withdraw:'Withdraw'
+};
+function showPage(name, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  if (el) el.classList.add('active');
+  document.getElementById('page-title').textContent = PAGE_TITLES[name] || name;
+  if (window.innerWidth <= 860) closeSidebarMobile();
+}
+
+// ══════════════════════════════════════════════════════════════
+// SHOW DASHBOARD (entry point after login)
+// ══════════════════════════════════════════════════════════════
+function showDashboard() {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app').classList.add('active');
+
+  const code = agentData['Code'];
+  const rate = agentData['Commission Rate'] || CNG_CONFIG.DEFAULT_COMMISSION_RATE;
+  const link = `${CNG_CONFIG.SITE_URL}?ref=${code}`;
+  const initials = (agentData['Name'] || '?').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+
+  document.getElementById('ref-link-display').textContent = link;
+  const codeBadge = document.getElementById('agent-code-badge-inline');
+  if (codeBadge) codeBadge.textContent = code;
+  const rateEl = document.getElementById('stat-rate-display');
+  if (rateEl) rateEl.textContent = Math.round(rate*100)+'%';
+
+  // Profile fields
+  document.getElementById('profile-avatar').textContent = initials;
+  document.getElementById('profile-name-display').textContent = agentData['Name'] || '—';
+  document.getElementById('profile-code-display').textContent = 'Code: ' + code;
+
+  // Load profile photo
+  const photoUrl = agentData['Profile Photo URL'];
+  if (photoUrl) setTimeout(() => setProfilePhotoImgFromDataUrl(photoUrl), 50);
+
+  document.getElementById('pf-name').value  = agentData['Name'] || '';
+  document.getElementById('pf-phone').value = agentData['Phone'] || '';
+  document.getElementById('pf-email').value = agentData['Email'] || '';
+  document.getElementById('pf-code').value  = code;
+
+  // Bank details
+  if (agentData['Bank Name']) {
+    document.getElementById('bd-bank-name').textContent    = agentData['Bank Name'];
+    document.getElementById('bd-account-info').textContent = `${agentData['Account Number'] || ''} · ${agentData['Account Name'] || ''}`;
+    document.getElementById('bank-display-view').style.display = 'block';
+    document.getElementById('bank-edit-view').style.display    = 'none';
+  }
+
+  updateVerificationUI();
+  updateRegFeeUI();
+  renderFeeStatus();
+  loadTransactions(code);
+}
+
+// ── Menu toggle ──────────────────────────────────────────────
+function toggleSidebar() {
+  const sb = document.getElementById('sidebar');
+  const bd = document.getElementById('sidebar-backdrop');
+  if (window.innerWidth <= 860) {
+    const opening = !sb.classList.contains('mobile-open');
+    sb.classList.toggle('mobile-open', opening);
+    if (bd) bd.classList.toggle('show', opening);
+  } else {
+    sb.classList.toggle('collapsed');
+  }
+}
+function closeSidebarMobile() {
+  const sb = document.getElementById('sidebar');
+  const bd = document.getElementById('sidebar-backdrop');
+  sb.classList.remove('mobile-open');
+  if (bd) bd.classList.remove('show');
+}
+
+
+// ══════════════════════════════════════════════════════════════
+// VERIFICATION STATE
+// ══════════════════════════════════════════════════════════════
+function isVerified() {
+  return agentData &&
+    agentData['Verification Status'] === 'Verified' &&
+    (agentData['Registration Fee Paid'] === true || agentData['Registration Fee Paid'] === 'true');
+}
+
+function getVerificationState() {
+  const status  = agentData?.['Verification Status'] || '';
+  const feePaid = agentData?.['Registration Fee Paid'] === true || agentData?.['Registration Fee Paid'] === 'true';
+
+  if (status === 'Verified' && feePaid)  return 'fully_verified';
+  if (status === 'Verified' && !feePaid) return 'approved_unpaid'; // admin approved but fee not yet paid
+  if (status === 'Pending Review' && feePaid)  return 'pending_fee_paid';
+  if (status === 'Pending Review' && !feePaid) return 'pending_no_fee';
+  return 'not_submitted';
+}
+
+function updateVerificationUI() {
+  const state = getVerificationState();
+  const sidebarBadge = document.getElementById('sidebar-verify-badge');
+  const banner       = document.getElementById('verify-banner-main');
+  const icon         = document.getElementById('verify-banner-icon');
+  const title        = document.getElementById('verify-banner-title');
+  const desc         = document.getElementById('verify-banner-desc');
+  const withdrawBtn  = document.getElementById('withdraw-btn');
+  const lockedNote   = document.getElementById('withdraw-locked-note');
+  const idLocked     = document.getElementById('idcard-locked-view');
+  const idUnlocked   = document.getElementById('idcard-unlocked-view');
+  const formCard     = document.getElementById('verify-form-card');
+  const feeAmountStr = getRegFeeAmount().toLocaleString();
+
+  const stateConfig = {
+    fully_verified: {
+      sidebar: '✓ Verified Agent', sidebarCls: 'sidebar-verify-badge verified',
+      bannerCls: 'verified', icon: '✅',
+      titleText: 'Your account is fully verified',
+      descText: 'You have full access to withdrawals and your digital Agent ID card.',
+      showForm: false, canWithdraw: true, showId: true,
+    },
+    approved_unpaid: {
+      sidebar: '⚠️ Fee required', sidebarCls: 'sidebar-verify-badge unverified',
+      bannerCls: '', icon: '💳',
+      titleText: 'Approved — registration fee pending',
+      descText: `Your documents have been approved! Pay the ₦${feeAmountStr} registration fee to unlock withdrawals and your ID card.`,
+      showForm: false, canWithdraw: false, showId: false,
+    },
+    pending_fee_paid: {
+      sidebar: '⏳ Under review', sidebarCls: 'sidebar-verify-badge unverified',
+      bannerCls: '', icon: '⏳',
+      titleText: 'Documents under review — fee paid ✓',
+      descText: 'We have received your documents and registration fee. Our team is reviewing — usually 1–2 business days.',
+      showForm: false, canWithdraw: false, showId: false,
+    },
+    pending_no_fee: {
+      sidebar: '⏳ Under review', sidebarCls: 'sidebar-verify-badge unverified',
+      bannerCls: '', icon: '⏳',
+      titleText: 'Documents under review — fee pending',
+      descText: `We received your documents. Please also pay the ₦${feeAmountStr} registration fee to complete verification.`,
+      showForm: false, canWithdraw: false, showId: false,
+    },
+    not_submitted: {
+      sidebar: '⏳ Pending verification', sidebarCls: 'sidebar-verify-badge unverified',
+      bannerCls: '', icon: '⚠️',
+      titleText: 'Verification pending',
+      descText: `Submit your details and pay the ₦${feeAmountStr} registration fee to get verified and unlock withdrawals.`,
+      showForm: true, canWithdraw: false, showId: false,
+    },
+  };
+
+  const cfg = stateConfig[state];
+  sidebarBadge.textContent  = cfg.sidebar;
+  sidebarBadge.className    = cfg.sidebarCls;
+  banner.className          = 'verify-banner' + (cfg.bannerCls ? ' ' + cfg.bannerCls : '');
+  icon.textContent          = cfg.icon;
+  title.textContent         = cfg.titleText;
+  desc.textContent          = cfg.descText;
+  if (formCard) formCard.style.display = cfg.showForm ? 'block' : 'none';
+  withdrawBtn.disabled      = !cfg.canWithdraw;
+  lockedNote.style.display  = cfg.canWithdraw ? 'none' : 'block';
+  idLocked.style.display    = cfg.showId ? 'none' : 'block';
+  idUnlocked.style.display  = cfg.showId ? 'block' : 'none';
+  if (cfg.showId) renderIdCard();
+
+  const vfFeeAmountEl = document.getElementById('vf-reg-fee-amount');
+  if (vfFeeAmountEl) vfFeeAmountEl.textContent = feeAmountStr;
+
+  const storeLabelTag = document.getElementById('vf-store-label-tag');
+  if (storeLabelTag) {
+    const isPhysical = agentData?.['Agent Type'] === 'physical';
+    storeLabelTag.textContent = isPhysical ? '(required)' : '(optional)';
+    storeLabelTag.style.color = isPhysical ? '#C0392B' : '#6B7068';
+  }
+}
+
+function renderIdCard() {
+  const code = agentData['Code'];
+  const initials = (agentData['Name'] || '?').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  document.getElementById('idcard-avatar').textContent = initials;
+  document.getElementById('idcard-name').textContent = agentData['Name'] || '—';
+  document.getElementById('idcard-code-role').textContent = 'Agent Code: ' + code;
+  document.getElementById('idcard-phone').textContent = agentData['Phone'] || '—';
+  document.getElementById('idcard-joined').textContent = fmtDate(agentData['Joined']);
+  document.getElementById('idcard-link-box').textContent = `${CNG_CONFIG.SITE_URL}?ref=${code}`;
+}
+
+function copyIdLink() {
+  const code = agentData['Code'];
+  navigator.clipboard.writeText(`${CNG_CONFIG.SITE_URL}?ref=${code}`).then(()=>showToast('Link copied!'));
+}
+
+// ── Submit verification ──────────────────────────────────────
+
+// ── IMAGE COMPRESSION HELPER ─────────────────────────────────
+// Compresses any image to JPEG at the given max dimension and quality.
+// Returns a base64 data URL. Works entirely in-browser, no server needed.
+function compressImage(file, maxPx, quality) {
+  return new Promise((resolve, reject) => {
+    // For PDFs, we can't canvas-compress — reject with a clear message
+    if (file.type === 'application/pdf') {
+      reject(new Error('PDF files cannot be compressed. Please upload a JPG or PNG photo of your ID instead.'));
+      return;
+    }
+    if (!file.type.startsWith('image/')) {
+      reject(new Error('Please upload an image file (JPG or PNG).'));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Failed to read file.'));
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Failed to load image.'));
+      img.onload = () => {
+        // Airtable's Long Text fields cap out at 100,000 characters — stay
+        // safely under that regardless of how large/detailed the source
+        // photo is, rather than trusting a single compression pass.
+        const MAX_DATA_URL_LENGTH = 95000;
+
+        const renderAt = (px, q) => {
+          let { width, height } = img;
+          if (width > px || height > px) {
+            const ratio = Math.min(px / width, px / height);
+            width  = Math.round(width  * ratio);
+            height = Math.round(height * ratio);
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width  = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          return canvas.toDataURL('image/jpeg', q);
+        };
+
+        let px = maxPx, q = quality;
+        let dataUrl = renderAt(px, q);
+
+        // Keep shrinking — quality first (cheaper for legibility), then
+        // dimensions — until it actually fits, not just "probably fits".
+        let attempts = 0;
+        while (dataUrl.length > MAX_DATA_URL_LENGTH && attempts < 8) {
+          attempts++;
+          if (q > 0.4) {
+            q = Math.max(0.4, q - 0.15);
+          } else {
+            px = Math.round(px * 0.8);
+          }
+          dataUrl = renderAt(px, q);
+        }
+
+        if (dataUrl.length > MAX_DATA_URL_LENGTH) {
+          reject(new Error('This image is too large or detailed to compress for upload. Please try a clearer, simpler photo or a smaller file.'));
+          return;
+        }
+
+        resolve(dataUrl);
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+// ── Profile photo upload ─────────────────────────────────────
+async function uploadProfilePhoto(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const statusEl = document.getElementById('photo-upload-status');
+  statusEl.textContent = 'Compressing…';
+  try {
+    const dataUrl = await compressImage(file, 400, 0.75); // 400px max, 75% quality
+    statusEl.textContent = 'Saving…';
+    await airtableFetch(`${CNG_CONFIG.TABLE_AGENTS}/${agentData.record_id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ fields: { 'Profile Photo URL': dataUrl }})
+    });
+    agentData['Profile Photo URL'] = dataUrl;
+    sessionStorage.setItem('cng_agent_session', JSON.stringify(agentData));
+    setProfilePhotoImgFromDataUrl(dataUrl);
+    statusEl.textContent = '✓ Photo updated';
+    setTimeout(() => { statusEl.textContent = ''; }, 3000);
+  } catch(err) {
+    statusEl.textContent = 'Upload failed: ' + err.message;
+  }
+}
+
+function setProfilePhotoImgFromDataUrl(dataUrl) {
+  const initials = (agentData['Name']||'?').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  const imgHtml  = `<img src="${dataUrl}" style="width:100%;height:100%;object-fit:cover;border-radius:50%" onerror="this.parentElement.textContent='${initials}'">`;
+  const avatarEl = document.getElementById('profile-avatar');
+  const idCardEl = document.getElementById('idcard-avatar');
+  if (avatarEl) avatarEl.innerHTML = imgHtml;
+  if (idCardEl) idCardEl.innerHTML = imgHtml;
+}
+
+// ── ID document upload ───────────────────────────────────────
+let uploadedIdDataUrl   = '';
+let uploadedIdFileName  = '';
+let uploadedStoreDataUrl = '';
+
+async function handleStoreUpload(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const previewEl = document.getElementById('vf-store-preview');
+  previewEl.textContent = 'Compressing…';
+  try {
+    const dataUrl = await compressImage(file, 1200, 0.75);
+    uploadedStoreDataUrl = dataUrl;
+    previewEl.textContent = `✓ ${file.name} ready`;
+  } catch(err) {
+    previewEl.textContent = '✗ ' + err.message;
+    uploadedStoreDataUrl = '';
+    input.value = '';
+  }
+}
+
+async function handleIdUpload(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const previewEl = document.getElementById('vf-upload-preview');
+  previewEl.textContent = 'Compressing…';
+  try {
+    const dataUrl = await compressImage(file, 1200, 0.80); // larger max for ID docs — need to be readable
+    uploadedIdDataUrl  = dataUrl;
+    uploadedIdFileName = file.name.replace(/\.[^.]+$/, '') + '.jpg'; // normalise extension
+    previewEl.textContent = `✓ ${file.name} — ready to submit (${Math.round(dataUrl.length/1024)}KB)`;
+  } catch(err) {
+    previewEl.textContent = '✗ ' + err.message;
+    uploadedIdDataUrl  = '';
+    uploadedIdFileName = '';
+    input.value = '';
+  }
+}
+
+
+async function submitVerification() {
+  const legalName = document.getElementById('vf-legal-name').value.trim();
+  const idType     = document.getElementById('vf-id-type').value;
+  const idNumber   = document.getElementById('vf-id-number').value.trim();
+  const msgEl = document.getElementById('verify-save-msg');
+
+  if (!legalName || !idNumber || !uploadedIdDataUrl) {
+    msgEl.textContent = 'Please fill all fields and upload your ID document.';
+    msgEl.className = 'save-msg error';
+    return;
+  }
+
+  const isPhysicalAgent = agentData?.['Agent Type'] === 'physical';
+  if (isPhysicalAgent && !uploadedStoreDataUrl) {
+    msgEl.textContent = 'Store / Kiosk front photo is required for store/kiosk agents.';
+    msgEl.className = 'save-msg error';
+    return;
+  }
+
+  if (!agentData?.record_id) {
+    msgEl.textContent = 'Your session looks out of date. Please log out and log back in, then try again.';
+    msgEl.className = 'save-msg error';
+    return;
+  }
+
+  const btn = document.getElementById('verify-submit-btn');
+  btn.disabled = true; btn.textContent = 'Submitting…';
+
+  try {
+    const fields = {
+      'Verification Status':  'Pending Review',
+      'Legal Name':           legalName,
+      'ID Type':              idType,
+      'ID Number':            idNumber,
+      'ID Document Filename': uploadedIdFileName,
+      'ID Document URL':      uploadedIdDataUrl,
+    };
+    if (uploadedStoreDataUrl) fields['Store Photo URL'] = uploadedStoreDataUrl;
+
+    await airtableFetch(`${CNG_CONFIG.TABLE_AGENTS}/${agentData.record_id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ fields })
+    });
+
+    agentData['Verification Status'] = 'Pending Review';
+    sessionStorage.setItem('cng_agent_session', JSON.stringify(agentData));
+    msgEl.textContent = `✓ Submitted! Pay the ₦${getRegFeeAmount().toLocaleString()} registration fee from your dashboard to complete verification.`;
+    msgEl.className = 'save-msg success';
+    updateVerificationUI();
+  } catch(e) {
+    msgEl.textContent = 'Error: ' + e.message;
+    msgEl.className = 'save-msg error';
+  } finally {
+    btn.disabled = false; btn.textContent = 'Submit for verification';
+  }
+}
+
+async function saveProfile() {
+  const name  = document.getElementById('pf-name').value.trim();
+  const phone = document.getElementById('pf-phone').value.trim();
+  const msgEl = document.getElementById('profile-save-msg');
+  if (!name || phone.length < 8) {
+    msgEl.textContent = 'Please enter a valid name and phone number.';
+    msgEl.className = 'save-msg error';
+    return;
+  }
+  const btn = document.getElementById('profile-save-btn');
+  btn.disabled = true; btn.textContent = 'Saving...';
+  try {
+    await airtableFetch(`${CNG_CONFIG.TABLE_AGENTS}/${agentData.record_id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ fields: { 'Name': name, 'Phone': phone }})
+    });
+    agentData['Name'] = name; agentData['Phone'] = phone;
+    sessionStorage.setItem('cng_agent_session', JSON.stringify(agentData));
+    const newInitials = name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    if (!agentData['Profile Photo URL']) {
+      document.getElementById('profile-avatar').textContent = newInitials;
+    }
+    document.getElementById('profile-name-display').textContent = name;
+    msgEl.textContent = '✓ Profile updated successfully'; msgEl.className = 'save-msg success';
+  } catch(e) {
+    msgEl.textContent = 'Error: ' + e.message; msgEl.className = 'save-msg error';
+  } finally { btn.disabled = false; btn.textContent = 'Save changes'; }
+}
+
+// ── Change password ──────────────────────────────────────────
+async function changePassword() {
+  const current = document.getElementById('pw-current').value;
+  const next     = document.getElementById('pw-new').value;
+  const confirm  = document.getElementById('pw-confirm').value;
+  const msgEl = document.getElementById('pw-save-msg');
+
+  if (!current || !next || !confirm) {
+    msgEl.textContent = 'Please fill all password fields.'; msgEl.className = 'save-msg error'; return;
+  }
+  if (next.length < 8) {
+    msgEl.textContent = 'New password must be at least 8 characters.'; msgEl.className = 'save-msg error'; return;
+  }
+  if (next !== confirm) {
+    msgEl.textContent = 'New passwords do not match.'; msgEl.className = 'save-msg error'; return;
+  }
+
+  const btn = document.getElementById('pw-save-btn');
+  btn.disabled = true; btn.textContent = 'Updating...';
+
+  try {
+    const res = await fetch(`${CNG_CONFIG.API_BASE}/agent`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Agent-Token': sessionStorage.getItem('cng_agent_token') || ''
+      },
+      body: JSON.stringify({ action: 'change-password', currentPassword: current, newPassword: next })
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(body.error || 'Could not update password');
+
+    msgEl.textContent = '✓ Password updated successfully'; msgEl.className = 'save-msg success';
+    document.getElementById('pw-current').value = '';
+    document.getElementById('pw-new').value = '';
+    document.getElementById('pw-confirm').value = '';
+  } catch(e) {
+    msgEl.textContent = e.message; msgEl.className = 'save-msg error';
+  } finally { btn.disabled = false; btn.textContent = 'Update password'; }
+}
+
+// ── DATA RIGHTS (NDPA self-service) ──────────────────────────
+function downloadMyData() {
+  // Everything already loaded into this session — your profile plus your
+  // transaction/referral/withdrawal activity — bundled as a JSON download.
+  // (Password hash/salt are never sent to the browser in the first place,
+  // so there's nothing to accidentally include here.)
+  const exportData = {
+    exported_at: new Date().toISOString(),
+    profile: agentData,
+    activity: typeof allActivity !== 'undefined' ? allActivity : [],
+    withdrawals: typeof allMyWithdrawals !== 'undefined' ? allMyWithdrawals : [],
+  };
+  const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `complianceng-my-data-${agentData['Code'] || 'agent'}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('Your data has been downloaded');
+}
+
+function openDeletionRequestModal() {
+  document.getElementById('deletion-note').value = '';
+  document.getElementById('deletion-request-msg').textContent = '';
+  document.getElementById('deletion-request-modal').classList.add('open');
+}
+function closeDeletionRequestModal() {
+  document.getElementById('deletion-request-modal').classList.remove('open');
+}
+async function submitDeletionRequest() {
+  const btn = document.getElementById('deletion-request-btn');
+  const msgEl = document.getElementById('deletion-request-msg');
+  const note = document.getElementById('deletion-note').value.trim();
+
+  btn.disabled = true; btn.textContent = 'Submitting...';
+  try {
+    const res = await fetch(`${CNG_CONFIG.API_BASE}/data-request`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: agentData['Name'],
+        contact: agentData['Email'] || agentData['Phone'],
+        requestType: 'Deletion',
+        details: note || 'Agent requested account deletion via dashboard.',
+        relatedReference: agentData['Code'],
+      })
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(body.error || 'Could not submit your request');
+
+    closeDeletionRequestModal();
+    document.getElementById('privacy-action-msg').textContent = '✓ Deletion request submitted — our team will follow up with you.';
+    document.getElementById('privacy-action-msg').className = 'save-msg success';
+  } catch(e) {
+    msgEl.textContent = e.message; msgEl.className = 'save-msg error';
+  } finally {
+    btn.disabled = false; btn.textContent = 'Submit request';
+  }
+}
+
+// ══════════════════════════════════════════════════════════════
+// FORGOT PASSWORD
+// ══════════════════════════════════════════════════════════════
+// ── Registration fee payment ─────────────────────────────────
+function payRegistrationFee() {
+  if (!CNG_CONFIG.PAYSTACK_KEY || CNG_CONFIG.PAYSTACK_KEY.includes('YOUR_PAYSTACK_KEY_HERE')) {
+    showToast('Paystack key not set. Update PAYSTACK_KEY in CNG_CONFIG.'); return;
+  }
+  const feePaid = agentData['Registration Fee Paid'] === true || agentData['Registration Fee Paid'] === 'true';
+  if (feePaid) { showToast('Registration fee already paid'); return; }
+
+  const agentType = agentData['Agent Type'] || 'digital';
+  const feeAmount = agentType === 'physical' ? CNG_CONFIG.FEE_PHYSICAL : CNG_CONFIG.FEE_DIGITAL;
+
+  const handler = PaystackPop.setup({
+    key:      CNG_CONFIG.PAYSTACK_KEY,
+    email:    agentData['Email'],
+    amount:   feeAmount * 100,
+    currency: 'NGN',
+    ref:      'REGFEE-' + agentData['Code'] + '-' + Date.now(),
+    metadata: { agent_code: agentData['Code'], agent_type: agentType, fee_amount: feeAmount },
+    onClose:  () => {},
+    callback: (response) => { (async () => {
+      try {
+        const res = await fetch(`${CNG_CONFIG.API_BASE}/agent`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Agent-Token': sessionStorage.getItem('cng_agent_token') || ''
+          },
+          body: JSON.stringify({ action: 'fee-payment', paymentReference: response.reference })
+        });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(body.error || 'Could not confirm payment');
+
+        agentData['Registration Fee Paid'] = true;
+        sessionStorage.setItem('cng_agent_session', JSON.stringify(agentData));
+        renderFeeStatus();
+        updateRegFeeUI();
+        updateVerificationUI();
+        showToast('✓ Registration fee paid! Verification can now be approved.');
+      } catch(e) {
+        showToast('Payment received but confirmation failed: ' + e.message + '. Please contact support with reference ' + response.reference);
+      }
+    })(); }
+  });
+  handler.openIframe();
+}
+
+function updateRegFeeUI() {
+  const feePaid  = agentData['Registration Fee Paid'] === true || agentData['Registration Fee Paid'] === 'true';
+  const statusEl = document.getElementById('reg-fee-status-display');
+  const payBtn   = document.getElementById('pay-reg-fee-btn');
+
+  const feeAmount = getRegFeeAmount().toLocaleString();
+  const cardAmountEl = document.getElementById('reg-fee-card-amount');
+  const btnAmountEl  = document.getElementById('pay-reg-fee-btn-amount');
+  if (cardAmountEl) cardAmountEl.textContent = feeAmount;
+  if (btnAmountEl)  btnAmountEl.textContent  = feeAmount;
+
+  if (!statusEl) return;
+  if (feePaid) {
+    statusEl.innerHTML = '<span style="color:#0D5C3A">✓ Fee paid</span>';
+    if (payBtn) payBtn.style.display = 'none';
+  } else {
+    statusEl.innerHTML = '<span style="color:#C0392B">✗ Not yet paid</span>';
+    if (payBtn) payBtn.style.display = 'block';
+  }
+}
+
+// ─────────────────────────────────────────────────────────────
+function openForgotModal() { document.getElementById('forgot-modal').classList.add('open'); }
+function closeForgotModal() {
+  document.getElementById('forgot-modal').classList.remove('open');
+  document.getElementById('fp-msg').className = 'save-msg';
+  document.getElementById('fp-email').value = '';
+}
+async function submitForgotPassword() {
+  const email = document.getElementById('fp-email').value.trim().toLowerCase();
+  const msgEl = document.getElementById('fp-msg');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    msgEl.textContent = 'Please enter a valid email address.'; msgEl.className = 'save-msg error'; return;
+  }
+  const btn = document.getElementById('fp-submit-btn');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  try {
+    const formula = encodeURIComponent(`{Email}='${email}'`);
+    const data = await airtableFetch(`${CNG_CONFIG.TABLE_AGENTS}?filterByFormula=${formula}&maxRecords=1`);
+    if (!data.records || data.records.length === 0) {
+      throw new Error('No account found with this email.');
+    }
+    await airtableFetch(`${CNG_CONFIG.TABLE_AGENTS}/${data.records[0].id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ fields: { 'Password Reset Requested': new Date().toISOString() }})
+    });
+    msgEl.textContent = '✓ Request sent! ComplianceNG will contact you shortly to reset your password.';
+    msgEl.className = 'save-msg success';
+  } catch(e) {
+    msgEl.textContent = e.message; msgEl.className = 'save-msg error';
+  } finally { btn.disabled = false; btn.textContent = 'Send request'; }
+}
+
+// ══════════════════════════════════════════════════════════════
+// WITHDRAWAL
+// ══════════════════════════════════════════════════════════════
+function editBankDetails() {
+  document.getElementById('bank-display-view').style.display = 'none';
+  document.getElementById('bank-edit-view').style.display = 'block';
+  document.getElementById('bk-bank-name').value = agentData['Bank Name'] || '';
+  document.getElementById('bk-account-number').value = agentData['Account Number'] || '';
+  document.getElementById('bk-account-name').value = agentData['Account Name'] || '';
+}
+
+async function saveBankDetails() {
+  const bankName = document.getElementById('bk-bank-name').value.trim();
+  const accNum   = document.getElementById('bk-account-number').value.trim();
+  const accName  = document.getElementById('bk-account-name').value.trim();
+  const msgEl = document.getElementById('bank-save-msg');
+
+  if (!bankName || accNum.length < 10 || !accName) {
+    msgEl.textContent = 'Please fill all fields correctly (account number must be 10 digits).';
+    msgEl.className = 'save-msg error'; return;
+  }
+  const btn = document.getElementById('bank-save-btn');
+  btn.disabled = true; btn.textContent = 'Saving...';
+  try {
+    await airtableFetch(`${CNG_CONFIG.TABLE_AGENTS}/${agentData.record_id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ fields: { 'Bank Name': bankName, 'Account Number': accNum, 'Account Name': accName }})
+    });
+    agentData['Bank Name'] = bankName; agentData['Account Number'] = accNum; agentData['Account Name'] = accName;
+    sessionStorage.setItem('cng_agent_session', JSON.stringify(agentData));
+
+    document.getElementById('bd-bank-name').textContent = bankName;
+    document.getElementById('bd-account-info').textContent = `${accNum} · ${accName}`;
+    document.getElementById('bank-display-view').style.display = 'block';
+    document.getElementById('bank-edit-view').style.display = 'none';
+    msgEl.textContent = '✓ Withdrawal details saved'; msgEl.className = 'save-msg success';
+  } catch(e) {
+    msgEl.textContent = 'Error: ' + e.message; msgEl.className = 'save-msg error';
+  } finally { btn.disabled = false; btn.textContent = 'Save withdrawal details'; }
+}
+
+function openWithdrawModal() {
+  if (!isVerified()) { showToast('Please verify your account first'); return; }
+  if (!agentData['Bank Name']) { showToast('Please add your withdrawal bank details first'); showPage('withdraw'); return; }
+  document.getElementById('wd-balance-hint').textContent = `Available: ₦${availableBalance.toLocaleString()}`;
+  document.getElementById('wd-amount').value = '';
+  document.getElementById('withdraw-modal').classList.add('open');
+}
+function closeWithdrawModal() { document.getElementById('withdraw-modal').classList.remove('open'); }
+
+async function submitWithdrawal() {
+  const amount = parseInt(document.getElementById('wd-amount').value);
+  if (!amount || amount < CNG_CONFIG.MIN_WITHDRAWAL) {
+    showToast(`Minimum withdrawal is ₦${CNG_CONFIG.MIN_WITHDRAWAL.toLocaleString()}`); return;
+  }
+  if (amount > availableBalance) {
+    showToast('Amount exceeds your available balance'); return;
+  }
+
+  const btn = document.getElementById('wd-submit-btn');
+  btn.disabled = true; btn.textContent = 'Submitting...';
+  try {
+    await airtableFetch(CNG_CONFIG.TABLE_WITHDRAWALS, {
+      method: 'POST',
+      body: JSON.stringify({ fields: {
+        'Agent Code':      agentData['Code'],
+        'Agent Name':      agentData['Name'],
+        'Amount':          amount,
+        'Bank Name':       agentData['Bank Name'],
+        'Account Number':  agentData['Account Number'],
+        'Account Name':    agentData['Account Name'],
+        'Status':          'Pending',
+        'Requested':       new Date().toISOString(),
+      }})
+    });
+    showToast('✓ Withdrawal request submitted!');
+    closeWithdrawModal();
+    // Add to local state immediately so balance and history update without a full reload
+    const newRequest = {
+      'Agent Code':     agentData['Code'],
+      'Agent Name':     agentData['Name'],
+      'Amount':         amount,
+      'Bank Name':      agentData['Bank Name'],
+      'Account Number': agentData['Account Number'],
+      'Account Name':   agentData['Account Name'],
+      'Status':         'Pending',
+      'Requested':      new Date().toISOString(),
+    };
+    allMyWithdrawals = [newRequest, ...allMyWithdrawals];
+    allActivity = [{
+      type: 'withdrawal',
+      reference: 'Withdrawal',
+      details: `${newRequest['Bank Name'] || '—'} · ${newRequest['Account Number'] || '—'}`,
+      amount: Number(newRequest['Amount'] || 0),
+      status: newRequest['Status'] || 'Pending',
+      impact: Number(newRequest['Amount'] || 0),
+      impactSign: '-',
+      date: newRequest['Requested'] || '',
+    }, ...allActivity].sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+    // Recalculate balance (pending withdrawals don't reduce balance, only Paid ones do)
+    renderWithdrawalHistory(allMyWithdrawals);
+    renderDashboardTable(allActivity.slice(0, 10));
+    renderAgentTxns();
+  } catch(e) {
+    showToast('Error: ' + e.message);
+  } finally { btn.disabled = false; btn.textContent = 'Submit request'; }
+}
+
+function renderWithdrawalHistory(records) {
+  const wrap = document.getElementById('withdraw-history');
+  if (!records || !records.length) {
+    wrap.innerHTML = '<div class="empty-state"><div class="empty-icon">💳</div>No withdrawal requests yet</div>';
+    return;
+  }
+  const badge = s => {
+    const cls = s === 'Paid' ? 'status-paid' : s === 'Rejected' ? 'status-unpaid' : 'status-partial';
+    return `<span class="status-badge ${cls}">${s||'Pending'}</span>`;
+  };
+  // Sort newest first
+  const sorted = [...records].sort((a,b) => new Date(b['Requested']||0) - new Date(a['Requested']||0));
+  wrap.innerHTML = `<table>
+    <thead><tr><th>Amount</th><th>Bank</th><th>Status</th><th>Requested</th></tr></thead>
+    <tbody>
+      ${sorted.map(r => `<tr>
+        <td style="font-weight:700;color:#0D5C3A">₦${Number(r['Amount']||0).toLocaleString()}</td>
+        <td style="font-size:12px">${r['Bank Name']||'—'} · ${r['Account Number']||'—'}</td>
+        <td>${badge(r['Status'])}</td>
+        <td style="font-size:11px;color:#999">${fmtDate(r['Requested'])}</td>
+      </tr>`).join('')}
+    </tbody></table>`;
+}
+
+// ── Fee status UI ────────────────────────────────────────────
+function renderFeeStatus() {
+  const feePaid   = agentData['Registration Fee Paid'] === true || agentData['Registration Fee Paid'] === 'true';
+  const agentType = agentData['Agent Type'] || 'digital';
+  const isPhysical = agentType === 'physical';
+  const feeAmount = isPhysical ? CNG_CONFIG.FEE_PHYSICAL : CNG_CONFIG.FEE_DIGITAL;
+
+  const typeDisplayEl = document.getElementById('agent-type-display');
+  const typeDescEl    = document.getElementById('agent-type-desc');
+  const feeAmountEl   = document.getElementById('fee-amount-display');
+  const statusEl      = document.getElementById('reg-fee-inline-status');
+  const payBtn        = document.getElementById('pay-reg-fee-dash-btn');
+  const paidDetails   = document.getElementById('reg-fee-paid-details');
+
+  if (typeDisplayEl) typeDisplayEl.textContent = isPhysical ? '🏪 Store / Kiosk Agent' : '💻 Digital Agent';
+  if (typeDescEl) typeDescEl.textContent = isPhysical
+    ? 'Physical branded marketing materials delivered to your location'
+    : 'Digital marketing materials — flyers, banners, social media assets';
+  if (feeAmountEl) feeAmountEl.textContent = '₦' + feeAmount.toLocaleString();
+
+  if (statusEl) {
+    statusEl.innerHTML = feePaid
+      ? '<span style="color:#0D5C3A;font-weight:700">✓ Fee paid</span>'
+      : '<span style="color:#C0392B;font-weight:700">✗ Not yet paid</span>';
+  }
+  if (payBtn) payBtn.style.display = feePaid ? 'none' : 'block';
+  if (paidDetails) {
+    if (feePaid && agentData['Reg Fee Reference']) {
+      paidDetails.style.display = 'block';
+      paidDetails.innerHTML = `Paystack ref: <strong>${agentData['Reg Fee Reference']}</strong> · Paid: ${fmtDate(agentData['Reg Fee Paid At'])}`;
+    } else {
+      paidDetails.style.display = 'none';
+    }
+  }
+}
+
+
+// ══════════════════════════════════════════════════════════════
+// TRANSACTIONS
+// ══════════════════════════════════════════════════════════════
+const TXN_PER_PAGE = 20;
+let txnPage = 1;
+let txnStatusFilter = 'all';
+
+function setAgentTxnFilter(status, btn) {
+  txnStatusFilter = status;
+  txnPage = 1;
+  document.querySelectorAll('#page-transactions .ftab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderAgentTxns();
+}
+
+function txnPageNav(dir) {
+  txnPage += dir;
+  renderAgentTxns();
+  document.getElementById('page-transactions').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function renderAgentTxns() {
+  const search  = (document.getElementById('txn-search-agent')?.value || '').trim().toLowerCase();
+  const type    = document.getElementById('txn-type-filter')?.value || 'all';
+  const sort    = document.getElementById('txn-sort-agent')?.value  || 'newest';
+
+  // Same unified feed (client + agent referral + withdrawal), same order as "Recent transactions"
+  let list = [...allActivity];
+
+  // Type filter
+  if (type !== 'all') list = list.filter(r => r.type === type);
+
+  // Status filter (ftabs)
+  if (txnStatusFilter !== 'all') list = list.filter(r => r.status === txnStatusFilter);
+
+  // Search
+  if (search) {
+    list = list.filter(r =>
+      (r.reference || '').toLowerCase().includes(search) ||
+      (r.details   || '').toLowerCase().includes(search)
+    );
+  }
+
+  // Sort
+  list = [...list];
+  if (sort === 'oldest')           list.sort((a,b) => new Date(a.date||0) - new Date(b.date||0));
+  else if (sort === 'amount-high') list.sort((a,b) => b.amount - a.amount);
+  else if (sort === 'amount-low')  list.sort((a,b) => a.amount - b.amount);
+  else                              list.sort((a,b) => new Date(b.date||0) - new Date(a.date||0));
+
+  const total  = list.length;
+  const pages  = Math.max(1, Math.ceil(total / TXN_PER_PAGE));
+  txnPage      = Math.min(Math.max(1, txnPage), pages);
+  const start  = (txnPage - 1) * TXN_PER_PAGE;
+  const paged  = list.slice(start, start + TXN_PER_PAGE);
+
+  const countEl = document.getElementById('txn-agent-count');
+  if (countEl) countEl.textContent = total + ' transaction' + (total !== 1 ? 's' : '');
+
+  const wrap = document.getElementById('txns-full-table');
+  if (!paged.length) {
+    wrap.innerHTML = '<div style="text-align:center;padding:48px;color:#6B7068"><div style="font-size:28px;margin-bottom:10px">📋</div>No transactions found</div>';
+  } else {
+    const badge = s => {
+      const cls = s === 'Paid' ? 'status-paid' : s === 'Partially Paid' ? 'status-partial' : s === 'Rejected' ? 'status-unpaid' : 'status-unpaid';
+      return `<span class="status-badge ${cls}">${s||'Pending'}</span>`;
+    };
+    const typeLabel = t => t === 'agent' ? 'Agent' : t === 'withdrawal' ? 'Withdrawal' : 'Client';
+    const typeCls   = t => t === 'agent' ? 'status-partial' : t === 'withdrawal' ? 'status-unpaid' : 'status-paid';
+    wrap.innerHTML = `<table>
+      <thead><tr>
+        <th>Reference</th><th>Type</th><th>Details</th>
+        <th>Total</th><th>Status</th><th>Impact</th><th>Date</th>
+      </tr></thead>
+      <tbody>${paged.map(r => `<tr>
+        <td><strong style="font-size:12px;font-family:monospace">${r.reference||'—'}</strong></td>
+        <td><span class="status-badge ${typeCls(r.type)}" style="font-size:10px">${typeLabel(r.type)}</span></td>
+        <td style="font-size:12px;color:#6B7068;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.details||'—'}</td>
+        <td style="font-weight:700">₦${r.amount.toLocaleString()}</td>
+        <td>${badge(r.status)}</td>
+        <td style="color:${r.impactSign === '-' ? '#C0392B' : '#0D5C3A'};font-weight:700">${r.impactSign}₦${r.impact.toLocaleString()}</td>
+        <td style="font-size:11px;color:#999">${fmtDate(r.date)}</td>
+      </tr>`).join('')}
+      </tbody></table>`;
+  }
+
+  // Pagination
+  const pagBar = document.getElementById('txn-pagination');
+  if (total > TXN_PER_PAGE) {
+    pagBar.style.display = 'flex';
+    document.getElementById('txn-page-info').textContent = `Page ${txnPage} of ${pages}`;
+    document.getElementById('txn-prev-btn').disabled = txnPage <= 1;
+    document.getElementById('txn-next-btn').disabled = txnPage >= pages;
+  } else {
+    pagBar.style.display = 'none';
+  }
+}
+
+// ── Load transactions (updated to include agent referrals) ───
+async function loadTransactions(code) {
+  try {
+    const filter   = encodeURIComponent(`{Referral Agent Code}='${code}'`);
+    const wrFilter = encodeURIComponent(`{Agent Code}='${code}'`);
+    const sort     = 'sort[0][field]=Timestamp&sort[0][direction]=desc';
+
+    const [r1, r2, r3] = await Promise.all([
+      airtableFetch(`${CNG_CONFIG.TABLE_APPS}?filterByFormula=${filter}&maxRecords=200&${sort}`),
+      airtableFetch(`${encodeURIComponent(CNG_CONFIG.TABLE_PAYMENTS)}?filterByFormula=${filter}&maxRecords=200&${sort}`),
+      airtableFetch(`${CNG_CONFIG.TABLE_WITHDRAWALS}?filterByFormula=${wrFilter}&maxRecords=200`).catch(() => ({ records: [] })),
+    ]);
+
+    const apps       = (r1.records || []).map(r => r.fields);
+    const payments   = (r2.records || []).map(r => r.fields);
+    const withdrawals= (r3.records || []).map(r => r.fields);
+    const paidRefs   = new Set(payments.map(r => r['Reference']));
+    const merged     = [...payments, ...apps.filter(r => !paidRefs.has(r['Reference']))];
+    allMyWithdrawals = withdrawals;
+
+    // Also load recruited agents to show in transactions
+    let recruitedAgents = [];
+    try {
+      const recFilter = encodeURIComponent(`{Recruited By Agent Code}='${code}'`);
+      const r4 = await airtableFetch(`${CNG_CONFIG.TABLE_AGENTS}?filterByFormula=${recFilter}&maxRecords=100`);
+      recruitedAgents = (r4.records || []).map(r => {
+        const feePaid = r.fields['Registration Fee Paid'] === true || r.fields['Registration Fee Paid'] === 'true';
+        const feeAmount = r.fields['Agent Type'] === 'physical' ? CNG_CONFIG.FEE_PHYSICAL : CNG_CONFIG.FEE_DIGITAL;
+        return {
+          Reference:       'RECRUIT-' + (r.fields['Code'] || ''),
+          Name:            r.fields['Name'] || '—',
+          Timestamp:       r.fields['Joined'] || '',
+          'Payment Status': feePaid ? 'Paid' : 'Pending',
+          'Grand Total':   feeAmount,
+          'Amount':        1500,
+          '_is_agent_referral': true,
+          '_agent_bonus':       1500, // flat recruitment bonus — 'Payment Status' distinguishes pending vs paid
+          'Referral Agent Commission': 0,
+        };
+      });
+    } catch(e) { /* agents table query failed — skip */ }
+
+    // Combine for display in transactions page
+    allMyRecords = [...merged, ...recruitedAgents];
+
+    // Fetch this agent's own record fresh — 'Agent Recruitment Bonus' is updated
+    // server-side (in the recruited agent's session) when they pay their fee, so the
+    // locally cached agentData can be stale. Refetch it here rather than trusting the cache.
+    // This is the lifetime PAID bonus total — it feeds into total earned / available balance.
+    let paidReferralBonus = Number(agentData['Agent Recruitment Bonus'] || 0);
+    try {
+      const ownFilter = encodeURIComponent(`{Code}='${code}'`);
+      const ownData = await airtableFetch(`${CNG_CONFIG.TABLE_AGENTS}?filterByFormula=${ownFilter}&maxRecords=1`);
+      if (ownData.records && ownData.records.length) {
+        paidReferralBonus = Number(ownData.records[0].fields['Agent Recruitment Bonus'] || 0);
+        agentData['Agent Recruitment Bonus'] = paidReferralBonus;
+        sessionStorage.setItem('cng_agent_session', JSON.stringify(agentData));
+      }
+    } catch(e) { /* own-record refetch failed — fall back to cached value */ }
+
+    // Bonus still outstanding — recruited agents who haven't paid their registration fee yet.
+    // Once a recruit pays, they flip to 'Paid' here and their ₦1,500 moves into paidReferralBonus
+    // (credited server-side in api/agent.js's fee-payment action when the fee is paid) and out of this pending total.
+    const pendingReferralBonus = recruitedAgents
+      .filter(r => r['Payment Status'] !== 'Paid')
+      .reduce((s,r) => s + (Number(r['_agent_bonus'])||0), 0);
+
+    // Compute stats
+    const clientPaid    = merged.filter(r => r['Payment Status'] === 'Paid' || r['Payment Status'] === 'Partially Paid');
+    const completed     = clientPaid.filter(r => r['Service Status'] === 'Completed');
+    const awaiting      = clientPaid.filter(r => r['Service Status'] !== 'Completed');
+    const clientEarned        = clientPaid.reduce((s,r) => s + (Number(r['Referral Agent Commission'])||0), 0);
+    const clientCompletedEarned = completed.reduce((s,r) => s + (Number(r['Referral Agent Commission'])||0), 0);
+    const awaitingEarned  = awaiting.reduce((s,r) => s + (Number(r['Referral Agent Commission'])||0), 0);
+    const paidOutTotal    = withdrawals.filter(w => w['Status'] === 'Paid').reduce((s,w) => s + Number(w['Amount']||0), 0);
+    const totalEarned     = clientEarned + paidReferralBonus;
+    const completedEarned = clientCompletedEarned + paidReferralBonus;
+
+    availableBalance = Math.max(0, completedEarned - paidOutTotal);
+
+    // Populate stats
+    const s = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    s('stat-refs',          merged.length);
+    s('stat-conv',          clientPaid.length);
+    s('stat-recruited',     recruitedAgents.length);
+    s('stat-earned',        '₦' + totalEarned.toLocaleString());
+    s('stat-recruit-bonus', '₦' + pendingReferralBonus.toLocaleString());
+    s('stat-awaiting-val',  '₦' + awaitingEarned.toLocaleString());
+    s('stat-pending',       '₦' + availableBalance.toLocaleString());
+    s('withdraw-balance',   '₦' + availableBalance.toLocaleString());
+
+    // Unified activity feed — combine client txns, agent referrals, and withdrawals,
+    // in the same normalized shape and sort order everywhere they're displayed.
+    allActivity = [
+      ...merged.map(r => ({
+        type: 'client',
+        reference: r['Reference'] || '—',
+        details: r['Services'] || '—',
+        amount: Number(r['Grand Total'] || 0),
+        status: r['Payment Status'] || 'Pending',
+        impact: Number(r['Referral Agent Commission'] || 0),
+        impactSign: '+',
+        date: r['Timestamp'] || '',
+      })),
+      ...recruitedAgents.map(r => ({
+        type: 'agent',
+        reference: r['Reference'] || '—',
+        details: (r['Name'] || '—') + ' joined',
+        amount: Number(r['Grand Total'] || 0),
+        status: r['Payment Status'] || 'Pending',
+        impact: Number(r['_agent_bonus'] || 0),
+        impactSign: '+',
+        date: r['Timestamp'] || '',
+      })),
+      ...withdrawals.map(r => ({
+        type: 'withdrawal',
+        reference: 'Withdrawal',
+        details: `${r['Bank Name'] || '—'} · ${r['Account Number'] || '—'}`,
+        amount: Number(r['Amount'] || 0),
+        status: r['Status'] || 'Pending',
+        impact: Number(r['Amount'] || 0),
+        impactSign: '-',
+        date: r['Requested'] || '',
+      })),
+    ].sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+
+    renderDashboardTable(allActivity.slice(0, 10));
+
+    // Full transactions page — same unified feed, same order
+    renderAgentTxns();
+    renderWithdrawalHistory(withdrawals);
+
+  } catch(e) {
+    const el = document.getElementById('table-content');
+    if (el) el.innerHTML = `<div class="empty-state"><div class="empty-icon">⚠️</div>Could not load: ${e.message}</div>`;
+  }
+}
+
+function renderDashboardTable(records) {
+  const wrap = document.getElementById('table-content');
+  if (!wrap) return;
+  if (!records.length) {
+    wrap.innerHTML = '<div class="empty-state"><div class="empty-icon">🔗</div>No activity yet — share your link to get started!</div>';
+    return;
+  }
+  const statusBadge = s => {
+    const cls = s === 'Paid' ? 'status-paid' : s === 'Partially Paid' ? 'status-partial' : s === 'Rejected' ? 'status-unpaid' : 'status-unpaid';
+    return `<span class="status-badge ${cls}">${s||'Pending'}</span>`;
+  };
+  const typeBadge = t => {
+    const map = {
+      client:     { label: 'Client',     bg: '#EAF6EE', fg: '#0D5C3A' },
+      agent:      { label: 'Agent',      bg: '#FFF3DA', fg: '#92660B' },
+      withdrawal: { label: 'Withdrawal', bg: '#FDEAEA', fg: '#B23A3A' },
+    };
+    const c = map[t] || map.client;
+    return `<span style="display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;background:${c.bg};color:${c.fg}">${c.label}</span>`;
+  };
+  wrap.innerHTML = `<table>
+    <thead><tr><th>Type</th><th>Reference</th><th>Details</th><th>Total</th><th>Status</th><th>Impact</th><th>Date</th></tr></thead>
+    <tbody>${records.map(r => `<tr>
+      <td>${typeBadge(r.type)}</td>
+      <td><strong style="font-size:12px">${r.reference}</strong></td>
+      <td style="font-size:11.5px;color:#6B7068;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.details}</td>
+      <td>₦${r.amount.toLocaleString()}</td>
+      <td>${statusBadge(r.status)}</td>
+      <td style="color:${r.impactSign === '-' ? '#B23A3A' : '#0D5C3A'};font-weight:700">${r.impactSign}₦${r.impact.toLocaleString()}</td>
+      <td style="font-size:11px;color:#999">${fmtDate(r.date)}</td>
+    </tr>`).join('')}</tbody></table>`;
+}
+
+// ══════════════════════════════════════════════════════════════
+// SHARE
+// ══════════════════════════════════════════════════════════════
+function copyRefLink() {
+  navigator.clipboard.writeText(document.getElementById('ref-link-display').textContent).then(()=>showToast('Link copied!'));
+}
+function copyRecruitLink() {
+  const link = `${CNG_CONFIG.SITE_URL}/agent-new.html?ref=${agentData['Code']}`;
+  navigator.clipboard.writeText(link).then(()=>showToast('Agent recruit link copied!'));
+}
+function shareWhatsApp() {
+  const link = document.getElementById('ref-link-display').textContent;
+  const msg  = `Hi! 👋\n\nI work with ComplianceNG — we handle all your compliance needs: business registration, travel documents, vehicle papers, personal documents and more.\n\nUse my link to get started:\n${link}\n\nFast, reliable, and all fees included upfront.`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+}
+
+// ══════════════════════════════════════════════════════════════
+// UTILS
+// ══════════════════════════════════════════════════════════════
+function fmtDate(ts) {
+  if (!ts) return '—';
+  return new Date(ts).toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2400);
+}
+
+// Close modals on backdrop click
+document.getElementById('withdraw-modal').addEventListener('click', function(e){ if(e.target===this) closeWithdrawModal(); });
+document.getElementById('forgot-modal').addEventListener('click', function(e){ if(e.target===this) closeForgotModal(); });
+document.getElementById('deletion-request-modal').addEventListener('click', function(e){ if(e.target===this) closeDeletionRequestModal(); });
+</script>
+</body>
+</html>

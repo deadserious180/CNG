@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home — ComplianceNG | Nigeria's Compliance Partner Network</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --ink:       #0E1A14;
+  --forest:    #0D5C3A;
+  --green:     #1A8C58;
+  --lime:      #C6F135;
+  --lime-dim:  #E8F9A0;
+  --paper:     #F5F3EE;
+  --white:     #FFFFFF;
+  --muted:     #5A6B62;
+  --border:    #DEDCD3;
+  --radius:    16px;
+  --radius-sm: 10px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { font-family:'Inter',sans-serif; background:var(--paper); color:var(--ink); line-height:1.5; }
+h1,h2,h3 { font-family:'Syne',sans-serif; }
+a { text-decoration:none; color:inherit; }
+img { max-width:100%; display:block; }
+section { position: relative; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* ── NAV ─────────────────────────────────────────────── */
+.nav {
+  position: sticky; top:0; z-index:200;
+  background: rgba(245,243,238,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width:1120px; margin:0 auto; padding: 14px 24px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.nav-logo { font-family:'Syne',sans-serif; font-size:19px; font-weight:800; color:var(--forest); }
+.nav-logo span { color:var(--green); }
+.nav-links { display:flex; gap:22px; align-items:center; }
+.nav-link { font-size:13.5px; font-weight:600; color:var(--ink); opacity:.75; transition:opacity .15s; }
+.nav-link:hover { opacity:1; }
+.nav-cta {
+  background:var(--forest); color:var(--white);
+  font-size:13px; font-weight:700;
+  padding:9px 20px; border-radius:50px;
+  font-family:'Syne',sans-serif;
+}
+.nav-toggle { display:none; background:none; border:none; font-size:22px; cursor:pointer; color:var(--forest); }
+
+@media (max-width:860px) {
+  .nav-links {
+    display: none;
+    position: absolute; top: 100%; left:0; right:0;
+    flex-direction: column; align-items: stretch; gap:0;
+    background: var(--white, #fff);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 12px 24px rgba(0,0,0,.08);
+    padding: 8px 24px 16px;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links .nav-link {
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--border);
+    opacity: 1;
+  }
+  .nav-links .nav-cta {
+    margin-top: 12px;
+    text-align: center;
+  }
+  .nav-toggle { display:block; }
+}
+
+/* ── LOGIN DROPDOWN ──────────────────────────────────────── */
+.nav-dropdown { position: relative; }
+.nav-dropdown-toggle {
+  background: none; border: none; font: inherit; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 4px; color: inherit; padding: 0;
+}
+.nav-caret { font-size: 10px; transition: transform .15s ease; }
+.nav-dropdown.open .nav-caret { transform: rotate(180deg); }
+.nav-dropdown-menu {
+  display: none;
+  position: absolute; top: calc(100% + 14px); left: 50%; transform: translateX(-50%);
+  background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.12);
+  padding: 8px; min-width: 200px; z-index: 20;
+}
+.nav-dropdown-menu a {
+  display: block; padding: 10px 12px; border-radius: 8px; font-size: 13.5px; color: var(--ink);
+}
+.nav-dropdown-menu a:hover { background: var(--paper); }
+.nav-dropdown-divider { height:1px; background:var(--border); margin:6px 4px; }
+.nav-dropdown.open .nav-dropdown-menu { display: block; }
+@media (min-width:861px) {
+  .nav-dropdown:hover .nav-dropdown-menu { display: block; }
+}
+@media (max-width:860px) {
+  .nav-dropdown-toggle { padding: 12px 4px; border-bottom: 1px solid var(--border); width:100%; justify-content:space-between; }
+  .nav-dropdown-menu {
+    display: block; position: static; transform:none; box-shadow:none; border:none;
+    padding: 4px 0 4px 12px; margin: 0; min-width: 0;
+  }
+  .nav-dropdown-menu a { padding: 10px 4px; font-size: 13px; color: var(--muted); }
+  .nav-caret { display: none; }
+}
+
+/* ── HERO ────────────────────────────────────────────── */
+.hero {
+  background: var(--forest);
+  position: relative; overflow: hidden;
+  padding: 90px 24px 130px;
+  text-align:center;
+}
+.hero-grain {
+  position:absolute; inset:0;
+  background-image: radial-gradient(circle, rgba(198,241,53,0.06) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  pointer-events:none;
+}
+.hero-glow {
+  position:absolute; top:-180px; left:50%; transform:translateX(-50%);
+  width:600px; height:600px; border-radius:50%;
+  background: radial-gradient(circle, rgba(198,241,53,0.16), transparent 70%);
+  pointer-events:none;
+}
+
+/* Signature stamp/seal element */
+.hero-seal {
+  position:relative; z-index:2;
+  width:110px; height:110px;
+  margin: 0 auto 28px;
+  border-radius:50%;
+  border: 2.5px dashed rgba(198,241,53,0.55);
+  display:flex; align-items:center; justify-content:center;
+  animation: spin-slow 40s linear infinite;
+}
+.hero-seal-inner {
+  width:84px; height:84px; border-radius:50%;
+  background: var(--lime);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  animation: spin-slow-reverse 40s linear infinite;
+}
+.hero-seal-inner svg { width:32px; height:32px; }
+@keyframes spin-slow { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+@keyframes spin-slow-reverse { from{transform:rotate(0deg)} to{transform:rotate(-360deg)} }
+@media (prefers-reduced-motion: reduce) {
+  .hero-seal, .hero-seal-inner { animation: none; }
+}
+
+.hero-eyebrow {
+  position:relative; z-index:2;
+  display:inline-block;
+  font-size:11.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+  color: var(--lime);
+  margin-bottom:18px;
+}
+.hero h1 {
+  position:relative; z-index:2;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight:800; line-height:1.06; letter-spacing:-.02em;
+  color:var(--white);
+  max-width: 760px; margin:0 auto 22px;
+}
+.hero h1 span { color: var(--lime); }
+.hero-sub {
+  position:relative; z-index:2;
+  font-size:16.5px; color:rgba(255,255,255,.72);
+  max-width:540px; margin:0 auto 36px; line-height:1.65;
+}
+.hero-actions {
+  position:relative; z-index:2;
+  display:flex; gap:12px; justify-content:center; flex-wrap:wrap;
+}
+.btn-primary {
+  background:var(--lime); color:var(--forest);
+  font-family:'Syne',sans-serif; font-weight:700; font-size:14.5px;
+  padding:15px 30px; border-radius:50px; border:none; cursor:pointer;
+  transition: transform .15s, box-shadow .15s;
+}
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(198,241,53,.25); }
+.btn-ghost {
+  background:rgba(255,255,255,.08); color:var(--white);
+  border:1.5px solid rgba(255,255,255,.25);
+  font-family:'Syne',sans-serif; font-weight:700; font-size:14.5px;
+  padding:15px 30px; border-radius:50px; cursor:pointer;
+  transition: background .15s;
+}
+.btn-ghost:hover { background:rgba(255,255,255,.16); }
+
+/* Hero stat row */
+.hero-stats {
+  position:relative; z-index:2;
+  display:flex; gap:40px; justify-content:center;
+  margin-top:56px; flex-wrap:wrap;
+}
+.hero-stat-num { font-family:'Syne',sans-serif; font-size:28px; font-weight:800; color:var(--lime); }
+.hero-stat-label { font-size:11.5px; color:rgba(255,255,255,.6); margin-top:2px; }
+
+/* Diagonal cut into next section */
+.hero-cut {
+  position:absolute; bottom:-2px; left:-5%; width:110%; height:70px;
+  background:var(--paper); transform:skewY(-2deg); transform-origin:bottom left;
+}
+
+/* ── TRUST STRIP ─────────────────────────────────────── */
+.trust-strip {
+  background: var(--ink);
+  padding: 20px 24px;
+}
+.trust-strip-inner {
+  max-width:1120px; margin:0 auto;
+  display:flex; justify-content:center; gap:36px; flex-wrap:wrap;
+  font-size:12.5px; color:rgba(255,255,255,.55); font-weight:500;
+}
+.trust-strip-inner strong { color:var(--lime); font-weight:700; }
+
+/* ── SECTION HEADERS ─────────────────────────────────── */
+.section { padding: 90px 24px; }
+.section-alt { background: var(--white); }
+.section-head { max-width:600px; margin: 0 auto 56px; text-align:center; }
+.section-eyebrow {
+  display:inline-block; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--green); margin-bottom:14px;
+}
+.section-title { font-size:clamp(1.8rem,4vw,2.5rem); font-weight:800; line-height:1.15; letter-spacing:-.01em; }
+.section-sub { font-size:15px; color:var(--muted); margin-top:14px; line-height:1.6; }
+
+/* ── SERVICES ────────────────────────────────────────── */
+.services-grid {
+  display:grid; grid-template-columns:repeat(2,1fr); gap:20px;
+  max-width:1000px; margin:0 auto;
+}
+.service-card {
+  background:var(--white); border:1.5px solid var(--border);
+  border-radius:var(--radius); padding:32px 28px;
+  transition: all .2s; position:relative; overflow:hidden;
+}
+.service-card::before {
+  content:''; position:absolute; top:0; left:0; width:100%; height:3px;
+  background:var(--lime); transform:scaleX(0); transform-origin:left; transition:transform .25s;
+}
+.service-card:hover { border-color:var(--green); box-shadow:0 10px 30px rgba(14,26,20,.08); transform:translateY(-3px); }
+.service-card:hover::before { transform:scaleX(1); }
+.service-icon {
+  width:48px; height:48px; background:var(--lime-dim); border-radius:12px;
+  display:flex; align-items:center; justify-content:center; font-size:22px; margin-bottom:18px;
+}
+.service-title { font-size:18px; font-weight:700; margin-bottom:8px; }
+.service-desc { font-size:13.5px; color:var(--muted); line-height:1.6; margin-bottom:16px; }
+.service-tags { display:flex; flex-wrap:wrap; gap:6px; }
+.service-tag {
+  font-size:11px; font-weight:500; color:var(--muted);
+  background:var(--paper); border:1px solid var(--border);
+  padding:4px 11px; border-radius:20px;
+}
+.service-link {
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:13px; font-weight:700; color:var(--forest);
+  margin-top:18px;
+  text-decoration:none;
+  transition: gap .15s, color .15s;
+}
+.service-link:hover { gap:10px; color:var(--green); }
+.service-link svg { transition: transform .15s; }
+
+/* ── HOW IT WORKS ────────────────────────────────────── */
+.how-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; max-width:1000px; margin:0 auto; }
+.how-card { text-align:center; padding: 0 12px; }
+.how-badge {
+  width:56px; height:56px; border-radius:50%;
+  background:var(--forest); color:var(--lime);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Syne',sans-serif; font-size:20px; font-weight:800;
+  margin:0 auto 18px;
+}
+.how-title { font-size:15px; font-weight:700; margin-bottom:8px; }
+.how-desc { font-size:13px; color:var(--muted); line-height:1.6; }
+
+.how-connector { display:none; }
+@media (min-width: 700px) {
+  .how-grid { position: relative; }
+}
+
+/* ── WHY CHOOSE US ───────────────────────────────────── */
+.why-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:14px;
+  max-width:1000px; margin:0 auto;
+}
+.why-card {
+  background:var(--paper); border:1.5px solid var(--border);
+  border-radius:var(--radius-sm); padding:26px 24px;
+  display:flex; gap:16px; align-items:flex-start;
+}
+.why-icon { font-size:24px; flex-shrink:0; }
+.why-title { font-size:15px; font-weight:700; margin-bottom:6px; }
+.why-desc { font-size:13px; color:var(--muted); line-height:1.6; }
+
+/* ── PARTNERS ────────────────────────────────────────── */
+.partners-intro {
+  max-width:640px; margin: 0 auto 50px; text-align:center;
+}
+.partners-grid {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:16px;
+  max-width:1000px; margin:0 auto;
+}
+.partner-card {
+  background:var(--forest); border-radius:var(--radius);
+  padding:28px 22px; text-align:center; color:var(--white);
+  position:relative; overflow:hidden;
+}
+.partner-seal {
+  width:54px; height:54px; border-radius:50%;
+  background:rgba(198,241,53,.14); border:1.5px dashed rgba(198,241,53,.5);
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px; margin:0 auto 16px;
+}
+.partner-role { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--lime); margin-bottom:8px; }
+.partner-title { font-size:14.5px; font-weight:700; line-height:1.35; margin-bottom:10px; }
+.partner-desc { font-size:11.5px; color:rgba(255,255,255,.65); line-height:1.55; }
+
+/* ── TESTIMONIALS ────────────────────────────────────── */
+.testimonials-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:18px;
+  max-width:1080px; margin:0 auto;
+}
+.testimonial-card {
+  background:var(--white); border:1.5px solid var(--border);
+  border-radius:var(--radius); padding:28px 26px;
+}
+.testimonial-stars { color:var(--lime); font-size:14px; margin-bottom:14px; letter-spacing:2px; }
+.testimonial-quote { font-size:14px; color:var(--ink); line-height:1.65; margin-bottom:20px; }
+.testimonial-person { display:flex; align-items:center; gap:12px; }
+.testimonial-avatar {
+  width:38px; height:38px; border-radius:50%;
+  background:var(--lime-dim); color:var(--forest);
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:14px; font-family:'Syne',sans-serif;
+}
+.testimonial-name { font-size:13px; font-weight:700; }
+.testimonial-role { font-size:11.5px; color:var(--muted); }
+
+/* ── CLIENTS SO FAR (stats) ──────────────────────────── */
+.clients-section { background: var(--ink); }
+.clients-grid {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:24px;
+  max-width:1000px; margin:0 auto;
+  text-align:center;
+}
+.clients-num { font-family:'Syne',sans-serif; font-size:clamp(2rem,4vw,2.7rem); font-weight:800; color:var(--lime); }
+.clients-label { font-size:12.5px; color:rgba(255,255,255,.6); margin-top:6px; }
+.clients-section .section-head h2 { color: var(--white); }
+.clients-section .section-sub { color: rgba(255,255,255,.55); }
+.clients-section .section-eyebrow { color: var(--lime); }
+
+/* ── AGENT CTA ───────────────────────────────────────── */
+.agent-cta-section { background: var(--lime-dim); }
+.agent-cta-inner { max-width:620px; margin:0 auto; text-align:center; }
+.agent-cta-icon { font-size:38px; margin-bottom:14px; }
+.agent-cta-inner h2 { font-size:clamp(1.5rem,3.5vw,2.1rem); font-weight:800; color:var(--forest); margin-bottom:12px; }
+.agent-cta-inner p { font-size:14.5px; color:rgba(13,92,58,.75); max-width:480px; margin:0 auto 26px; line-height:1.6; }
+
+/* ── ABOUT ───────────────────────────────────────────── */
+.about-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
+  max-width:1000px; margin:0 auto;
+}
+.about-text .section-eyebrow { margin-bottom:14px; }
+.about-text h2 { font-size:clamp(1.7rem,3.4vw,2.2rem); font-weight:800; line-height:1.2; margin-bottom:18px; }
+.about-text p { font-size:14.5px; color:var(--muted); line-height:1.7; margin-bottom:14px; }
+.about-points { margin-top:22px; display:flex; flex-direction:column; gap:12px; }
+.about-point { display:flex; gap:10px; align-items:flex-start; font-size:13.5px; }
+.about-point-icon { color:var(--green); font-weight:700; flex-shrink:0; }
+
+.about-visual {
+  background: var(--forest); border-radius:var(--radius);
+  padding:40px 32px; color:var(--white); position:relative; overflow:hidden;
+}
+.about-visual-seal {
+  width:90px; height:90px; border-radius:50%;
+  border:2px dashed rgba(198,241,53,.5);
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:24px;
+}
+.about-visual-seal-inner {
+  width:66px; height:66px; border-radius:50%; background:var(--lime);
+  display:flex; align-items:center; justify-content:center; font-size:26px;
+}
+.about-visual h3 { font-size:18px; font-weight:700; margin-bottom:10px; line-height:1.3; }
+.about-visual p { font-size:13px; color:rgba(255,255,255,.65); line-height:1.6; }
+
+/* ── CTA ─────────────────────────────────────────────── */
+.cta-section {
+  background:var(--lime);
+  border-radius:var(--radius);
+  max-width:1000px; margin: 0 auto;
+  padding:56px 40px; text-align:center;
+}
+.cta-section h2 { font-size:clamp(1.7rem,4vw,2.4rem); font-weight:800; color:var(--forest); margin-bottom:14px; }
+.cta-section p { font-size:14.5px; color:rgba(13,92,58,.75); max-width:480px; margin:0 auto 28px; line-height:1.6; }
+.cta-buttons { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.btn-dark {
+  background:var(--forest); color:var(--white);
+  font-family:'Syne',sans-serif; font-weight:700; font-size:14.5px;
+  padding:15px 30px; border-radius:50px; border:none; cursor:pointer;
+}
+.btn-outline-dark {
+  background:transparent; color:var(--forest);
+  border:1.5px solid var(--forest);
+  font-family:'Syne',sans-serif; font-weight:700; font-size:14.5px;
+  padding:15px 30px; border-radius:50px; cursor:pointer;
+}
+
+/* ── DISCLAIMER ──────────────────────────────────────── */
+.disclaimer-band {
+  background:#FFFBEB; border-top:1px solid #F5DEA0; border-bottom:1px solid #F5DEA0;
+  padding:18px 24px;
+}
+.disclaimer-band-inner {
+  max-width:1000px; margin:0 auto;
+  display:flex; gap:12px; align-items:flex-start;
+  font-size:12px; color:#6B5410; line-height:1.6;
+}
+.disclaimer-band-inner strong { color:#4A3A0A; }
+.disclaimer-band-inner .d-icon { font-size:16px; flex-shrink:0; }
+
+/* ── FOOTER ──────────────────────────────────────────── */
+footer { background:var(--ink); padding:60px 24px 30px; color:rgba(255,255,255,.6); }
+.footer-grid {
+  max-width:1120px; margin:0 auto;
+  display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:40px;
+  padding-bottom:40px; border-bottom:1px solid rgba(255,255,255,.1);
+}
+.footer-logo { font-family:'Syne',sans-serif; font-size:20px; font-weight:800; color:var(--white); margin-bottom:14px; }
+.footer-logo span { color:var(--lime); }
+.footer-about { font-size:13px; line-height:1.65; max-width:280px; }
+.footer-col-title { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.4); margin-bottom:16px; }
+.footer-link { display:block; font-size:13.5px; margin-bottom:11px; transition:color .15s; }
+.footer-link:hover { color:var(--lime); }
+.footer-bottom {
+  max-width:1120px; margin:0 auto; padding-top:24px;
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+  font-size:12px; color:rgba(255,255,255,.4);
+}
+.footer-social { display:flex; gap:14px; }
+
+/* ── MOBILE ──────────────────────────────────────────── */
+@media (max-width:860px) {
+  .services-grid, .why-grid, .about-grid { grid-template-columns:1fr; }
+  .how-grid { grid-template-columns:1fr 1fr; }
+  .partners-grid { grid-template-columns:1fr 1fr; }
+  .testimonials-grid { grid-template-columns:1fr; }
+  .clients-grid { grid-template-columns:1fr 1fr; }
+  .footer-grid { grid-template-columns:1fr 1fr; }
+  .hero-stats { gap:24px; }
+}
+@media (max-width:560px) {
+  .how-grid, .partners-grid, .clients-grid { grid-template-columns:1fr; }
+  .footer-grid { grid-template-columns:1fr; }
+  .section { padding:64px 20px; }
+}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://compliance.ng/#organization",
+      "name": "ComplianceNG",
+      "legalName": "COMPLIANCE-NG REGULATORY SOLUTIONS LTD",
+      "url": "https://compliance.ng/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://compliance.ng/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "description": "ComplianceNG helps Nigerian businesses and organisations stay compliant: CAC business name and company registration, NGO registration, TIN and tax, trademarks and annual returns.",
+      "email": "hello@compliance.ng",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Nigeria"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "telephone": "+2347047381886",
+          "email": "hello@compliance.ng",
+          "availableLanguage": "English",
+          "areaServed": "NG"
+        }
+      ],
+      "sameAs": [
+        "https://instagram.com/compliance.ng",
+        "https://facebook.com/compliance.ng"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://compliance.ng/#website",
+      "url": "https://compliance.ng/",
+      "name": "ComplianceNG",
+      "inLanguage": "en-NG",
+      "publisher": {
+        "@id": "https://compliance.ng/#organization"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">Compliance<span>NG</span></a>
+    <div class="nav-links" id="nav-links">
+      <a class="nav-link" href="home.html">Home</a>
+      <a class="nav-link" href="#services">Services</a>
+      <a class="nav-link" href="#how-it-works">How it works</a>
+      <a class="nav-link" href="/blog">Blog</a>
+      <a class="nav-link" href="track-application.html">Track Application</a>
+      <div class="nav-dropdown" id="nav-company-dropdown">
+        <button class="nav-link nav-dropdown-toggle" onclick="toggleNavDropdown(event, 'nav-company-dropdown')">
+          Company <span class="nav-caret">▾</span>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="#about">About us</a>
+          <a href="#partners">Our partners</a>
+          <a href="#testimonials">Testimonials</a>
+        </div>
+      </div>
+      <div class="nav-dropdown" id="nav-login-dropdown">
+        <button class="nav-link nav-dropdown-toggle" onclick="toggleNavDropdown(event, 'nav-login-dropdown')">
+          Login <span class="nav-caret">▾</span>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="agent-new.html">🌱 Become an agent</a>
+          <div class="nav-dropdown-divider"></div>
+          <a href="agent.html">Agent login</a>
+          <a href="#">Client / User login</a>
+        </div>
+      </div>
+      <a class="nav-cta" href="app.html">Start an application</a>
+    </div>
+    <button class="nav-toggle" onclick="toggleMobileNav()" title="Menu">☰</button>
+  </div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<header class="hero">
+  <div class="hero-grain"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-seal">
+    <div class="hero-seal-inner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0D5C3A" stroke-width="2.2"><path d="M9 12l2 2 4-4M12 3l1.5 1.5L16 4l.5 2L19 6.5 18.5 9 20 11l-2 1.5.5 2.5-2.5-.5L14.5 17 13 15.5 12 18l-1-2.5-2.5.5L8 14 5.5 14.5 6 12 4 10.5 6 9 5.5 6.5 8 6l.5-2L11 4.5 12 3z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+
+  <div class="hero-eyebrow">One stop for everything compliance</div>
+  <h1>Nigeria's paperwork.<br><span>Finally simplified.</span></h1>
+  <p class="hero-sub">Business registration, travel documents, vehicle papers, personal compliance — one trusted front door connected to a network of vetted expert partners who get it done right.</p>
+
+  <div class="hero-actions">
+    <button class="btn-primary" onclick="window.location.href='app.html'">Start an application</button>
+    <button class="btn-ghost" onclick="window.location.href='#services'">Explore services</button>
+  </div>
+
+  <div class="hero-stats">
+    <div><div class="hero-stat-num">4</div><div class="hero-stat-label">Compliance categories</div></div>
+    <div><div class="hero-stat-num">35+</div><div class="hero-stat-label">Services covered</div></div>
+    <div><div class="hero-stat-num">4</div><div class="hero-stat-label">Vetted expert partners</div></div>
+    <div><div class="hero-stat-num">100%</div><div class="hero-stat-label">Legitimate processing</div></div>
+  </div>
+
+  <div class="hero-cut"></div>
+</header>
+
+<!-- ═══════════════ TRUST STRIP ═══════════════ -->
+<div class="trust-strip">
+  <div class="trust-strip-inner">
+    <span><strong>CAC</strong> registered filings</span>
+    <span><strong>FRSC</strong> compliant processing</span>
+    <span><strong>NIS</strong> passport &amp; visa support</span>
+    <span><strong>FIRS</strong> tax documentation</span>
+    <span><strong>FIPO</strong> trademark filing</span>
+  </div>
+</div>
+
+<!-- ═══════════════ SERVICES ═══════════════ -->
+<section class="section section-alt" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">What we facilitate</span>
+      <h2 class="section-title">Four categories. Every document you'll ever need.</h2>
+      <p class="section-sub">Whatever stage of life or business you're in, there's a category here for it — and a vetted partner already handling it.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon">🏢</div>
+        <div class="service-title">Business Compliance</div>
+        <div class="service-desc">CAC registration, trademark protection, tax setup, and every filing your business needs to operate legitimately.</div>
+        <div class="service-tags">
+          <span class="service-tag">CAC Business Name</span>
+          <span class="service-tag">LLC Incorporation</span>
+          <span class="service-tag">Trademark</span>
+          <span class="service-tag">TIN</span>
+        </div>
+        <a class="service-link" href="app.html?category=business">Start here <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">✈️</div>
+        <div class="service-title">Travel Documentation</div>
+        <div class="service-desc">Passport applications, visa support, flight bookings, and travel insurance — handled before you even start packing.</div>
+        <div class="service-tags">
+          <span class="service-tag">Passport</span>
+          <span class="service-tag">Visa Support</span>
+          <span class="service-tag">Flight Booking</span>
+          <span class="service-tag">Travel Insurance</span>
+        </div>
+        <a class="service-link" href="app.html?category=travel">Start here <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🚗</div>
+        <div class="service-title">Vehicle Documentation</div>
+        <div class="service-desc">Driver's licence, registration, insurance, road worthiness, and permits — every vehicle paper sorted in one place.</div>
+        <div class="service-tags">
+          <span class="service-tag">Driver's Licence</span>
+          <span class="service-tag">Registration</span>
+          <span class="service-tag">Insurance</span>
+          <span class="service-tag">Road Worthiness</span>
+        </div>
+        <a class="service-link" href="app.html?category=vehicle">Start here <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🪪</div>
+        <div class="service-title">Personal Compliance</div>
+        <div class="service-desc">NIN, affidavits, tax clearance, certificates — your personal documentation handled with discretion and care.</div>
+        <div class="service-tags">
+          <span class="service-tag">NIN</span>
+          <span class="service-tag">Affidavit</span>
+          <span class="service-tag">Tax Clearance</span>
+          <span class="service-tag">Change of Name</span>
+        </div>
+        <a class="service-link" href="app.html?category=personal">Start here <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ HOW IT WORKS ═══════════════ -->
+<section class="section" id="how-it-works">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">The process</span>
+      <h2 class="section-title">From request to ready document</h2>
+      <p class="section-sub">A straight line from "I need this sorted" to a document in your hand — no queues, no guesswork.</p>
+    </div>
+
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-badge">1</div>
+        <div class="how-title">Select your service</div>
+        <div class="how-desc">Choose what you need from any of our four categories — combine as many as you like.</div>
+      </div>
+      <div class="how-card">
+        <div class="how-badge">2</div>
+        <div class="how-title">Share your details</div>
+        <div class="how-desc">Fill a short form online or chat directly with our team. We'll tell you exactly what's needed.</div>
+      </div>
+      <div class="how-card">
+        <div class="how-badge">3</div>
+        <div class="how-title">We assign your expert</div>
+        <div class="how-desc">Your job goes straight to the vetted partner who specializes in exactly that service.</div>
+      </div>
+      <div class="how-card">
+        <div class="how-badge">4</div>
+        <div class="how-title">Receive your document</div>
+        <div class="how-desc">Your partner processes it with the relevant agency, and you're updated every step of the way.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ WHY CHOOSE US ═══════════════ -->
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">Why ComplianceNG</span>
+      <h2 class="section-title">Built for people who hate queues</h2>
+      <p class="section-sub">We didn't build a government shortcut. We built the easiest way to do this the right way.</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🤝</div>
+        <div>
+          <div class="why-title">One trusted partner per category</div>
+          <div class="why-desc">We don't outsource to strangers. Every category has exactly one hand-picked expert who knows that process inside out.</div>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💬</div>
+        <div>
+          <div class="why-title">You always know what's happening</div>
+          <div class="why-desc">Clear delivery estimates upfront, and updates via WhatsApp at every stage — no disappearing into a black box.</div>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💳</div>
+        <div>
+          <div class="why-title">Transparent pricing, always</div>
+          <div class="why-desc">Our facilitation fee and government fees are always shown separately. No hidden costs, no surprise add-ons.</div>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🔒</div>
+        <div>
+          <div class="why-title">Your documents, your privacy</div>
+          <div class="why-desc">Sensitive personal and business information is handled with strict confidentiality at every step.</div>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">⚡</div>
+        <div>
+          <div class="why-title">No office visits required</div>
+          <div class="why-desc">Submit everything from your phone. We coordinate with the relevant agencies so you don't have to.</div>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🧩</div>
+        <div>
+          <div class="why-title">Bundle multiple services</div>
+          <div class="why-desc">Need your licence renewed and your insurance sorted? Do it in one application instead of two.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PARTNERS ═══════════════ -->
+<section class="section" id="partners">
+  <div class="wrap">
+    <div class="section-head partners-intro">
+      <span class="section-eyebrow">Our expert network</span>
+      <h2 class="section-title">One vetted specialist, per category</h2>
+      <p class="section-sub">We don't run an open marketplace. Every job in a category goes to the same hand-picked expert — so quality stays consistent, every time.</p>
+    </div>
+
+    <div class="partners-grid">
+
+      <div class="partner-card">
+        <div class="partner-seal">🏢</div>
+        <div class="partner-role">Business Compliance</div>
+        <div class="partner-title">CAC &amp; Regulatory Filing Specialist</div>
+        <div class="partner-desc">Years of hands-on experience with CAC, FIPO, FIRS, and SCUML processes.</div>
+      </div>
+
+      <div class="partner-card">
+        <div class="partner-seal">✈️</div>
+        <div class="partner-role">Travel Documentation</div>
+        <div class="partner-title">Visa &amp; Passport Processing Specialist</div>
+        <div class="partner-desc">Deep familiarity with embassy requirements across major destination countries.</div>
+      </div>
+
+      <div class="partner-card">
+        <div class="partner-seal">🚗</div>
+        <div class="partner-role">Vehicle Documentation</div>
+        <div class="partner-title">FRSC &amp; Vehicle Compliance Specialist</div>
+        <div class="partner-desc">Direct experience with licensing, registration, and roadworthiness processes nationwide.</div>
+      </div>
+
+      <div class="partner-card">
+        <div class="partner-seal">🪪</div>
+        <div class="partner-role">Personal Compliance</div>
+        <div class="partner-title">Legal &amp; Personal Documentation Specialist</div>
+        <div class="partner-desc">Court-affiliated expertise in affidavits, notarization, and personal records.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TESTIMONIALS ═══════════════ -->
+<section class="section section-alt" id="testimonials">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">What people say</span>
+      <h2 class="section-title">Real relief, from real people</h2>
+    </div>
+
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-quote">"I'd been putting off my CAC registration for months out of sheer dread. ComplianceNG had it sorted in under a week, and I didn't visit a single office."</div>
+        <div class="testimonial-person">
+          <div class="testimonial-avatar">TA</div>
+          <div>
+            <div class="testimonial-name">Tunde A.</div>
+            <div class="testimonial-role">Small business owner, Lagos</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-quote">"My driver's licence renewal and vehicle insurance in one application — I expected to fill two separate forms but it was all in one go. Genuinely impressed."</div>
+        <div class="testimonial-person">
+          <div class="testimonial-avatar">CN</div>
+          <div>
+            <div class="testimonial-name">Chiamaka N.</div>
+            <div class="testimonial-role">Marketing professional, Abuja</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-quote">"As someone in the diaspora, getting documents sorted back home always felt impossible. They handled my affidavit and got it to my family within days."</div>
+        <div class="testimonial-person">
+          <div class="testimonial-avatar">EO</div>
+          <div>
+            <div class="testimonial-name">Emeka O.</div>
+            <div class="testimonial-role">Diaspora client, based in Toronto</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ BECOME AN AGENT CTA ═══════════════ -->
+<section class="section agent-cta-section" id="agent-cta">
+  <div class="wrap">
+    <div class="agent-cta-inner">
+      <div class="agent-cta-icon">🤝</div>
+      <h2>Become a Verified ComplianceNG Agent</h2>
+      <p>Earn by connecting us to your network — refer clients and other agents, and get paid for every successful referral.</p>
+      <button class="btn-dark" onclick="window.location.href='agent-new.html'">Become an Agent</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CLIENTS SO FAR ═══════════════ -->
+<section class="section clients-section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">Our footprint</span>
+      <h2 class="section-title">Clients so far</h2>
+      <p class="section-sub">We're early — and proud of every number below.</p>
+    </div>
+
+    <div class="clients-grid">
+      <div><div class="clients-num">120+</div><div class="clients-label">Applications facilitated</div></div>
+      <div><div class="clients-num">35+</div><div class="clients-label">Services available</div></div>
+      <div><div class="clients-num">4</div><div class="clients-label">Vetted expert partners</div></div>
+      <div><div class="clients-num">98%</div><div class="clients-label">Client satisfaction rate</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<section class="section section-alt" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="section-eyebrow">About ComplianceNG</span>
+        <h2>We're the front door. Our partners are the experts.</h2>
+        <p>ComplianceNG exists because Nigerian bureaucracy shouldn't require taking a day off work, standing in a queue, or knowing the right person.</p>
+        <p>We built a single, simple front door for every kind of compliance need — and behind that door, a small, hand-picked network of expert partners who each specialize in one category and do nothing else.</p>
+        <p>We don't approve your application. We don't work for the government. We coordinate, manage, and make sure your application reaches the right hands — professionally, transparently, and without the stress.</p>
+        <div class="about-points">
+          <div class="about-point"><span class="about-point-icon">✓</span> One dedicated partner per compliance category</div>
+          <div class="about-point"><span class="about-point-icon">✓</span> Transparent fees, separate from government charges</div>
+          <div class="about-point"><span class="about-point-icon">✓</span> Every application tracked from request to delivery</div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="about-visual-seal">
+          <div class="about-visual-seal-inner">🤝</div>
+        </div>
+        <h3>A coordination layer, not a shortcut.</h3>
+        <p>Every filing goes through the same legitimate government channels — CAC, FRSC, NIS, FIRS, FIPO, and others. We simply make sure nothing falls through the cracks along the way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CTA ═══════════════ -->
+<section class="section" id="cta">
+  <div class="wrap">
+    <div class="cta-section">
+      <h2>Ready to get your paperwork sorted?</h2>
+      <p>Start an application in minutes, or chat with our team first if you have questions.</p>
+      <div class="cta-buttons">
+        <button class="btn-dark" onclick="window.location.href='app.html'">Start an application</button>
+        <a class="btn-outline-dark" href="https://wa.me/2347047381886" target="_blank">Chat on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ DISCLAIMER BAND ═══════════════ -->
+<div class="disclaimer-band">
+  <div class="disclaimer-band-inner">
+    <span class="d-icon">ℹ️</span>
+    <span><strong>Please note:</strong> ComplianceNG does not approve applications. We facilitate and process applications in collaboration with our vetted compliance partners. Final approval rests solely with the relevant government ministries, departments, and agencies (CAC, NIS, FRSC, FIRS, FIPO, NAFDAC, and others as applicable).</span>
+  </div>
+</div>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Compliance<span>NG</span></div>
+      <p class="footer-about">Nigeria's compliance partner network — one front door, connected to vetted experts for every kind of documentation you'll ever need.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <a class="footer-link" href="#services">Business Compliance</a>
+      <a class="footer-link" href="#services">Travel Documentation</a>
+      <a class="footer-link" href="#services">Vehicle Documentation</a>
+      <a class="footer-link" href="#services">Personal Compliance</a>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <a class="footer-link" href="#about">About us</a>
+      <a class="footer-link" href="#partners">Our partners</a>
+      <a class="footer-link" href="#testimonials">Testimonials</a>
+      <a class="footer-link" href="#how-it-works">How it works</a>
+      <a class="footer-link" href="/blog">Blog</a>
+      <a class="footer-link" href="track-application.html">Track your application</a>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <a class="footer-link" href="https://wa.me/2347047381886">+234 704 738 1886</a>
+      <a class="footer-link" href="mailto:hello@compliance.ng">hello@compliance.ng</a>
+      <a class="footer-link" href="#">Lagos, Nigeria</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 COMPLIANCE-NG REGULATORY SOLUTIONS LTD. All rights reserved.</span>
+    <div class="footer-social">
+      <a href="#">Instagram</a><a href="#">Facebook</a><a href="#">X</a><a href="#">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ════════════════════════════════════════════════════════════════
+// COMPLIANCENG — CENTRAL CONFIG
+// Include this FIRST on every page, before any other script.
+// Only edit this one file to update credentials across the whole site.
+// ════════════════════════════════════════════════════════════════
+
+const CNG_CONFIG = {
+
+  // ── API PROXY ────────────────────────────────────────────────
+  // Airtable calls go through our own serverless function instead of
+  // hitting api.airtable.com directly — the real token lives server-side
+  // only (Vercel env vars). See /api/airtable.js.
+  API_BASE: '/api',
+
+  // ── TABLE NAMES ───────────────────────────────────────────────
+  TABLE_AGENTS:    'Agents',
+  TABLE_APPS:      'Applications',
+  TABLE_PAYMENTS:  'Confirmed Payments',
+
+  // ── SITE ─────────────────────────────────────────────────────
+  SITE_URL: 'https://compliance.ng',
+  WA_NUMBER: '2347047381886',
+
+  // ── REFERRAL ─────────────────────────────────────────────────
+  REFERRAL_TTL_DAYS: 30,
+  DEFAULT_COMMISSION_RATE: 0.30,             // 30% of ComplianceNG's cut
+
+};
+
+// ── AIRTABLE HELPER ───────────────────────────────────────────────
+// Calls our own serverless proxy (/api/airtable) instead of Airtable
+// directly, so no credentials ever ship to the browser.
+async function airtableFetch(path, options = {}) {
+  const res = await fetch(`${CNG_CONFIG.API_BASE}/airtable?path=${encodeURIComponent(path)}`, {
+    method: options.method || 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(options.headers || {})
+    },
+    body: options.body
+  });
+
+  let body;
+  try { body = await res.json(); } catch(e) { body = {}; }
+
+  if (!res.ok) {
+    const msg = body?.error?.message || body?.error || `HTTP ${res.status}`;
+    throw new Error(`API ${res.status}: ${msg}`);
+  }
+
+  return body;
+}
+
+
+</script>
+<script>
+// ════════════════════════════════════════════════════════════════
+// COMPLIANCENG — REFERRAL SYSTEM
+// Requires: config.js loaded before this file
+// Include on: index.html, app.html
+// ════════════════════════════════════════════════════════════════
+
+const REFERRAL_KEY    = 'cng_ref_agent';
+const REFERRAL_TS_KEY = 'cng_ref_ts';
+
+// In-memory cache per page load
+let _agentCache = {};
+
+// ── FETCH AGENT BY CODE ──────────────────────────────────────────
+async function fetchAgentByCode(code) {
+  if (_agentCache[code] !== undefined) return _agentCache[code];
+
+  try {
+    // encodeURIComponent handles special chars in filterByFormula
+    const formula = encodeURIComponent(`AND({Code}='${code}',{Status}='Active')`);
+    const data    = await airtableFetch(
+      `${CNG_CONFIG.TABLE_AGENTS}?filterByFormula=${formula}&maxRecords=1`
+    );
+
+    if (!data.records || data.records.length === 0) {
+      _agentCache[code] = null;
+      return null;
+    }
+
+    const f = data.records[0].fields;
+    _agentCache[code] = {
+      code:            f['Code'],
+      name:            f['Name'],
+      phone:           f['Phone'],
+      commission_rate: parseFloat(f['Commission Rate'] || CNG_CONFIG.DEFAULT_COMMISSION_RATE),
+    };
+    return _agentCache[code];
+  } catch(e) {
+    console.warn('Referral agent lookup failed:', e.message);
+    _agentCache[code] = null;
+    return null;
+  }
+}
+
+// ── CAPTURE FROM URL ─────────────────────────────────────────────
+async function captureReferral() {
+  const params = new URLSearchParams(window.location.search);
+  const code   = (params.get('ref') || '').toUpperCase().trim();
+  if (!code) return null;
+
+  const agent = await fetchAgentByCode(code);
+  if (!agent) return null;
+
+  const ttl = (CNG_CONFIG.REFERRAL_TTL_DAYS || 30) * 24 * 60 * 60 * 1000;
+  localStorage.setItem(REFERRAL_KEY,    code);
+  localStorage.setItem(REFERRAL_TS_KEY, Date.now().toString());
+  return code;
+}
+
+// ── GET STORED CODE ──────────────────────────────────────────────
+function getStoredReferralCode() {
+  const code = localStorage.getItem(REFERRAL_KEY);
+  const ts   = parseInt(localStorage.getItem(REFERRAL_TS_KEY) || '0');
+  if (!code) return null;
+
+  const ttl = (CNG_CONFIG.REFERRAL_TTL_DAYS || 30) * 24 * 60 * 60 * 1000;
+  if (Date.now() - ts > ttl) {
+    localStorage.removeItem(REFERRAL_KEY);
+    localStorage.removeItem(REFERRAL_TS_KEY);
+    return null;
+  }
+  return code;
+}
+
+// ── REFERRAL DATA FOR SUBMISSION ─────────────────────────────────
+async function getReferralData(transactionTotal, compliancengCommission) {
+  const code = getStoredReferralCode();
+  if (!code) return { referral_active: false, referral_agent_commission: 0 };
+
+  const agent = await fetchAgentByCode(code);
+  if (!agent) return { referral_active: false, referral_agent_commission: 0 };
+
+  const agentCut = Math.round(compliancengCommission * agent.commission_rate);
+
+  return {
+    referral_active:           true,
+    referral_agent_code:       agent.code,
+    referral_agent_name:       agent.name,
+    referral_agent_phone:      agent.phone,
+    referral_commission_rate:  agent.commission_rate,
+    referral_agent_commission: agentCut,
+    referral_net_complianceng: compliancengCommission - agentCut,
+  };
+}
+
+// ── REFERRAL BANNER ──────────────────────────────────────────────
+async function injectReferralBanner() {
+  const code = getStoredReferralCode();
+  if (!code) return;
+  if (document.getElementById('cng-referral-banner')) return;
+
+  const agent = await fetchAgentByCode(code);
+  if (!agent) return;
+
+  const banner = document.createElement('div');
+  banner.id = 'cng-referral-banner';
+  banner.style.cssText = `
+    position:fixed;bottom:16px;left:50%;transform:translateX(-50%);
+    z-index:9999;display:flex;align-items:center;gap:10px;
+    background:#0D5C3A;color:#fff;
+    padding:10px 18px 10px 14px;border-radius:50px;
+    box-shadow:0 4px 20px rgba(0,0,0,.25);
+    font-family:'Inter',sans-serif;font-size:13px;font-weight:500;
+    white-space:nowrap;animation:cng-slide-up .3s ease;
+  `;
+  banner.innerHTML = `
+    <style>
+      @keyframes cng-slide-up{
+        from{opacity:0;transform:translateX(-50%) translateY(16px)}
+        to{opacity:1;transform:translateX(-50%) translateY(0)}
+      }
+    </style>
+    <span style="font-size:15px">🤝</span>
+    <span>Referred by <strong style="color:#C6F135">${agent.name}</strong></span>
+    <button onclick="this.parentElement.remove()" style="
+      background:none;border:none;color:rgba(255,255,255,.5);
+      cursor:pointer;font-size:16px;padding:0 0 0 6px;line-height:1
+    ">×</button>
+  `;
+  document.body.appendChild(banner);
+  setTimeout(() => banner && banner.remove(), 6000);
+}
+
+// ── INIT ─────────────────────────────────────────────────────────
+(async function initReferral() {
+  await captureReferral();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', injectReferralBanner);
+  } else {
+    injectReferralBanner();
+  }
+})();
+
+</script>
+<script>
+// ── MOBILE NAV ───────────────────────────────────────────────────
+function toggleMobileNav() {
+  document.getElementById('nav-links').classList.toggle('open');
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const links = document.getElementById('nav-links');
+  // Close the dropdown after tapping any link inside it
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+  // Close it when tapping anywhere outside the nav
+  document.addEventListener('click', (e) => {
+    if (links.classList.contains('open') && !e.target.closest('.nav')) {
+      links.classList.remove('open');
+    }
+  });
+});
+
+// ── NAV DROPDOWNS (Company, Login) ────────────────────────────────
+function toggleNavDropdown(event, id) {
+  event.stopPropagation();
+  if (window.innerWidth <= 860) return; // always expanded inline on mobile
+  const target = document.getElementById(id);
+  // Close any other open dropdown first, so two can't be open at once
+  document.querySelectorAll('.nav-dropdown.open').forEach(dd => { if (dd.id !== id) dd.classList.remove('open'); });
+  target.classList.toggle('open');
+}
+document.addEventListener('click', (e) => {
+  document.querySelectorAll('.nav-dropdown.open').forEach(dd => {
+    if (!e.target.closest('#' + dd.id)) dd.classList.remove('open');
+  });
+});
+</script>
+
+</body>
+</html>

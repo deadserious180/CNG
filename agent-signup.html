@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ComplianceNG — Become an Agent</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:'Inter',sans-serif;
+  background:#0D5C3A;
+  min-height:100vh;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:40px 20px;
+}
+.back-link {
+  position:fixed; top:20px; left:20px;
+  font-size:13px; font-weight:600; color:rgba(255,255,255,.6);
+  text-decoration:none; display:flex; align-items:center; gap:6px;
+}
+.back-link:hover { color:#C6F135; }
+
+.card {
+  background:#fff; border-radius:16px;
+  padding:48px 40px; width:100%; max-width:420px;
+  box-shadow:0 8px 40px rgba(0,0,0,.25);
+}
+@media (max-width:480px) {
+  body { padding:24px 16px; }
+  .card { padding:32px 24px; }
+}
+.logo {
+  font-family:'Syne',sans-serif; font-size:20px; font-weight:800;
+  color:#0D5C3A; margin-bottom:4px;
+}
+.logo span { color:#1A8C58; }
+.page-title {
+  font-family:'Syne',sans-serif; font-size:22px; font-weight:800;
+  color:#0E1A14; margin:20px 0 6px;
+}
+.page-sub { font-size:13px; color:#6B7068; margin-bottom:28px; line-height:1.55; }
+
+.form-group { margin-bottom:16px; }
+.field-label {
+  display:block; font-size:11px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.05em;
+  color:#6B7068; margin-bottom:6px;
+}
+.field-input {
+  width:100%; padding:12px 14px;
+  border:1.5px solid #D8D5CE; border-radius:8px;
+  font-size:14px; color:#0E1A14; font-family:inherit; outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+.field-input:focus {
+  border-color:#0D5C3A;
+  box-shadow:0 0 0 3px rgba(13,92,58,.1);
+}
+.field-hint { font-size:11px; color:#6B7068; margin-top:5px; }
+.field-error { font-size:11px; color:#C0392B; margin-top:5px; display:none; }
+.field-error.show { display:block; }
+
+.terms {
+  font-size:12px; color:#6B7068; line-height:1.55;
+  background:#F5F3EE; border-radius:8px; padding:12px 14px;
+  margin-bottom:20px;
+}
+.terms strong { color:#0D5C3A; }
+
+.submit-btn {
+  width:100%; background:#0D5C3A; color:#C6F135;
+  border:none; border-radius:8px; padding:14px;
+  font-size:15px; font-weight:700; cursor:pointer;
+  font-family:'Syne',sans-serif; transition:background .15s;
+}
+.submit-btn:hover { background:#085041; }
+.submit-btn:disabled { background:#D8D5CE; color:#999; cursor:not-allowed; }
+
+.login-link {
+  text-align:center; font-size:13px; color:#6B7068; margin-top:18px;
+}
+.login-link a { color:#0D5C3A; font-weight:600; text-decoration:none; }
+
+.success-screen {
+  display:none; text-align:center;
+}
+.success-icon {
+  width:64px; height:64px; border-radius:50%;
+  background:#E1F5EE; display:flex; align-items:center; justify-content:center;
+  font-size:28px; margin:0 auto 16px;
+}
+.success-title {
+  font-family:'Syne',sans-serif; font-size:20px; font-weight:800;
+  color:#0E1A14; margin-bottom:8px;
+}
+.success-sub { font-size:13px; color:#6B7068; margin-bottom:20px; line-height:1.6; }
+.ref-code-display {
+  background:#F5F3EE; border-radius:8px; padding:14px;
+  margin-bottom:20px;
+}
+.ref-code-label { font-size:10px; font-weight:700; color:#6B7068; text-transform:uppercase; letter-spacing:.08em; margin-bottom:4px; }
+.ref-code-value {
+  font-family:'Syne',sans-serif; font-size:22px; font-weight:800;
+  color:#0D5C3A; letter-spacing:.06em;
+}
+.go-dashboard-btn {
+  display:block; width:100%; background:#0D5C3A; color:#C6F135;
+  border:none; border-radius:8px; padding:13px;
+  font-size:14px; font-weight:700; cursor:pointer;
+  font-family:'Syne',sans-serif; text-decoration:none; text-align:center;
+}
+</style>
+</head>
+<body>
+
+<a class="back-link" href="index.html">← Back to site</a>
+
+<div class="card">
+  <!-- Signup form -->
+  <div id="signup-form">
+    <div class="logo">Compliance<span>NG</span></div>
+    <div class="page-title">Become an agent</div>
+    <div class="page-sub">Refer clients to ComplianceNG and earn commission on every completed payment.</div>
+
+    <div class="form-group">
+      <label class="field-label">Agent type *</label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <label style="display:flex;align-items:center;gap:10px;border:1.5px solid #D8D5CE;border-radius:10px;padding:14px;cursor:pointer;transition:all .15s" id="type-digital-card">
+          <input type="radio" name="agent-type" value="digital" checked
+                 onchange="selectAgentType('digital')"
+                 style="accent-color:#0D5C3A;flex-shrink:0;width:18px;height:18px">
+          <div>
+            <div style="font-size:13px;font-weight:700;color:#0E1A14">💻 Digital Agent</div>
+            <div style="font-size:12px;color:#6B7068;margin-top:2px">No physical store</div>
+          </div>
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;border:1.5px solid #D8D5CE;border-radius:10px;padding:14px;cursor:pointer;transition:all .15s" id="type-physical-card">
+          <input type="radio" name="agent-type" value="physical"
+                 onchange="selectAgentType('physical')"
+                 style="accent-color:#0D5C3A;flex-shrink:0;width:18px;height:18px">
+          <div>
+            <div style="font-size:13px;font-weight:700;color:#0E1A14">🏪 Store / Kiosk Agent</div>
+            <div style="font-size:12px;color:#6B7068;margin-top:2px">Agent with physical store or kiosk</div>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Location fields — shown only for physical agents -->
+    <div id="location-fields" style="display:none">
+      <div style="background:#F5F3EE;border-radius:10px;padding:16px;margin-bottom:16px">
+        <div style="font-size:12px;font-weight:700;color:#0D5C3A;margin-bottom:14px;text-transform:uppercase;letter-spacing:.05em">📍 Store / Kiosk Location</div>
+        <div class="form-group">
+          <label class="field-label">State *</label>
+          <select class="field-input" id="s-state" onchange="populateLGAs()">
+            <option value="">Select state</option>
+            <option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option>
+            <option>Anambra</option><option>Bauchi</option><option>Bayelsa</option>
+            <option>Benue</option><option>Borno</option><option>Cross River</option>
+            <option>Delta</option><option>Ebonyi</option><option>Edo</option>
+            <option>Ekiti</option><option>Enugu</option><option>FCT — Abuja</option>
+            <option>Gombe</option><option>Imo</option><option>Jigawa</option>
+            <option>Kaduna</option><option>Kano</option><option>Katsina</option>
+            <option>Kebbi</option><option>Kogi</option><option>Kwara</option>
+            <option>Lagos</option><option>Nasarawa</option><option>Niger</option>
+            <option>Ogun</option><option>Ondo</option><option>Osun</option>
+            <option>Oyo</option><option>Plateau</option><option>Rivers</option>
+            <option>Sokoto</option><option>Taraba</option><option>Yobe</option>
+            <option>Zamfara</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="field-label">LGA *</label>
+          <input class="field-input" id="s-lga" type="text" placeholder="e.g. Garki, Wuse, Maitama">
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="field-label">Street address *</label>
+          <input class="field-input" id="s-address" type="text" placeholder="e.g. 12 Aminu Kano Crescent, Wuse 2">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="field-label">Full name *</label>
+      <input class="field-input" type="text" id="s-name" placeholder="e.g. Adebayo Okafor" autocomplete="name">
+      <div class="field-error" id="err-name">Please enter your full name</div>
+    </div>
+
+    <div class="form-group">
+      <label class="field-label">Phone number (WhatsApp) *</label>
+      <input class="field-input" type="tel" id="s-phone" placeholder="e.g. 08012345678" autocomplete="tel">
+      <div class="field-error" id="err-phone">Please enter a valid phone number</div>
+    </div>
+
+    <div class="form-group">
+      <label class="field-label">Email address *</label>
+      <input class="field-input" type="email" id="s-email" placeholder="you@email.com" autocomplete="email">
+      <div class="field-error" id="err-email">Please enter a valid email address</div>
+    </div>
+
+    <div class="form-group">
+      <label class="field-label">Password *</label>
+      <input class="field-input" type="password" id="s-password" placeholder="Min. 8 characters" autocomplete="new-password">
+      <div class="field-hint">You'll use this to log into your agent dashboard</div>
+      <div class="field-error" id="err-password">Password must be at least 8 characters</div>
+    </div>
+
+    <div class="form-group">
+      <label class="field-label">Confirm password *</label>
+      <input class="field-input" type="password" id="s-password2" placeholder="Repeat password">
+      <div class="field-error" id="err-password2">Passwords do not match</div>
+    </div>
+
+    <div class="form-group">
+      <label class="field-label">Referral code <span style="font-weight:400;text-transform:none;color:#999">(optional)</span></label>
+      <input class="field-input" type="text" id="s-referral-code" placeholder="e.g. AGT-QHPA" style="text-transform:uppercase" oninput="onReferralCodeInput()">
+      <div class="field-hint" id="referral-code-status">Auto-filled if you came from a referral link — or enter one if an agent invited you.</div>
+    </div>
+
+    <div class="terms">
+      By signing up, you agree that <strong>all commissions are paid out monthly</strong> for completed transactions in the previous month. ComplianceNG reserves the right to adjust commission rates.
+    </div>
+
+    <label style="display:flex;align-items:flex-start;gap:10px;margin-bottom:16px;cursor:pointer;font-size:13px;color:#444;line-height:1.5">
+      <input type="checkbox" id="consent-checkbox" style="margin-top:2px;width:16px;height:16px;flex-shrink:0" onchange="document.getElementById('signup-btn').disabled = !this.checked">
+      I've read and agree to the <a href="privacy-policy.html" target="_blank" style="color:#0D5C3A;font-weight:600">Privacy Policy</a>, and I consent to ComplianceNG processing my data — including my ID document — as described in it.
+    </label>
+
+    <div class="field-error show" id="err-general" style="display:none; margin-bottom:12px; font-size:13px;"></div>
+
+    <button class="submit-btn" id="signup-btn" onclick="doSignup()" disabled>Create my agent account →</button>
+
+    <div class="login-link">
+      Already an agent? <a href="agent.html">Sign in to your dashboard</a>
+    </div>
+    <div class="login-link" style="margin-top:8px;">
+      <a href="agent.html" onclick="sessionStorage.setItem('cng_open_forgot','1')">Forgot password?</a>
+    </div>
+  </div>
+
+  <!-- Success screen -->
+  <div class="success-screen" id="success-screen">
+    <div class="success-icon">🎉</div>
+    <div class="success-title">You're in!</div>
+    <div class="success-sub">Your agent account has been created. Here's your referral code — your personal link will be waiting in your dashboard.</div>
+    <div class="ref-code-display">
+      <div class="ref-code-label">Your referral code</div>
+      <div class="ref-code-value" id="new-agent-code">—</div>
+    </div>
+    <div id="recruiter-note" style="display:none;font-size:12px;color:#0D5C3A;background:#E1F5EE;border-radius:6px;padding:8px 12px;margin-bottom:14px;font-weight:600"></div>
+    <a class="go-dashboard-btn" href="agent.html">Go to my dashboard →</a>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════════════
+// COMPLIANCENG — CENTRAL CONFIG
+// Include this FIRST on every page, before any other script.
+// Only edit this one file to update credentials across the whole site.
+// ════════════════════════════════════════════════════════════════
+
+// Bump whenever privacy-policy.html's content materially changes.
+const PRIVACY_POLICY_VERSION = '2026-07-12';
+
+const CNG_CONFIG = {
+  // Signup itself is handled entirely server-side — see /api/agent.js's signup action.
+  // This page only talks to Airtable (via the proxy) to look up a referring
+  // agent's name for the referral banner, same as index.html and app.html.
+  API_BASE: '/api',
+  TABLE_AGENTS: 'Agents',
+  SITE_URL: 'https://compliance.ng',
+  WA_NUMBER: '2347047381886',
+  REFERRAL_TTL_DAYS: 30,
+};
+
+// ── AIRTABLE HELPER (read-only public lookups only) ────────────────
+async function airtableFetch(path, options = {}) {
+  const res = await fetch(`${CNG_CONFIG.API_BASE}/airtable?path=${encodeURIComponent(path)}`, {
+    method: options.method || 'GET',
+    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+    body: options.body
+  });
+  let body;
+  try { body = await res.json(); } catch(e) { body = {}; }
+  if (!res.ok) {
+    const msg = body?.error?.message || body?.error || `HTTP ${res.status}`;
+    throw new Error(`API ${res.status}: ${msg}`);
+  }
+  return body;
+}
+
+// ── REFERRAL CAPTURE — same model as index.html / app.html / agent-new.html
+const REFERRAL_KEY    = 'cng_ref_agent';
+const REFERRAL_TS_KEY = 'cng_ref_ts';
+let _agentCache = {};
+
+async function fetchAgentByCode(code) {
+  if (_agentCache[code] !== undefined) return _agentCache[code];
+  try {
+    const formula = encodeURIComponent(`AND({Code}='${code}',{Status}='Active')`);
+    const data = await airtableFetch(`${CNG_CONFIG.TABLE_AGENTS}?filterByFormula=${formula}&maxRecords=1`);
+    if (!data.records || !data.records.length) { _agentCache[code] = null; return null; }
+    const f = data.records[0].fields;
+    _agentCache[code] = { code: f['Code'], name: f['Name'], phone: f['Phone'] };
+    return _agentCache[code];
+  } catch(e) {
+    console.warn('Referral agent lookup failed:', e.message);
+    _agentCache[code] = null;
+    return null;
+  }
+}
+
+// Checks THIS page's own URL for ?ref= first (covers someone landing
+// directly on the signup form with a shared link), validates it, and
+// persists it — same TTL-based storage every other page reads/writes.
+async function captureReferral() {
+  const params = new URLSearchParams(window.location.search);
+  const code = (params.get('ref') || '').toUpperCase().trim();
+  if (!code) return null;
+  const agent = await fetchAgentByCode(code);
+  if (!agent) return null;
+  localStorage.setItem(REFERRAL_KEY, code);
+  localStorage.setItem(REFERRAL_TS_KEY, Date.now().toString());
+  return code;
+}
+
+function getStoredReferralCode() {
+  const code = localStorage.getItem(REFERRAL_KEY);
+  const ts = parseInt(localStorage.getItem(REFERRAL_TS_KEY) || '0');
+  if (!code) return null;
+  const ttl = (CNG_CONFIG.REFERRAL_TTL_DAYS || 30) * 24 * 60 * 60 * 1000;
+  if (Date.now() - ts > ttl) {
+    localStorage.removeItem(REFERRAL_KEY);
+    localStorage.removeItem(REFERRAL_TS_KEY);
+    return null;
+  }
+  return code;
+}
+
+// Fills the Referral Code field if a code was detected (own URL or
+// stored from an earlier page like agent-new.html/index.html) — the
+// field stays fully editable either way, so a new agent can correct
+// it or type one in manually if nothing was auto-detected.
+async function initReferralField() {
+  const captured = await captureReferral();
+  const code = captured || getStoredReferralCode();
+  const input = document.getElementById('s-referral-code');
+  if (!input) return;
+  if (code) {
+    input.value = code;
+    await checkReferralCodeLive();
+  }
+}
+
+// Live validation as the field is edited (auto-filled or typed manually)
+let _refCheckTimer = null;
+async function checkReferralCodeLive() {
+  const input = document.getElementById('s-referral-code');
+  const status = document.getElementById('referral-code-status');
+  if (!input || !status) return;
+  const code = input.value.trim().toUpperCase();
+  if (!code) { status.textContent = ''; status.style.color = ''; return; }
+
+  status.textContent = 'Checking...';
+  status.style.color = '#6B7068';
+  const agent = await fetchAgentByCode(code);
+  // Guard against the field having changed again while this lookup was in flight
+  if (input.value.trim().toUpperCase() !== code) return;
+
+  if (agent) {
+    status.textContent = `✓ Referred by ${agent.name}`;
+    status.style.color = '#0D5C3A';
+  } else {
+    status.textContent = "We couldn't find this agent code — you can still continue.";
+    status.style.color = '#C0392B';
+  }
+}
+function onReferralCodeInput() {
+  clearTimeout(_refCheckTimer);
+  _refCheckTimer = setTimeout(checkReferralCodeLive, 500);
+}
+
+document.addEventListener('DOMContentLoaded', initReferralField);
+
+</script>
+<script>
+// ── Field error helper ───────────────────────────────────────────
+// ── Agent type toggle ────────────────────────────────────────
+function selectAgentType(type) {
+  const digitalCard  = document.getElementById('type-digital-card');
+  const physicalCard = document.getElementById('type-physical-card');
+  const locationFields = document.getElementById('location-fields');
+
+  const activeStyle  = 'border-color:#0D5C3A;background:#F0FAF4';
+  const defaultStyle = 'border-color:#D8D5CE;background:#fff';
+
+  if (type === 'physical') {
+    physicalCard.style.cssText = physicalCard.style.cssText.replace(/border-color:[^;]+;?|background:[^;]+;?/g,'') + ';' + activeStyle;
+    digitalCard.style.cssText  = digitalCard.style.cssText.replace(/border-color:[^;]+;?|background:[^;]+;?/g,'')  + ';' + defaultStyle;
+    locationFields.style.display = 'block';
+  } else {
+    digitalCard.style.cssText  = digitalCard.style.cssText.replace(/border-color:[^;]+;?|background:[^;]+;?/g,'')  + ';' + activeStyle;
+    physicalCard.style.cssText = physicalCard.style.cssText.replace(/border-color:[^;]+;?|background:[^;]+;?/g,'') + ';' + defaultStyle;
+    locationFields.style.display = 'none';
+  }
+}
+
+function populateLGAs() { /* State selected — LGA is free text input so nothing to do */ }
+
+// ── Validation ───────────────────────────────────────────────
+function showErr(id, show) {
+  document.getElementById(id).style.display = show ? 'block' : 'none';
+}
+
+// ── Main signup ──────────────────────────────────────────────────
+async function doSignup() {
+  const name  = document.getElementById('s-name').value.trim();
+  const phone = document.getElementById('s-phone').value.trim();
+  const email = document.getElementById('s-email').value.trim().toLowerCase();
+  const pw    = document.getElementById('s-password').value;
+  const pw2   = document.getElementById('s-password2').value;
+  const agentType = document.querySelector('input[name="agent-type"]:checked')?.value || 'digital';
+
+  // Location fields for physical agents
+  const state   = document.getElementById('s-state')?.value.trim()   || '';
+  const lga     = document.getElementById('s-lga')?.value.trim()     || '';
+  const address = document.getElementById('s-address')?.value.trim() || '';
+
+  let valid = true;
+  showErr('err-name',      !name);                                        if (!name) valid = false;
+  showErr('err-phone',     phone.length < 8);                             if (phone.length < 8) valid = false;
+  showErr('err-email',     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) valid = false;
+  showErr('err-password',  pw.length < 8);                                if (pw.length < 8) valid = false;
+  showErr('err-password2', pw !== pw2);                                   if (pw !== pw2) valid = false;
+
+  // Validate location for physical agents
+  if (agentType === 'physical') {
+    if (!state || !lga || !address) {
+      const errEl = document.getElementById('err-general');
+      errEl.textContent = 'Please fill in your State, LGA, and Street Address.';
+      errEl.style.display = 'block';
+      valid = false;
+    }
+  }
+
+  if (!valid) return;
+
+  if (!document.getElementById('consent-checkbox').checked) {
+    const errEl = document.getElementById('err-general');
+    errEl.textContent = 'Please agree to the Privacy Policy to continue.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  const btn      = document.getElementById('signup-btn');
+  const errEl    = document.getElementById('err-general');
+  btn.disabled   = true;
+  btn.textContent = 'Creating your account...';
+  errEl.style.display = 'none';
+
+  try {
+    const recruiterCode = document.getElementById('s-referral-code').value.trim().toUpperCase();
+
+    const res = await fetch(`${CNG_CONFIG.API_BASE}/agent`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'signup',
+        name, phone, email, password: pw, agentType,
+        state, lga, address, recruiterCode,
+        consentGiven: true,
+        privacyPolicyVersion: PRIVACY_POLICY_VERSION,
+      })
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(body.error || 'Something went wrong creating your account');
+
+    // Auto-login: store the session the server just issued so "Go to my
+    // dashboard" on the success screen actually works, no separate login step.
+    sessionStorage.setItem('cng_agent_token', body.token);
+    sessionStorage.setItem('cng_agent_session', JSON.stringify(body.agent));
+
+    document.getElementById('new-agent-code').textContent = body.code;
+    if (recruiterCode) {
+      const recruiterNote = document.getElementById('recruiter-note');
+      if (recruiterNote) {
+        recruiterNote.textContent = `Referred by agent: ${recruiterCode}`;
+        recruiterNote.style.display = 'block';
+      }
+    }
+    document.getElementById('signup-form').style.display  = 'none';
+    document.getElementById('success-screen').style.display = 'block';
+
+  } catch(e) {
+    errEl.textContent   = e.message;
+    errEl.style.display = 'block';
+    btn.disabled        = false;
+    btn.textContent     = 'Create my agent account →';
+  }
+}
+</script>
+</body>
+</html>

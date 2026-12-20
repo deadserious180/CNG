@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Share Certificate Generation — ComplianceNG</title>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap');
+:root {
+  --ink:#0E1A14; --forest:#0D5C3A; --green:#1A8C58; --lime:#C6F135; --lime-dim:#E8F9A0;
+  --paper:#F5F3EE; --white:#FFFFFF; --muted:#5A6B62; --border:#DEDCD3; --red:#C0392B;
+  --radius:16px; --radius-sm:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--paper);color:var(--ink);line-height:1.5}
+h1,h2,h3{font-family:'Syne',sans-serif}
+.nav{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.nav-inner{max-width:800px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:19px;color:var(--forest);text-decoration:none}
+.wrap{max-width:680px;margin:0 auto;padding:40px 24px 80px}
+.page-head{text-align:center;margin-bottom:32px}
+.page-head h1{font-size:clamp(1.5rem,4vw,2rem);margin-bottom:8px}
+.page-head p{color:var(--muted);font-size:14px}
+.card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius);padding:1.75rem;margin-bottom:1.25rem}
+.card-title{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;margin-bottom:14px}
+.field-label{display:block;font-size:12.5px;font-weight:700;margin-bottom:5px}
+.field-input{width:100%;padding:11px 13px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;margin-bottom:12px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tier-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px}
+.tier-option{border:2px solid var(--border);border-radius:var(--radius-sm);padding:16px;cursor:pointer;transition:border-color .15s}
+.tier-option.active{border-color:var(--forest);background:var(--lime-dim)}
+.tier-option .t-name{font-family:'Syne',sans-serif;font-weight:800;font-size:14px;margin-bottom:4px}
+.tier-option .t-price{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--forest);margin-bottom:6px}
+.tier-option .t-desc{font-size:12px;color:var(--muted);line-height:1.4}
+.shareholder-card{border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:14px;margin-bottom:12px;position:relative}
+.shareholder-card .remove-btn{position:absolute;top:10px;right:10px;background:none;border:none;color:var(--red);font-size:12px;font-weight:700;cursor:pointer}
+.delivery-toggle{display:flex;gap:8px;margin-bottom:12px}
+.delivery-toggle button{flex:1;padding:8px;border:1.5px solid var(--border);border-radius:8px;background:var(--white);font-size:12.5px;font-weight:600;cursor:pointer}
+.delivery-toggle button.active{background:var(--forest);color:var(--white);border-color:var(--forest)}
+.add-shareholder-btn{width:100%;padding:12px;border:1.5px dashed var(--border);border-radius:var(--radius-sm);background:none;font-weight:700;font-size:13px;color:var(--forest);cursor:pointer}
+.price-row{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:8px;color:var(--muted)}
+.price-row.total{font-weight:800;color:var(--ink);font-size:16px;border-top:1px solid var(--border);padding-top:10px;margin-top:6px}
+.undertaking-box{background:var(--paper);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:12px;max-height:180px;overflow-y:auto}
+.consent-check{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:13px}
+.consent-check input{margin-top:3px;flex-shrink:0}
+.submit-btn{width:100%;padding:15px;background:var(--forest);color:var(--white);border:none;border-radius:50px;font-family:'Syne',sans-serif;font-weight:800;font-size:15px;cursor:pointer}
+.submit-btn:disabled{background:var(--border);color:var(--muted);cursor:not-allowed}
+.error-msg{display:none;background:#FDEDEC;color:var(--red);border:1px solid #F0B7B0;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:12px}
+.error-msg.show{display:block}
+.success-screen{display:none;text-align:center;padding:40px 0}
+.success-screen.show{display:block}
+</style>
+</head>
+<body>
+
+<div class="nav"><div class="nav-inner"><a class="nav-logo" href="/">ComplianceNG</a></div></div>
+
+<div class="wrap">
+  <div id="form-view">
+    <div class="page-head">
+      <h1>Share Certificate Generation</h1>
+      <p>Generated, optionally verified against CAC, and delivered on your company's behalf — the certificate remains issued by your company, not ComplianceNG.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Company Details</div>
+      <input class="field-input" id="companyName" placeholder="Company name">
+      <input class="field-input" id="rcNumber" placeholder="RC Number">
+      <div class="field-row">
+        <input class="field-input" id="companyEmail" placeholder="Company email" type="email">
+        <input class="field-input" id="companyPhone" placeholder="Company phone">
+      </div>
+      <div class="field-row">
+        <input class="field-input" id="inputterName" placeholder="Your name (person submitting this)">
+        <input class="field-input" id="inputterRole" placeholder="Your role (e.g. Director, Secretary)">
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Verification</div>
+      <div class="tier-options">
+        <div class="tier-option active" id="tier-unverified" onclick="selectTier('unverified')">
+          <div class="t-name">Unverified</div>
+          <div class="t-price">₦0</div>
+          <div class="t-desc">Generated from the details you provide. No CAC cross-check.</div>
+        </div>
+        <div class="tier-option" id="tier-verified" onclick="selectTier('verified')">
+          <div class="t-name">Verified</div>
+          <div class="t-price">₦20,000</div>
+          <div class="t-desc">Cross-checked against your CAC Status Report as of the verification date. One fee covers every shareholder in this order.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Shareholders</div>
+      <div id="shareholder-list"></div>
+      <button type="button" class="add-shareholder-btn" onclick="addShareholder()">+ Add Shareholder</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Price Summary</div>
+      <div class="price-row"><span>Verification</span><span id="price-verification">₦0</span></div>
+      <div class="price-row"><span>Generation (<span id="price-cert-count">0</span> certificate(s))</span><span id="price-generation">₦0</span></div>
+      <div class="price-row"><span>Physical delivery (<span id="price-location-count">0</span> location(s))</span><span id="price-physical">₦0</span></div>
+      <div class="price-row total"><span>Total</span><span id="price-total">₦0</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Undertaking</div>
+      <div class="undertaking-box">
+        I confirm that I am a director, company secretary, or other officer duly authorized by the above company to request the generation and delivery of share certificate(s) on its behalf. I confirm that the shareholder and shareholding details provided are accurate to the best of my knowledge.
+        <br><br>
+        I understand that ComplianceNG does not issue this share certificate — the certificate is issued by the company itself, under its own authority, in accordance with Section 171 of the Companies and Allied Matters Act 2020. ComplianceNG's role is limited to generating the certificate document from the information provided, optionally cross-checking it against the company's CAC Status Report (Verified tier only), and delivering it on the company's behalf.
+        <br><br>
+        Where the Unverified tier is selected, I understand ComplianceNG has not independently confirmed this shareholding information against any CAC record, and the certificate is generated solely on the basis of what I have provided here.
+      </div>
+      <label class="consent-check">
+        <input type="checkbox" id="undertaking-checkbox" onchange="document.getElementById('submit-btn').disabled = !this.checked">
+        I have read and accept the undertaking above.
+      </label>
+    </div>
+
+    <div class="error-msg" id="form-error"></div>
+    <button class="submit-btn" id="submit-btn" disabled onclick="submitOrder()">Continue to Payment</button>
+  </div>
+
+  <div class="success-screen" id="success-view">
+    <div style="font-size:40px;margin-bottom:12px">✅</div>
+    <h2 style="margin-bottom:10px">Payment received</h2>
+    <p style="color:var(--muted)" id="success-detail"></p>
+  </div>
+</div>
+
+<script>
+const CNG_CONFIG = {
+  API_BASE: '/api',
+  PAYSTACK_KEY: 'pk_live_1b3df5e2a5de04cc89faf451ce1b88eef0d7dbc8',
+};
+const VERIFICATION_FEE = 20000;
+const GENERATION_FEE = 2000;
+const PHYSICAL_LOCATION_FEE = 5000;
+
+let selectedTier = 'unverified';
+let shareholders = [];
+let shCounter = 0;
+
+function selectTier(tier) {
+  selectedTier = tier;
+  document.getElementById('tier-unverified').classList.toggle('active', tier === 'unverified');
+  document.getElementById('tier-verified').classList.toggle('active', tier === 'verified');
+  recalcPrice();
+}
+
+function addShareholder() {
+  const id = ++shCounter;
+  shareholders.push({ id, delivery: 'email' });
+  renderShareholders();
+}
+function removeShareholder(id) {
+  shareholders = shareholders.filter(s => s.id !== id);
+  renderShareholders();
+}
+function setDelivery(id, mode) {
+  const s = shareholders.find(x => x.id === id);
+  if (s) s.delivery = mode;
+  renderShareholders();
+}
+
+function renderShareholders() {
+  const list = document.getElementById('shareholder-list');
+  list.innerHTML = shareholders.map(s => `
+    <div class="shareholder-card">
+      <button type="button" class="remove-btn" onclick="removeShareholder(${s.id})">✕ Remove</button>
+      <div class="field-row">
+        <input class="field-input" placeholder="Shareholder name" id="sh-name-${s.id}" oninput="syncShareholder(${s.id})">
+        <input class="field-input" placeholder="Email" id="sh-email-${s.id}" oninput="syncShareholder(${s.id})">
+      </div>
+      <div class="field-row">
+        <input class="field-input" placeholder="Share class (e.g. Ordinary)" id="sh-class-${s.id}" oninput="syncShareholder(${s.id})">
+        <input class="field-input" type="number" placeholder="Number of shares" id="sh-shares-${s.id}" oninput="syncShareholder(${s.id})">
+      </div>
+      <div class="delivery-toggle">
+        <button type="button" class="${s.delivery==='email'?'active':''}" onclick="setDelivery(${s.id},'email')">Email</button>
+        <button type="button" class="${s.delivery==='physical'?'active':''}" onclick="setDelivery(${s.id},'physical')">Physical</button>
+        <button type="button" class="${s.delivery==='both'?'active':''}" onclick="setDelivery(${s.id},'both')">Both</button>
+      </div>
+      ${s.delivery !== 'email' ? `<input class="field-input" placeholder="Physical delivery address" id="sh-address-${s.id}" oninput="syncShareholder(${s.id})">` : ''}
+    </div>
+  `).join('') || '<div style="color:var(--muted);font-size:13px;text-align:center;padding:20px">No shareholders added yet.</div>';
+
+  shareholders.forEach(s => {
+    if (document.getElementById(`sh-name-${s.id}`)) document.getElementById(`sh-name-${s.id}`).value = s.name || '';
+    if (document.getElementById(`sh-email-${s.id}`)) document.getElementById(`sh-email-${s.id}`).value = s.email || '';
+    if (document.getElementById(`sh-class-${s.id}`)) document.getElementById(`sh-class-${s.id}`).value = s.shareClass || '';
+    if (document.getElementById(`sh-shares-${s.id}`)) document.getElementById(`sh-shares-${s.id}`).value = s.numShares || '';
+    if (document.getElementById(`sh-address-${s.id}`)) document.getElementById(`sh-address-${s.id}`).value = s.physicalAddress || '';
+  });
+  recalcPrice();
+}
+
+function syncShareholder(id) {
+  const s = shareholders.find(x => x.id === id);
+  if (!s) return;
+  s.name = document.getElementById(`sh-name-${id}`)?.value.trim();
+  s.email = document.getElementById(`sh-email-${id}`)?.value.trim();
+  s.shareClass = document.getElementById(`sh-class-${id}`)?.value.trim();
+  s.numShares = document.getElementById(`sh-shares-${id}`)?.value.trim();
+  s.physicalAddress = document.getElementById(`sh-address-${id}`)?.value.trim();
+  recalcPrice();
+}
+
+// Mirrors the server-side computeAmountDue() in api/share-certificates.js —
+// shown here for live feedback, but the server recomputes and enforces the
+// real total independently; this is display-only, never trusted for payment.
+function recalcPrice() {
+  const verification = selectedTier === 'verified' ? VERIFICATION_FEE : 0;
+  const generation = shareholders.length * GENERATION_FEE;
+  const locations = new Set(
+    shareholders
+      .filter(s => s.delivery === 'physical' || s.delivery === 'both')
+      .map(s => (s.physicalAddress || s.email || s.name || '').trim().toLowerCase())
+      .filter(Boolean)
+  );
+  const physical = locations.size * PHYSICAL_LOCATION_FEE;
+  const total = verification + generation + physical;
+
+  document.getElementById('price-verification').textContent = '₦' + verification.toLocaleString();
+  document.getElementById('price-cert-count').textContent = shareholders.length;
+  document.getElementById('price-generation').textContent = '₦' + generation.toLocaleString();
+  document.getElementById('price-location-count').textContent = locations.size;
+  document.getElementById('price-physical').textContent = '₦' + physical.toLocaleString();
+  document.getElementById('price-total').textContent = '₦' + total.toLocaleString();
+  return total;
+}
+
+let currentReference = null;
+let currentTotal = 0;
+
+async function submitOrder() {
+  const errEl = document.getElementById('form-error');
+  errEl.classList.remove('show');
+
+  const companyName = document.getElementById('companyName').value.trim();
+  const rcNumber = document.getElementById('rcNumber').value.trim();
+  const companyEmail = document.getElementById('companyEmail').value.trim();
+  const companyPhone = document.getElementById('companyPhone').value.trim();
+  const inputterName = document.getElementById('inputterName').value.trim();
+  const inputterRole = document.getElementById('inputterRole').value.trim();
+  const undertakingAccepted = document.getElementById('undertaking-checkbox').checked;
+
+  if (!companyName || !rcNumber || !companyEmail || !inputterName || !inputterRole) {
+    errEl.textContent = 'Please fill in all company and inputter details.'; errEl.classList.add('show'); return;
+  }
+  if (!shareholders.length) {
+    errEl.textContent = 'Please add at least one shareholder.'; errEl.classList.add('show'); return;
+  }
+
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true; btn.textContent = 'Submitting...';
+
+  try {
+    const res = await fetch(`${CNG_CONFIG.API_BASE}/share-certificates`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        stage: 'submit',
+        companyName, rcNumber, companyEmail, companyPhone, inputterName, inputterRole,
+        tier: selectedTier,
+        undertakingAccepted,
+        shareholders: shareholders.map(s => ({
+          name: s.name, email: s.email, phone: s.phone,
+          shareClass: s.shareClass, numShares: s.numShares,
+          delivery: s.delivery, physicalAddress: s.physicalAddress,
+          physicalLocationKey: (s.physicalAddress || s.email || s.name || '').trim().toLowerCase(),
+        })),
+      })
+    });
+    const result = await res.json();
+    if (!res.ok) throw new Error(result.error || 'Could not submit order');
+
+    currentReference = result.reference;
+    currentTotal = result.total;
+    payWithPaystack();
+  } catch (e) {
+    errEl.textContent = e.message; errEl.classList.add('show');
+    btn.disabled = false; btn.textContent = 'Continue to Payment';
+  }
+}
+
+function payWithPaystack() {
+  const paystackRef = `${currentReference}-${Date.now()}`;
+  const handler = PaystackPop.setup({
+    key: CNG_CONFIG.PAYSTACK_KEY,
+    email: document.getElementById('companyEmail').value.trim(),
+    amount: currentTotal * 100,
+    currency: 'NGN',
+    ref: paystackRef,
+    metadata: { custom_fields: [{ display_name: 'Reference', variable_name: 'reference', value: currentReference }] },
+    callback: function (response) { onPaymentSuccess(response); },
+    onClose: function () {
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = false; btn.textContent = 'Continue to Payment';
+    }
+  });
+  handler.openIframe();
+}
+
+async function onPaymentSuccess(response) {
+  try {
+    const res = await fetch(`${CNG_CONFIG.API_BASE}/share-certificates`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ stage: 'payment', reference: currentReference, amountPaid: currentTotal, paymentReference: response.reference })
+    });
+    const result = await res.json();
+    if (!res.ok) throw new Error(result.error || 'Payment could not be confirmed');
+    showSuccess(result.tier);
+  } catch (e) {
+    alert(`We could not confirm your payment: ${e.message}\n\nIf you were charged, please contact us on WhatsApp with your reference: ${currentReference}`);
+  }
+}
+
+function showSuccess(tier) {
+  document.getElementById('form-view').style.display = 'none';
+  document.getElementById('success-view').classList.add('show');
+  document.getElementById('success-detail').textContent = tier === 'Verified'
+    ? `Reference: ${currentReference}. Our team will verify your shareholder details against CAC and generate your certificates shortly.`
+    : `Reference: ${currentReference}. Your certificates are being generated and will be delivered shortly.`;
+}
+
+addShareholder();
+</script>
+</body>
+</html>

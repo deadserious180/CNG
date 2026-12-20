@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track Your Application — ComplianceNG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --ink:       #0E1A14;
+  --forest:    #0D5C3A;
+  --green:     #1A8C58;
+  --lime:      #C6F135;
+  --lime-dim:  #E8F9A0;
+  --paper:     #F5F3EE;
+  --white:     #FFFFFF;
+  --muted:     #5A6B62;
+  --border:    #DEDCD3;
+  --amber:     #B8860B;
+  --amber-bg:  #FDF3DC;
+  --red:       #C0392B;
+  --red-bg:    #FDEDEC;
+  --radius:    16px;
+  --radius-sm: 10px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { font-family:'Inter',sans-serif; background:var(--paper); color:var(--ink); line-height:1.5; }
+h1,h2,h3 { font-family:'Syne',sans-serif; }
+a { text-decoration:none; color:inherit; }
+
+.nav { background:var(--white); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10; }
+.nav-inner { max-width:900px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+.nav-logo { font-family:'Syne',sans-serif; font-size:19px; font-weight:800; color:var(--forest); }
+.nav-back { font-size:13.5px; font-weight:600; color:var(--muted); display:flex; align-items:center; gap:6px; }
+.nav-back:hover { color:var(--forest); }
+
+.wrap { max-width:640px; margin:0 auto; padding:56px 24px 80px; }
+
+.page-head { text-align:center; margin-bottom:36px; }
+.page-head .eyebrow { display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--forest); background:var(--lime-dim); padding:6px 14px; border-radius:20px; margin-bottom:16px; }
+.page-head h1 { font-size:clamp(1.6rem,4vw,2.2rem); font-weight:800; margin-bottom:10px; }
+.page-head p { font-size:14.5px; color:var(--muted); max-width:440px; margin:0 auto; }
+
+.card { background:var(--white); border:1.5px solid var(--border); border-radius:var(--radius); padding:32px; box-shadow:0 4px 24px rgba(14,26,20,.05); }
+
+.form-group { margin-bottom:16px; }
+.field-label { display:block; font-size:12.5px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+.field-input {
+  width:100%; padding:13px 14px; border:1.5px solid var(--border); border-radius:var(--radius-sm);
+  font-size:14.5px; font-family:inherit; color:var(--ink); background:var(--white); transition:border-color .15s;
+}
+.field-input:focus { outline:none; border-color:var(--forest); }
+.field-hint { font-size:12px; color:var(--muted); margin-top:6px; }
+
+.track-btn {
+  width:100%; padding:14px; background:var(--forest); color:var(--white); border:none; border-radius:var(--radius-sm);
+  font-family:'Syne',sans-serif; font-weight:700; font-size:14.5px; cursor:pointer; transition:background .15s;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.track-btn:hover:not(:disabled) { background:var(--green); }
+.track-btn:disabled { opacity:.6; cursor:default; }
+
+.error-msg {
+  display:none; background:var(--red-bg); color:var(--red); border:1px solid #F0B7B0; border-radius:var(--radius-sm);
+  padding:12px 14px; font-size:13px; font-weight:600; margin-top:14px; line-height:1.5;
+}
+.error-msg.show { display:block; }
+
+/* ── RESULT CARD ── */
+#result { display:none; margin-top:24px; }
+#result.show { display:block; }
+
+.result-ref { font-family:'Syne',sans-serif; font-size:13px; font-weight:700; letter-spacing:.03em; color:var(--muted); margin-bottom:4px; }
+.result-services { font-size:17px; font-weight:700; margin-bottom:2px; }
+.result-category { font-size:13px; color:var(--muted); margin-bottom:24px; }
+
+/* Progress stepper */
+.stepper { display:flex; align-items:flex-start; margin-bottom:8px; }
+.step { flex:1; text-align:center; position:relative; }
+.step-dot {
+  width:28px; height:28px; border-radius:50%; background:var(--border); color:var(--white);
+  display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800;
+  margin:0 auto 8px; position:relative; z-index:2; font-family:'Syne',sans-serif;
+}
+.step-line { position:absolute; top:14px; left:-50%; width:100%; height:3px; background:var(--border); z-index:1; }
+.step:first-child .step-line { display:none; }
+.step-label { font-size:11.5px; font-weight:600; color:var(--muted); line-height:1.3; }
+
+.step.done .step-dot { background:var(--forest); }
+.step.done .step-line { background:var(--forest); }
+.step.current .step-dot { background:var(--lime); color:var(--forest); box-shadow:0 0 0 4px var(--lime-dim); }
+.step.partial-payment .step-dot { background:var(--amber); }
+.step.current .step-label { color:var(--ink); font-weight:700; }
+.step.done .step-label { color:var(--forest); }
+
+.attention-banner {
+  display:none; background:var(--amber-bg); border:1px solid #EAD08A; border-radius:var(--radius-sm);
+  padding:14px 16px; margin-top:20px; font-size:13.5px; color:#7A5C00; line-height:1.6;
+}
+.attention-banner.show { display:flex; gap:10px; align-items:flex-start; }
+.attention-banner .icon { font-size:18px; flex-shrink:0; }
+
+.result-meta { display:flex; flex-wrap:wrap; gap:20px; margin-top:24px; padding-top:20px; border-top:1px solid var(--border); }
+.result-meta div { font-size:12.5px; }
+.result-meta .meta-label { color:var(--muted); margin-bottom:2px; }
+.result-meta .meta-val { font-weight:700; }
+
+.help-note { text-align:center; font-size:13px; color:var(--muted); margin-top:28px; }
+.help-note a { color:var(--forest); font-weight:700; }
+
+/* ── HOW-TO-TRACK NOTICE ── */
+.howto-notice {
+  display:flex; gap:12px; align-items:flex-start;
+  background:var(--lime-dim); border:1px solid #D9EE8A; border-radius:var(--radius-sm);
+  padding:14px 16px; margin-bottom:24px; font-size:13px; color:#3D4A1F; line-height:1.6;
+}
+.howto-notice .icon { font-size:17px; flex-shrink:0; }
+.howto-notice strong { color:var(--forest); }
+
+/* ── BALANCE / PAY-ANOTHER-INSTALLMENT ── */
+.balance-card {
+  display:none; margin-top:20px; padding-top:20px; border-top:1px solid var(--border);
+}
+.balance-card.show { display:block; }
+.balance-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+.balance-label { font-size:13px; color:var(--muted); font-weight:600; }
+.balance-amount { font-family:'Syne',sans-serif; font-size:19px; font-weight:800; color:var(--red); }
+.balance-pay-btn {
+  width:100%; padding:13px; background:var(--forest); color:var(--white); border:none; border-radius:var(--radius-sm);
+  font-family:'Syne',sans-serif; font-weight:700; font-size:14px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:8px; transition:background .15s;
+}
+.balance-pay-btn:hover { background:var(--green); }
+.balance-pay-btn:disabled { opacity:.6; cursor:default; }
+.balance-email-row { margin-bottom:12px; }
+.balance-custom-toggle {
+  display:block; text-align:center; font-size:12.5px; font-weight:600; color:var(--muted);
+  margin-top:10px; cursor:pointer; text-decoration:underline;
+}
+.balance-custom-wrap { display:none; margin-top:12px; gap:8px; }
+.balance-custom-wrap.show { display:flex; }
+.balance-custom-wrap input {
+  flex:1; padding:11px 12px; border:1.5px solid var(--border); border-radius:var(--radius-sm);
+  font-size:14px; font-family:inherit;
+}
+.balance-note { font-size:11.5px; color:var(--muted); margin-top:8px; text-align:center; }
+
+@media (max-width:480px) {
+  .wrap { padding:36px 16px 60px; }
+  .card { padding:24px 20px; }
+  .step-label { font-size:10px; }
+}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">ComplianceNG</a>
+    <a class="nav-back" href="index.html">← Back to site</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="page-head">
+    <span class="eyebrow">Application tracking</span>
+    <h1>Where's my application?</h1>
+    <p>Enter your reference code and the phone number or email you used at checkout to see its current status.</p>
+  </div>
+
+  <div class="howto-notice">
+    <div class="icon">📍</div>
+    <div>
+      <strong>How this works:</strong> Enter the reference code from your confirmation page or receipt (e.g. <strong>BUS-2026-48213</strong>), plus the phone number or email you used at checkout. We match both together so no one but you can look up your application's status.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="form-group">
+      <label class="field-label">Reference code</label>
+      <input class="field-input" type="text" id="t-reference" placeholder="e.g. BUS-2026-48213" style="text-transform:uppercase" autocomplete="off">
+    </div>
+    <div class="form-group" style="margin-bottom:20px">
+      <label class="field-label">Phone number or email used at checkout</label>
+      <input class="field-input" type="text" id="t-contact" placeholder="e.g. 08012345678 or you@email.com" autocomplete="off">
+      <div class="field-hint">We ask for this to make sure only you can see your application's status.</div>
+    </div>
+
+    <button class="track-btn" id="track-btn" onclick="trackApplication()">Track my application</button>
+    <div class="error-msg" id="track-error"></div>
+
+    <div id="result">
+      <div class="result-ref" id="r-reference">—</div>
+      <div class="result-services" id="r-services">—</div>
+      <div class="result-category" id="r-category">—</div>
+
+      <div class="stepper" id="stepper"></div>
+
+      <div class="attention-banner" id="attention-banner">
+        <div class="icon">⚠️</div>
+        <div id="attention-text"></div>
+      </div>
+
+      <div class="result-meta">
+        <div>
+          <div class="meta-label">Submitted</div>
+          <div class="meta-val" id="r-submitted">—</div>
+        </div>
+        <div id="r-delivery-wrap" style="display:none">
+          <div class="meta-label">Estimated delivery</div>
+          <div class="meta-val" id="r-delivery">—</div>
+        </div>
+      </div>
+
+      <div class="balance-card" id="balance-card">
+        <div class="balance-row">
+          <span class="balance-label">Balance remaining</span>
+          <span class="balance-amount" id="balance-amount">₦0</span>
+        </div>
+
+        <div class="balance-email-row" id="balance-email-row" style="display:none">
+          <input class="field-input" type="email" id="balance-email" placeholder="Email address (for your payment receipt)" autocomplete="off">
+        </div>
+
+        <button class="balance-pay-btn" id="balance-pay-btn" onclick="payRemainingBalance()">
+          🔒 Pay <span id="balance-pay-btn-amount">₦0</span> now
+        </button>
+
+        <span class="balance-custom-toggle" id="balance-custom-toggle" onclick="toggleCustomAmount()">Want to pay a smaller amount instead?</span>
+        <div class="balance-custom-wrap" id="balance-custom-wrap">
+          <input type="number" id="balance-custom-amount" placeholder="Amount in ₦" min="1">
+          <button class="balance-pay-btn" style="width:auto; padding:11px 16px" onclick="payRemainingBalance(true)">Pay</button>
+        </div>
+
+        <div class="balance-note">Secured by Paystack. Having trouble? <a href="https://wa.me/2347047381886" target="_blank">Message us on WhatsApp</a> instead.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="help-note">
+    Can't find your application, or something looks wrong?
+    <a href="https://wa.me/2347047381886" target="_blank">Message us on WhatsApp</a>
+  </div>
+
+</div>
+
+<script>
+const API_BASE = '/api';
+// Public key — safe to expose client-side (matches app.html's copy).
+const PAYSTACK_KEY = 'pk_live_1b3df5e2a5de04cc89faf451ce1b88eef0d7dbc8';
+
+const STAGES = [
+  { key: 'Pending Payment', label: 'Payment', dot: '1' },
+  { key: 'In Progress',     label: 'In progress', dot: '2' },
+  { key: 'Completed',       label: 'Completed', dot: '✓' },
+];
+
+// Labels for the first step, based on the order's actual Payment Status —
+// shown whether the step is upcoming, current, or already done, so it's
+// clear at a glance whether this was a full payment, a partial/installment
+// payment, or nothing's been paid yet.
+function paymentStepLabel(paymentStatus) {
+  if (paymentStatus === 'Paid') return 'Paid in full';
+  if (paymentStatus === 'Partially Paid') return 'Partial payment';
+  if (paymentStatus === 'Pending Quote' || paymentStatus === 'Partial — Quote Pending') return 'Awaiting quote';
+  return 'Awaiting payment';
+}
+
+function fmtDate(ts) {
+  if (!ts) return '—';
+  return new Date(ts).toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+}
+
+function renderStepper(status, paymentStatus) {
+  // 'Needs Attention' doesn't get its own step — it's shown as a banner
+  // layered on top of wherever the application actually is (matches the admin
+  // Fulfillment view, where a flag can happen at any stage).
+  const effectiveStage = status === 'Needs Attention' ? 'In Progress' : status;
+  const currentIndex = STAGES.findIndex(s => s.key === effectiveStage);
+
+  const stepper = document.getElementById('stepper');
+  stepper.innerHTML = STAGES.map((stage, i) => {
+    let cls = 'step';
+    if (i < currentIndex) cls += ' done';
+    else if (i === currentIndex) cls += ' current';
+
+    // The Payment step gets its own dot (not the generic ✓) when the order
+    // was only partially paid, so "paid in full" and "partial payment" are
+    // visually distinguishable at a glance, not just in the text label.
+    const isPartialPaymentStep = i === 0 && paymentStatus === 'Partially Paid' && i < currentIndex;
+    if (isPartialPaymentStep) cls += ' partial-payment';
+
+    let dotContent;
+    if (isPartialPaymentStep) dotContent = '½';
+    else dotContent = i < currentIndex ? '✓' : stage.dot;
+
+    const label = i === 0 ? paymentStepLabel(paymentStatus) : stage.label;
+    return `
+      <div class="${cls}">
+        <div class="step-dot"><span class="step-line"></span>${dotContent}</div>
+        <div class="step-label">${label}</div>
+      </div>`;
+  }).join('');
+}
+
+async function trackApplication() {
+  const btn = document.getElementById('track-btn');
+  const errEl = document.getElementById('track-error');
+  const resultEl = document.getElementById('result');
+  const reference = document.getElementById('t-reference').value.trim();
+  const contact = document.getElementById('t-contact').value.trim();
+
+  errEl.classList.remove('show');
+  resultEl.classList.remove('show');
+
+  if (!reference || !contact) {
+    errEl.textContent = 'Please enter both your reference code and the phone/email used at checkout.';
+    errEl.classList.add('show');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Looking up your application...';
+
+  try {
+    const res = await fetch(`${API_BASE}/track-application`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ reference, contact })
+    });
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.error || 'Something went wrong');
+
+    document.getElementById('r-reference').textContent = body.reference;
+    document.getElementById('r-services').textContent = body.services || '—';
+    document.getElementById('r-category').textContent = body.category || '';
+    document.getElementById('r-submitted').textContent = fmtDate(body.submitted);
+
+    const deliveryWrap = document.getElementById('r-delivery-wrap');
+    if (body.delivery) {
+      deliveryWrap.style.display = 'block';
+      document.getElementById('r-delivery').textContent = body.delivery;
+    } else {
+      deliveryWrap.style.display = 'none';
+    }
+
+    renderStepper(body.status, body.paymentStatus);
+
+    const attnBanner = document.getElementById('attention-banner');
+    if (body.status === 'Needs Attention' && body.needsAttentionMessage) {
+      document.getElementById('attention-text').textContent = body.needsAttentionMessage;
+      attnBanner.classList.add('show');
+    } else {
+      attnBanner.classList.remove('show');
+    }
+
+    // Pay-another-installment: only shows if the API tells us there's a
+    // balance still owed (e.g. Payment Status = "Partially Paid" and
+    // Balance Remaining > 0 from the Confirmed Payments record). Stays
+    // hidden if the backend doesn't yet return these fields, or if the
+    // application was paid in full / hasn't been paid for at all.
+    const balanceCard = document.getElementById('balance-card');
+    const balanceOwed = Number(body.balanceRemaining) || 0;
+    if (body.paymentStatus === 'Partially Paid' && balanceOwed > 0) {
+      document.getElementById('balance-amount').textContent = '₦' + balanceOwed.toLocaleString();
+      document.getElementById('balance-pay-btn-amount').textContent = '₦' + balanceOwed.toLocaleString();
+      document.getElementById('balance-custom-amount').max = balanceOwed;
+      balanceCard.classList.add('show');
+      balanceCard.dataset.reference = body.reference;
+      balanceCard.dataset.contact = contact;
+      balanceCard.dataset.balance = balanceOwed;
+
+      // Paystack needs an email for the transaction. If the customer tracked
+      // using their phone number, we don't have one on file (track-application.js
+      // deliberately doesn't return it) — so ask for it here, just for the receipt.
+      const emailRow = document.getElementById('balance-email-row');
+      emailRow.style.display = contact.includes('@') ? 'none' : 'block';
+
+      // Reset the custom-amount toggle each fresh lookup
+      document.getElementById('balance-custom-wrap').classList.remove('show');
+    } else {
+      balanceCard.classList.remove('show');
+    }
+
+    resultEl.classList.add('show');
+    resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  } catch (e) {
+    errEl.textContent = e.message;
+    errEl.classList.add('show');
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Track my application';
+}
+
+function toggleCustomAmount() {
+  document.getElementById('balance-custom-wrap').classList.toggle('show');
+}
+
+// ── PAY REMAINING BALANCE (Paystack) ─────────────────────────────────────
+// Charges either the full remaining balance, or a smaller custom amount if
+// the customer opted for that. Verified server-side by checkout.js's
+// 'balance' stage, which re-checks the reference+contact match and tops up
+// the existing Confirmed Payments record — the client never gets to just
+// declare a payment succeeded.
+function payRemainingBalance(useCustomAmount) {
+  const balanceCard = document.getElementById('balance-card');
+  const reference = balanceCard.dataset.reference;
+  const contact = balanceCard.dataset.contact;
+  const maxBalance = Number(balanceCard.dataset.balance) || 0;
+
+  let amount = maxBalance;
+  if (useCustomAmount) {
+    amount = parseInt(document.getElementById('balance-custom-amount').value) || 0;
+    if (amount <= 0) { alert('Please enter a valid amount.'); return; }
+    if (amount > maxBalance) { alert(`That's more than the remaining balance of ₦${maxBalance.toLocaleString()}.`); return; }
+  }
+
+  let email = contact.includes('@') ? contact : document.getElementById('balance-email').value.trim();
+  if (!email || !email.includes('@')) {
+    alert('Please enter a valid email address so we can send your payment receipt.');
+    return;
+  }
+
+  const payBtn = useCustomAmount ? null : document.getElementById('balance-pay-btn');
+  if (payBtn) { payBtn.disabled = true; payBtn.textContent = 'Opening secure payment...'; }
+
+  // Unique reference per attempt — see app.html's checkout flow for why:
+  // reusing the order reference across multiple Paystack initializations
+  // can cause Paystack to reload/settle against a stale prior attempt.
+  const paystackRef = `${reference}-bal-${Date.now()}`;
+
+  const handler = PaystackPop.setup({
+    key: PAYSTACK_KEY,
+    email: email,
+    amount: amount * 100, // kobo
+    currency: 'NGN',
+    ref: paystackRef,
+    metadata: {
+      custom_fields: [
+        { display_name: 'Reference', variable_name: 'reference', value: reference },
+        { display_name: 'Payment Type', variable_name: 'payment_type', value: 'Balance top-up' },
+      ]
+    },
+    callback: function(response) {
+      onBalancePaymentSuccess(response, reference, contact, amount);
+    },
+    onClose: function() {
+      if (payBtn) { payBtn.disabled = false; payBtn.textContent = '🔒 Pay ' + document.getElementById('balance-pay-btn-amount').textContent + ' now'; }
+    }
+  });
+  handler.openIframe();
+}
+
+async function onBalancePaymentSuccess(response, reference, contact, amountPaid) {
+  const balanceCard = document.getElementById('balance-card');
+  try {
+    const res = await fetch(`${API_BASE}/checkout`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        stage: 'balance',
+        reference,
+        contact,
+        amountPaid,
+        paymentReference: response.reference,
+      })
+    });
+    const result = await res.json();
+    if (!res.ok) throw new Error(result.error || 'Something went wrong confirming your payment');
+
+    if (result.balanceRemaining > 0) {
+      document.getElementById('balance-amount').textContent = '₦' + result.balanceRemaining.toLocaleString();
+      document.getElementById('balance-pay-btn-amount').textContent = '₦' + result.balanceRemaining.toLocaleString();
+      balanceCard.dataset.balance = result.balanceRemaining;
+      document.getElementById('balance-custom-amount').max = result.balanceRemaining;
+      alert(`Payment received! Your remaining balance is now ₦${result.balanceRemaining.toLocaleString()}.`);
+    } else {
+      balanceCard.classList.remove('show');
+      alert('Payment received! Your order is now fully paid.');
+    }
+    document.getElementById('balance-pay-btn').disabled = false;
+    document.getElementById('balance-pay-btn').textContent = '🔒 Pay ' + document.getElementById('balance-pay-btn-amount').textContent + ' now';
+  } catch (e) {
+    alert(`We could not confirm your payment: ${e.message}\n\nIf you were charged, please contact us on WhatsApp with your reference: ${reference}`);
+    const btn = document.getElementById('balance-pay-btn');
+    btn.disabled = false;
+    btn.textContent = '🔒 Pay ' + document.getElementById('balance-pay-btn-amount').textContent + ' now';
+  }
+}
+
+document.getElementById('t-contact').addEventListener('keydown', e => {
+  if (e.key === 'Enter') trackApplication();
+});
+
+// Prefill the reference field if arriving via a link like
+// track-application.html?ref=BUS-2026-48213 (e.g. from the post-payment
+// confirmation screen on the checkout page).
+(function prefillFromQueryString() {
+  const params = new URLSearchParams(window.location.search);
+  const ref = params.get('ref');
+  if (ref) document.getElementById('t-reference').value = ref.toUpperCase();
+})();
+</script>
+
+</body>
+</html>

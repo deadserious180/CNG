@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Become a ComplianceNG Verified Agent — Earn ₦50,000–₦100,000+ Extra Monthly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#0D5C3A;
+    --green-dark:#0A4A2F;
+    --lime:#C6F135;
+    --ink:#0E1A14;
+    --paper:#F5F3EE;
+    --muted:#6B7068;
+    --border:#D8D5CE;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  html,body{max-width:100%; overflow-x:hidden;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%;}
+  h1,h2,h3,.logo{font-family:'Syne',sans-serif; font-weight:800; letter-spacing:-0.01em;}
+  a{color:inherit;}
+  img,svg{display:block;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-family:'Inter',sans-serif; font-weight:700; font-size:16px;
+    padding:16px 28px; border-radius:100px; border:none; cursor:pointer;
+    text-decoration:none; transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:scale(0.97);}
+  .btn-lime{background:var(--lime); color:var(--ink);}
+  .btn-lime:hover{box-shadow:0 6px 24px rgba(198,241,53,.4);}
+  .btn-outline{background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.5);}
+  .btn-outline:hover{border-color:#fff; background:rgba(255,255,255,.08);}
+  .btn-outline-dark{background:transparent; color:var(--ink); border:1.5px solid var(--border);}
+  .btn-outline-dark:hover{border-color:var(--ink);}
+
+  /* ===== NAV ===== */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:var(--green); border-bottom:1px solid rgba(255,255,255,.1);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:72px;}
+  .logo{font-size:20px; color:#fff;}
+  .logo span{color:var(--lime);}
+  .nav-cta{font-size:14px; padding:11px 20px;}
+
+  /* ===== HERO ===== */
+  .hero{
+    background:var(--green); color:#fff; position:relative; overflow:hidden;
+    padding:72px 0 96px;
+  }
+  .seal{
+    position:absolute; top:-60px; right:-60px; width:340px; height:340px;
+    border:2px dashed rgba(198,241,53,.35); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .seal::before{
+    content:''; width:220px; height:220px; border-radius:50%;
+    border:1px dashed rgba(198,241,53,.2);
+  }
+  .hero-inner{position:relative; z-index:2; max-width:640px;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--lime); background:rgba(198,241,53,.12);
+    padding:8px 14px; border-radius:100px; margin-bottom:24px;
+  }
+  .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--lime);}
+  .hero h1{font-size:52px; line-height:1.05; margin-bottom:20px;}
+  .hero h1 .hl{color:var(--lime);}
+  .hero p.lead{font-size:19px; color:rgba(255,255,255,.82); max-width:520px; margin-bottom:36px;}
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:44px;}
+  .hero-stat{
+    display:inline-flex; align-items:baseline; gap:10px;
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
+    padding:14px 20px; border-radius:16px;
+  }
+  .hero-stat b{font-family:'Syne',sans-serif; font-size:28px; color:var(--lime);}
+  .hero-stat span{font-size:14px; color:rgba(255,255,255,.75);}
+
+  /* ===== SECTION HEADER ===== */
+  .sec{padding:88px 0;}
+  .sec-head{max-width:600px; margin:0 auto 48px; text-align:center;}
+  .sec-head h2{font-size:36px; margin-bottom:14px;}
+  .sec-head p{font-size:17px; color:var(--muted);}
+
+  /* ===== TWO WAYS ===== */
+  .ways{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  .way-card{
+    background:#fff; border:1px solid var(--border); border-radius:24px;
+    padding:36px; position:relative; overflow:hidden;
+  }
+  .way-card .tri{
+    position:absolute; top:0; right:0; width:0; height:0;
+    border-style:solid; border-width:0 64px 64px 0; border-color:transparent var(--lime) transparent transparent;
+  }
+  .way-icon{
+    width:52px; height:52px; border-radius:14px; background:var(--green);
+    display:flex; align-items:center; justify-content:center; margin-bottom:22px;
+  }
+  .way-card h3{font-size:22px; margin-bottom:10px;}
+  .way-card .amount{font-family:'Syne',sans-serif; font-weight:800; font-size:30px; color:var(--green); margin-bottom:12px; display:block;}
+  .way-card p{color:var(--muted); font-size:15.5px;}
+
+  /* ===== PARTNER PILLARS ===== */
+  .pillars{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .pillar{padding:8px;}
+  .pillar .num{
+    font-family:'Syne',sans-serif; font-weight:800; font-size:15px; color:var(--lime);
+    background:var(--green); width:34px; height:34px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; margin-bottom:18px;
+  }
+  .pillar h3{font-size:19px; margin-bottom:8px;}
+  .pillar p{color:var(--muted); font-size:15px;}
+
+  /* ===== VISION BANNER ===== */
+  .vision{
+    background:var(--ink); color:#fff; text-align:center; position:relative; overflow:hidden;
+  }
+  .vision .seal2{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:420px; height:420px; border:1.5px dashed rgba(198,241,53,.14); border-radius:50%;
+  }
+  .vision-inner{position:relative; z-index:2; max-width:640px; margin:0 auto;}
+  .vision .eyebrow{background:rgba(198,241,53,.1);}
+  .vision-num{font-family:'Syne',sans-serif; font-weight:800; font-size:56px; color:var(--lime); margin:14px 0 8px; line-height:1;}
+  .vision h2{font-size:24px; margin-bottom:16px; color:#fff;}
+  .vision p{font-size:16px; color:rgba(255,255,255,.7); max-width:520px; margin:0 auto;}
+
+  /* ===== AGENT TYPES ===== */
+  .types{display:grid; grid-template-columns:1fr; gap:24px; max-width:520px; margin:0 auto;}
+  .type-card{
+    background:#fff; border:1px solid var(--border); border-radius:24px; padding:36px;
+    display:flex; flex-direction:column; position:relative;
+  }
+  .type-card.featured{border:2px solid var(--green);}
+  .type-tag{
+    align-self:flex-start; background:var(--lime); color:var(--ink);
+    font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em;
+    padding:5px 10px; border-radius:100px; margin-bottom:14px;
+  }
+  .type-card h3{font-size:21px; margin-bottom:6px;}
+  .type-card .type-price{font-family:'Syne',sans-serif; font-weight:800; font-size:32px; color:var(--green); margin-bottom:6px;}
+  .type-card .type-sub{font-size:14px; color:var(--muted); margin-bottom:18px;}
+  .type-who{
+    background:var(--paper); border-radius:12px; padding:14px 16px; margin-bottom:22px;
+  }
+  .type-who .who-label{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--green); margin-bottom:6px;}
+  .type-who p{font-size:13.5px; color:var(--muted); line-height:1.5;}
+  .type-list{display:flex; flex-direction:column; gap:11px; margin-bottom:24px;}
+  .type-list li{display:flex; gap:10px; align-items:flex-start; font-size:14.5px; list-style:none;}
+  .type-list li .ck{color:var(--green); font-weight:800; flex-shrink:0;}
+  .type-card .type-cta{margin-top:auto;}
+  .types-note{text-align:center; color:var(--muted); font-size:14px; margin-top:28px;}
+  .must-haves{
+    display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap;
+    background:#fff; border:1px dashed var(--border); border-radius:100px;
+    padding:12px 22px; max-width:520px; margin:0 auto 36px; font-size:13.5px; color:var(--muted);
+  }
+  .must-haves b{color:var(--ink); font-weight:700;}
+
+  /* ===== BENEFITS ===== */
+  .benefits{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .benefit-card{background:#fff; border:1px solid var(--border); border-radius:20px; padding:26px;}
+  .benefit-icon{
+    width:44px; height:44px; border-radius:12px; background:var(--paper); border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; margin-bottom:16px;
+  }
+  .benefit-card h3{font-size:16.5px; margin-bottom:8px;}
+  .benefit-card p{font-size:14px; color:var(--muted);}
+
+  /* ===== CALCULATOR (signature element) ===== */
+  .calc-section{background:var(--ink); color:#fff;}
+  .calc-section .sec-head h2{color:#fff;}
+  .calc-section .sec-head p{color:rgba(255,255,255,.6);}
+  .calc-box{
+    background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1);
+    border-radius:28px; padding:40px; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;
+  }
+  .calc-box > *{min-width:0;}
+  .calc-controls .field{margin-bottom:22px;}
+  .calc-controls .field:last-child{margin-bottom:0;}
+  .calc-controls label{display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-size:15px; margin-bottom:12px; font-weight:600;}
+  .calc-controls label .val{color:var(--lime); font-family:'Syne',sans-serif; font-weight:800;}
+  .calc-controls label small{display:block; font-weight:400; font-size:12.5px; color:rgba(255,255,255,.5); margin-top:2px;}
+  .calc-break{list-style:none; margin:16px 0 0; padding:14px 0 0; border-top:1px dashed rgba(198,241,53,.3); text-align:left;}
+  .calc-break li{display:flex; justify-content:space-between; gap:12px; font-size:13.5px; color:rgba(255,255,255,.7); padding:3px 0;}
+  .calc-break li b{color:#fff; font-weight:600;}
+  input[type=range]{
+    -webkit-appearance:none; display:block; width:100%; max-width:100%; min-width:0; margin:0; touch-action:pan-y; height:6px; border-radius:6px;
+    background:rgba(255,255,255,.15); outline:none;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none; width:22px; height:22px; border-radius:50%;
+    background:var(--lime); cursor:pointer; border:4px solid var(--ink); box-shadow:0 0 0 2px var(--lime);
+  }
+  input[type=range]::-moz-range-thumb{
+    width:22px; height:22px; border-radius:50%; background:var(--lime); cursor:pointer; border:4px solid var(--ink);
+  }
+  .calc-result{text-align:center; padding:20px; min-width:0; overflow-wrap:anywhere; border-radius:20px; background:rgba(198,241,53,.06); border:1px dashed rgba(198,241,53,.3);}
+  .calc-result .label{font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:rgba(255,255,255,.5); margin-bottom:10px;}
+  .calc-result .big{font-family:'Syne',sans-serif; font-weight:800; font-size:52px; color:var(--lime); line-height:1;}
+  .calc-result .sub{font-size:14px; color:rgba(255,255,255,.55); margin-top:10px;}
+
+  /* ===== VIDEO ===== */
+  .video-frame{
+    max-width:820px; margin:0 auto; aspect-ratio:16/9;
+    border-radius:24px; border:2px dashed var(--border); background:#fff;
+    display:flex; align-items:center; justify-content:center; flex-direction:column; gap:16px;
+    position:relative;
+  }
+  .play-btn{
+    width:72px; height:72px; border-radius:50%; background:var(--green);
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+  }
+  .video-frame p{color:var(--muted); font-size:14px;}
+  /* NOTE for dev: replace this placeholder block with an <iframe> embed
+     (YouTube/Vimeo) inside #video-slot once the explainer video is ready. */
+
+  /* ===== HOW IT WORKS ===== */
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  .step{background:#fff; border:1px solid var(--border); border-radius:20px; padding:28px 22px;}
+  .step .num{
+    width:36px; height:36px; border-radius:50%; border:1.5px dashed var(--green);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Syne',sans-serif; font-weight:800; color:var(--green); font-size:15px; margin-bottom:16px;
+  }
+  .step h3{font-size:17px; margin-bottom:8px;}
+  .step p{font-size:14px; color:var(--muted);}
+
+  /* ===== FEE NOTE ===== */
+  .fee-note{
+    max-width:820px; margin:56px auto 0; background:#fff; border:1px solid var(--border);
+    border-radius:20px; padding:26px 30px; display:flex; gap:18px; align-items:flex-start;
+  }
+  .fee-note .badge{
+    flex-shrink:0; width:44px; height:44px; border-radius:12px; background:var(--lime);
+    display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-weight:800; color:var(--ink);
+  }
+  .fee-note p{font-size:14.5px; color:var(--muted);}
+  .fee-note strong{color:var(--ink);}
+
+  /* ===== FAQ ===== */
+  .faq-list{max-width:760px; margin:0 auto;}
+  .faq-item{border-bottom:1px solid var(--border); padding:6px 0;}
+  .faq-item summary{
+    list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between;
+    gap:20px; padding:20px 4px; font-family:'Syne',sans-serif; font-weight:700; font-size:17px;
+  }
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item .icon{
+    flex-shrink:0; width:28px; height:28px; border-radius:50%; border:1.5px dashed var(--green);
+    display:flex; align-items:center; justify-content:center; color:var(--green); font-size:16px; font-weight:800;
+    transition:transform .2s ease;
+  }
+  .faq-item[open] .icon{transform:rotate(45deg);}
+  .faq-item p{padding:0 4px 22px; color:var(--muted); font-size:15px; max-width:660px;}
+
+  /* ===== FINAL CTA ===== */
+  .final-cta{background:var(--green); color:#fff; text-align:center; position:relative; overflow:hidden;}
+  .final-cta::before{
+    content:''; position:absolute; top:-40%; left:50%; transform:translateX(-50%) rotate(8deg);
+    width:140%; height:60px; background:var(--lime); opacity:.9;
+  }
+  .final-cta-inner{position:relative; z-index:2; padding-top:20px;}
+  .final-cta h2{font-size:38px; margin-bottom:14px;}
+  .final-cta p{font-size:17px; color:rgba(255,255,255,.8); max-width:480px; margin:0 auto 36px;}
+  .final-ctas{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--green-dark); color:rgba(255,255,255,.7); padding:48px 0 32px; font-size:14px;}
+  footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:24px;}
+  footer a{text-decoration:none;}
+  footer .col h4{color:#fff; font-size:13px; text-transform:uppercase; letter-spacing:.06em; margin-bottom:10px; font-family:'Inter',sans-serif; font-weight:700;}
+  footer .col p, footer .col a{display:block; margin-bottom:6px; color:rgba(255,255,255,.65);}
+
+  /* ===== WHATSAPP FLOAT ===== */
+  .wa-float{
+    position:fixed; bottom:24px; right:24px; z-index:100;
+    background:#fff; color:var(--ink); border-radius:100px;
+    display:flex; align-items:center; gap:10px; padding:14px 20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2); text-decoration:none; font-weight:700; font-size:14px;
+    border:1px solid var(--border);
+  }
+  .wa-float .dot{width:10px; height:10px; border-radius:50%; background:#25D366;}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:900px){
+    .wrap{padding:0 20px;}
+    .hero{padding:56px 0 72px;}
+    .hero h1{font-size:34px;}
+    .hero p.lead{font-size:16.5px;}
+    .ways{grid-template-columns:1fr;}
+    .pillars{grid-template-columns:1fr;}
+    .types{grid-template-columns:1fr;}
+    .benefits{grid-template-columns:1fr 1fr;}
+    .vision-num{font-size:44px;}
+    .vision h2{font-size:21px;}
+    .calc-box{grid-template-columns:minmax(0,1fr); padding:28px 22px; gap:28px; border-radius:22px;}
+    .steps{grid-template-columns:1fr 1fr; gap:16px;}
+    .seal{width:200px; height:200px; top:-36px; right:-36px;}
+    .final-cta h2{font-size:26px;}
+    .sec{padding:56px 0;}
+    .sec-head h2{font-size:28px;}
+    .video-frame{border-radius:18px;}
+  }
+  @media (max-width:640px){
+    nav .wrap{height:64px;}
+    .logo{font-size:17px;}
+    .nav-cta{font-size:13px; padding:9px 16px;}
+    .hero h1{font-size:28px; line-height:1.15;}
+    .hero p.lead{font-size:15.5px; margin-bottom:28px;}
+    .eyebrow{font-size:11.5px; padding:7px 12px; margin-bottom:18px;}
+    .hero-ctas{flex-direction:column; align-items:stretch; margin-bottom:32px;}
+    .hero-ctas .btn{width:100%;}
+    .hero-stat{width:100%; flex-wrap:wrap;}
+    .hero-stat b{font-size:24px;}
+    .btn{font-size:15px; padding:14px 22px;}
+    .way-card{padding:26px 22px;}
+    .way-card .amount{font-size:26px;}
+    .benefits{grid-template-columns:1fr;}
+    .type-card{padding:26px;}
+    .type-card .type-price{font-size:26px;}
+    .vision-num{font-size:36px;}
+    .vision h2{font-size:19px;}
+    .calc-box{padding:22px 16px; gap:24px;}
+    .calc-controls .field{margin-bottom:26px;}
+    .calc-controls label{font-size:14px;}
+    .calc-result{padding:18px 12px;}
+    .calc-result .big{font-size:clamp(28px,9vw,38px); word-break:break-word;}
+    .calc-result .sub{font-size:13px;}
+    .steps{grid-template-columns:1fr;}
+    .step{padding:22px 20px;}
+    .fee-note{flex-direction:column; padding:22px; margin-top:36px;}
+    .faq-item summary{font-size:15.5px; padding:16px 2px; gap:12px;}
+    .faq-item p{font-size:14px; padding:0 2px 18px;}
+    .final-cta h2{font-size:22px;}
+    .final-cta p{font-size:15px;}
+    .final-ctas{flex-direction:column; align-items:stretch; width:100%;}
+    footer .wrap{flex-direction:column; gap:28px;}
+    .wa-float span.txt{display:none;}
+    .wa-float{padding:14px; bottom:16px; right:16px;}
+  }
+  @media (max-width:420px){
+    .hero h1{font-size:25px;}
+    .seal{width:160px; height:160px; top:-28px; right:-28px;}
+    .seal::before{width:100px; height:100px;}
+  }
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important;} }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What do I get when I join as a Community Agent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a one-time ₦5,000 training fee you get full platform training and certification, your personal referral link, a digital ID card, WhatsApp marketing materials, a ready-to-print banner design for your store or kiosk, and access to the agent community."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much can I really earn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There's no fixed salary and no ceiling. You earn a service commission every time someone you refer pays for a service, plus ₦1,500 for every new agent you bring in. Service commissions are flat: ₦3,000 per business registration, ₦5,000 per company registration and ₦7,000 per NGO registration. Active agents who refer a steady stream of clients and agents can earn ₦50,000 to ₦100,000 or more in extra income a month — it scales with how much you share."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the training fee actually for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It's a one-time ₦5,000 fee, not a monthly charge, and it is non-refundable once paid. It covers training you on how to use your referral link, onboard clients correctly, and navigate the ComplianceNG platform — plus your materials (digital ID card, marketing materials and banner design) and access to the agent community. See the agent training page →"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need experience to do this?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All you really need is people who already trust you — friends, family, your customers, your neighbours. We handle the training."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How and when do I get paid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Once your referred client pays ComplianceNG, your commission is calculated automatically and added to your balance on your agent dashboard. You can request a withdrawal to your bank account once your balance reaches the ₦5,000 minimum withdrawal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the minimum withdrawal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The minimum withdrawal is ₦5,000. Once your available balance reaches ₦5,000, you can request a payout to your bank account from your agent dashboard."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the ₦5,000 training fee refundable?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The ₦5,000 training fee is a one-time payment and is non-refundable once paid, so please make sure you are ready to join before you pay."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When can I start earning after I sign up?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As soon as you sign up, pay your training fee, and your identity is verified, your account is activated and your referral link goes live. You can start right away."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What support do I get after joining?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You join a growing community of ComplianceNG agents where you get regular updates, answers to your questions, ready-made materials, and tips from other agents on what's working for them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does ComplianceNG have an agent program at all?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because our vision is 1,000,000 Nigerian businesses fully compliant by 2032 — and we can't reach every community alone. Agents are the trusted local presence that makes that possible."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a limit to how many clients or agents I can refer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No limit at all. Every client and every agent you bring in earns you money, for as long as you keep going."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">Compliance<span>NG</span></div>
+    <a href="agent-signup.html" class="btn btn-lime nav-cta">Join Now</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="seal" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="eyebrow"><span class="dot"></span>Agent Partner Program</div>
+    <h1>Become a ComplianceNG Verified Agent <span class="hl">✅</span></h1>
+    <p class="lead">Earn by helping your community &amp; network — customers, friends, family, peers — process all their business registrations and documentation with ease.</p>
+    <div class="hero-ctas">
+      <a href="agent-signup.html" class="btn btn-lime">Become an Agent</a>
+      <a href="https://wa.me/2347047381886?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20the%20ComplianceNG%20agent%20program" class="btn btn-outline">Chat with us</a>
+    </div>
+    <div class="hero-stat">
+      <b>₦50,000 – ₦100,000+</b>
+      <span>extra an active agent can earn in a month</span>
+    </div>
+  </div>
+</header>
+
+<section class="sec" style="background:#fff; padding-bottom:56px;">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>More than an agent. A partner.</h2>
+      <p>Your job isn't to convince anyone of anything. It's to guide people you already know toward a service that helps them.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="num">1</div>
+        <h3>You guide</h3>
+        <p>You're not pushing a sale — you're pointing someone toward the right service for what they actually need.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">2</div>
+        <h3>You represent</h3>
+        <p>Your community already trusts you. We just give you the tools and backing to act on that trust.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">3</div>
+        <h3>You grow</h3>
+        <p>As ComplianceNG grows, so does your income, your recognition, and your opportunities within the program.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec vision">
+  <div class="seal2" aria-hidden="true"></div>
+  <div class="wrap vision-inner">
+    <div class="eyebrow"><span class="dot"></span>Our Vision</div>
+    <div class="vision-num">1,000,000</div>
+    <h2>Nigerian businesses fully compliant by 2032.</h2>
+    <p>Every Agent is part of how we get there — one community, one business at a time. You're not just earning. You're building something with us.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Multiple ways to earn</h2>
+      <p>No hard selling required. Just point people to ComplianceNG when they need us.</p>
+    </div>
+    <div class="ways">
+      <div class="way-card">
+        <div class="tri" aria-hidden="true"></div>
+        <div class="way-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 9H21L15.5 13.5L17.5 21L12 16.5L6.5 21L8.5 13.5L3 9H9.5L12 2Z" fill="#C6F135"/></svg>
+        </div>
+        <span class="amount">₦3,000 – ₦7,000</span>
+        <h3>Refer a client</h3>
+        <p>Someone in your community registers through your link? You earn a flat commission for the service: ₦3,000 for a business name, ₦5,000 for a company, ₦7,000 for an NGO.</p>
+      </div>
+      <div class="way-card">
+        <div class="tri" aria-hidden="true"></div>
+        <div class="way-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.2" stroke="#C6F135" stroke-width="1.6"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" stroke="#C6F135" stroke-width="1.6"/><path d="M16 4.5c1.4.3 2.4 1.6 2.4 3.1 0 1.5-1 2.8-2.4 3.1M18 14.7c2 .5 3.5 2 3.5 4.3" stroke="#C6F135" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <span class="amount">₦1,500 flat</span>
+        <h3>Refer another agent</h3>
+        <p>Know someone who'd be great at this? Bring them into the program and get ₦1,500 the moment they join — no cap on how many people you bring in.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="background:#fff;">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Join as a Community Agent</h2>
+      <p>One simple membership with everything you need to start earning.</p>
+    </div>
+    <div class="must-haves">📱 <b>Must-have for every agent:</b> a smartphone or laptop, and internet access.</div>
+    <div class="types">
+      <div class="type-card featured">
+        <span class="type-tag">Popular with kiosk owners</span>
+        <h3>Community Agent</h3>
+        <div class="type-price">₦5,000</div>
+        <div class="type-sub">For agents with a store or kiosk — POS agents, business centres, small kiosks</div>
+        <div class="type-who">
+          <div class="who-label">Who can join</div>
+          <p>POS agents, business centre / cafe owners, kiosk owners, and more — as long as you have a physical operating location.</p>
+        </div>
+        <ul class="type-list">
+          <li><span class="ck">✓</span>Full platform training &amp; certification</li>
+          <li><span class="ck">✓</span>Your personal referral link</li>
+          <li><span class="ck">✓</span>Digital ID card &amp; WhatsApp marketing materials</li>
+          <li><span class="ck">✓</span>Banner design for your store or kiosk (you print it)</li>
+          <li><span class="ck">✓</span>Access to the agent community</li>
+        </ul>
+        <a href="agent-signup.html" class="btn btn-lime type-cta">Join as Community Agent</a>
+      </div>
+    </div>
+    <p class="types-note">Have a question before you join? <a href="https://wa.me/2347047381886?text=Hi%2C%20I%27d%20like%20know%20more%20about%20becoming%20a%20Community%20Agent" style="color:var(--green); font-weight:600;">Chat with us</a> and we'll help you out.</p>
+  </div>
+</section>
+
+<section class="sec" style="background:var(--paper);">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What else you get as an Agent</h2>
+      <p>It's not just about commission — here's what joining actually gives you.</p>
+    </div>
+    <div class="benefits">
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 4-8 4-8-4 8-4z" stroke="#0D5C3A" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 11v4c0 1.5 3.5 4 8 4s8-2.5 8-4v-4" stroke="#0D5C3A" stroke-width="1.6"/></svg>
+        </div>
+        <h3>Real training</h3>
+        <p>You're taught how to onboard clients properly, not just handed a link and left to figure it out. Also learn business registration types, NIN record updates, voter registration process, and more. <a href="agent-training.html" style="color:var(--green);font-weight:700;text-decoration:underline;">About the training →</a></p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.2" stroke="#0D5C3A" stroke-width="1.6"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" stroke="#0D5C3A" stroke-width="1.6"/><path d="M16 4.5c1.4.3 2.4 1.6 2.4 3.1 0 1.5-1 2.8-2.4 3.1M18 14.7c2 .5 3.5 2 3.5 4.3" stroke="#0D5C3A" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <h3>A real community</h3>
+        <p>Updates, support, and peer tips from other agents — you're never figuring this out alone.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2v20M4 8l8-6 8 6M4 16l8 6 8-6" stroke="#0D5C3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Full flexibility</h3>
+        <p>No fixed hours, no boss, no targets. Work it around whatever else you already do.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 9H21L15.5 13.5L17.5 21L12 16.5L6.5 21L8.5 13.5L3 9H9.5L12 2Z" stroke="#0D5C3A" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Recognition</h3>
+        <p>Top agents get highlighted in the community — your work doesn't go unnoticed.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="#0D5C3A" stroke-width="1.6"/><path d="M3 9h18M8 3v3M16 3v3" stroke="#0D5C3A" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <h3>A trusted brand</h3>
+        <p>You refer people to vetted partners, not a guess — that trust makes every conversation easier.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 20c4-8 12-8 16-16" stroke="#0D5C3A" stroke-width="1.6" stroke-linecap="round"/><path d="M13 4h7v7" stroke="#0D5C3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Room to grow</h3>
+        <p>As the program expands, so do the opportunities for the agents who've been with us from the start.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18" stroke="#0D5C3A" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="#0D5C3A" stroke-width="1.6"/></svg>
+        </div>
+        <h3>So much more benefits</h3>
+        <p>From loyalty rewards to early access on new services and features — there's more in store for agents as the program grows. Stay active to unlock it all.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec calc-section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>See what you could earn</h2>
+      <p>Pick how many of each service you could refer in a month and see what you would earn.</p>
+    </div>
+    <div class="calc-box">
+      <div class="calc-controls">
+        <div class="field">
+          <label><span>Business registrations <small>₦3,000 each</small></span> <span class="val" id="bizVal">3</span></label>
+          <input type="range" id="bizSlider" min="0" max="50" value="3" step="1">
+        </div>
+        <div class="field">
+          <label><span>Company registrations <small>₦5,000 each</small></span> <span class="val" id="coyVal">1</span></label>
+          <input type="range" id="coySlider" min="0" max="50" value="1" step="1">
+        </div>
+        <div class="field">
+          <label><span>NGO registrations <small>₦7,000 each</small></span> <span class="val" id="ngoVal">0</span></label>
+          <input type="range" id="ngoSlider" min="0" max="50" value="0" step="1">
+        </div>
+        <div class="field">
+          <label><span>Agents you refer <small>₦1,500 each</small></span> <span class="val" id="agentsVal">2</span></label>
+          <input type="range" id="agentsSlider" min="0" max="100" value="2" step="1">
+        </div>
+      </div>
+      <div class="calc-result">
+        <div class="label">Estimated monthly earnings</div>
+        <div class="big" id="calcTotal">₦17,000</div>
+        <ul class="calc-break" id="calcBreak" aria-live="polite"></ul>
+        <div class="sub">Based on a flat commission per service, plus ₦1,500 for every agent you bring in. Real earnings depend on the jobs your clients actually pay for.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="watch">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Watch how it works</h2>
+      <p>A 2-minute walkthrough of the agent program, in plain language.</p>
+    </div>
+    <div class="video-frame" id="video-slot">
+      <div class="play-btn">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7L8 5z" fill="#C6F135"/></svg>
+      </div>
+      <p>Explainer video coming soon</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="background:#fff;">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>How to get started</h2>
+      <p>Four steps between you and your first commission.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Sign up</h3>
+        <p>Fill a short form with your name, phone, and email.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Get verified</h3>
+        <p>Upload your identity info &amp; pay your one-time training fee — ₦5,000 (non-refundable).</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Get trained</h3>
+        <p>Learn how to onboard clients on the platform, then get your materials and join our agent community.</p>
+      </div>
+      <div class="step">
+        <div class="num">4</div>
+        <h3>Start earning</h3>
+        <p>Guide people who need our services. Get paid when they do.</p>
+      </div>
+    </div>
+    <div class="fee-note">
+      <div class="badge">₦</div>
+      <p><strong>About the registration fee:</strong> ComplianceNG charges a one-time training fee of ₦5,000, which is <strong>non-refundable</strong> once paid. It trains you on the platform and how to onboard clients properly, and gets you into our growing agent community for ongoing support. <a href="agent-training.html" style="color:var(--green);font-weight:700;text-decoration:underline;">See what the training covers →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="background:var(--paper);">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Questions, answered</h2>
+      <p>Everything agents usually ask before joining.</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>What do I get when I join as a Community Agent?<span class="icon">+</span></summary>
+        <p>For a one-time ₦5,000 training fee you get full platform training and certification, your personal referral link, a digital ID card, WhatsApp marketing materials, a ready-to-print banner design for your store or kiosk, and access to the agent community.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How much can I really earn?<span class="icon">+</span></summary>
+        <p>There's no fixed salary and no ceiling. You earn a service commission every time someone you refer pays for a service, plus ₦1,500 for every new agent you bring in. Service commissions are flat: ₦3,000 per business registration, ₦5,000 per company registration and ₦7,000 per NGO registration. Active agents who refer a steady stream of clients and agents can earn ₦50,000 to ₦100,000 or more in extra income a month — it scales with how much you share.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What is the training fee actually for?<span class="icon">+</span></summary>
+        <p>It's a one-time ₦5,000 fee, not a monthly charge, and it is non-refundable once paid. It covers training you on how to use your referral link, onboard clients correctly, and navigate the ComplianceNG platform — plus your materials (digital ID card, marketing materials and banner design) and access to the agent community. <a href="agent-training.html" style="color:var(--green);font-weight:700;text-decoration:underline;">See the agent training page →</a></p>
+      </details>
+      <details class="faq-item">
+        <summary>Do I need experience to do this?<span class="icon">+</span></summary>
+        <p>No. All you really need is people who already trust you — friends, family, your customers, your neighbours. We handle the training.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How and when do I get paid?<span class="icon">+</span></summary>
+        <p>Once your referred client pays ComplianceNG, your commission is calculated automatically and added to your balance on your agent dashboard. You can request a withdrawal to your bank account once your balance reaches the ₦5,000 minimum withdrawal.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What is the minimum withdrawal?<span class="icon">+</span></summary>
+        <p>The minimum withdrawal is ₦5,000. Once your available balance reaches ₦5,000, you can request a payout to your bank account from your agent dashboard.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is the ₦5,000 training fee refundable?<span class="icon">+</span></summary>
+        <p>No. The ₦5,000 training fee is a one-time payment and is non-refundable once paid, so please make sure you are ready to join before you pay.</p>
+      </details>
+      <details class="faq-item">
+        <summary>When can I start earning after I sign up?<span class="icon">+</span></summary>
+        <p>As soon as you sign up, pay your training fee, and your identity is verified, your account is activated and your referral link goes live. You can start right away.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What support do I get after joining?<span class="icon">+</span></summary>
+        <p>You join a growing community of ComplianceNG agents where you get regular updates, answers to your questions, ready-made materials, and tips from other agents on what's working for them.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why does ComplianceNG have an agent program at all?<span class="icon">+</span></summary>
+        <p>Because our vision is 1,000,000 Nigerian businesses fully compliant by 2032 — and we can't reach every community alone. Agents are the trusted local presence that makes that possible.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is there a limit to how many clients or agents I can refer?<span class="icon">+</span></summary>
+        <p>No limit at all. Every client and every agent you bring in earns you money, for as long as you keep going.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="wrap final-cta-inner sec">
+    <h2>You already know people who need us.</h2>
+    <p>Be the reason they find ComplianceNG — and get rewarded for it. Registration takes less than 3 minutes.</p>
+    <div class="final-ctas">
+      <a href="agent-signup.html" class="btn btn-lime">Become an Agent</a>
+      <a href="https://wa.me/2347047381886?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20the%20ComplianceNG%20agent%20program" class="btn btn-outline">Ask a question first</a>
+    </div>
+  </div>
+</section>
+
+<footer id="chat">
+  <div class="wrap">
+    <div class="col">
+      <h4>ComplianceNG</h4>
+      <p>NAF Valley Estate, Asokoro, Abuja</p>
+      <a href="mailto:complianceng247@gmail.com">complianceng247@gmail.com</a>
+    </div>
+    <div class="col">
+      <h4>Contact (Whatsapp Chat)</h4>
+      <p>07047381886</p>
+      <a href="https://wa.me/2347047381886?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20the%20ComplianceNG%20agent%20program" target="_blank" rel="noopener">Chat on WhatsApp →</a>
+    </div>
+    <div class="col">
+      <h4>Community</h4>
+      <a href="https://whatsapp.com/channel/0029Vb8Ut1M3mFY6qWLY083u" target="_blank" rel="noopener">Join the Agent whatsapp Channel →</a>
+      <a href="agent-signup.html">Become an agent →</a>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/2347047381886?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20the%20ComplianceNG%20agent%20program" target="_blank" rel="noopener">
+  <span class="dot"></span><span class="txt">Chat with us</span>
+</a>
+
+<script>
+// ════════════════════════════════════════════════════════════════
+// REFERRAL CAPTURE — same model as index.html / app.html
+// Captures ?ref=AGT-CODE from the URL, validates it against a real
+// active agent, and persists it (with a TTL) so it survives the click
+// through to agent-signup.html — where the referral code field will
+// auto-fill from this same stored value.
+// ════════════════════════════════════════════════════════════════
+const CNG_CONFIG = {
+  API_BASE: '/api',
+  TABLE_AGENTS: 'Agents',
+  REFERRAL_TTL_DAYS: 30,
+};
+const REFERRAL_KEY    = 'cng_ref_agent';
+const REFERRAL_TS_KEY = 'cng_ref_ts';
+let _agentCache = {};
+
+async function airtableFetch(path, options = {}) {
+  const res = await fetch(`${CNG_CONFIG.API_BASE}/airtable?path=${encodeURIComponent(path)}`, {
+    method: options.method || 'GET',
+    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+    body: options.body
+  });
+  let body;
+  try { body = await res.json(); } catch(e) { body = {}; }
+  if (!res.ok) {
+    const msg = body?.error?.message || body?.error || `HTTP ${res.status}`;
+    throw new Error(`API ${res.status}: ${msg}`);
+  }
+  return body;
+}
+
+async function fetchAgentByCode(code) {
+  if (_agentCache[code] !== undefined) return _agentCache[code];
+  try {
+    const formula = encodeURIComponent(`AND({Code}='${code}',{Status}='Active')`);
+    const data = await airtableFetch(`${CNG_CONFIG.TABLE_AGENTS}?filterByFormula=${formula}&maxRecords=1`);
+    if (!data.records || !data.records.length) { _agentCache[code] = null; return null; }
+    const f = data.records[0].fields;
+    _agentCache[code] = { code: f['Code'], name: f['Name'], phone: f['Phone'] };
+    return _agentCache[code];
+  } catch(e) {
+    console.warn('Referral agent lookup failed:', e.message);
+    _agentCache[code] = null;
+    return null;
+  }
+}
+
+async function captureReferral() {
+  const params = new URLSearchParams(window.location.search);
+  const code = (params.get('ref') || '').toUpperCase().trim();
+  if (!code) return null;
+  const agent = await fetchAgentByCode(code);
+  if (!agent) return null;
+  localStorage.setItem(REFERRAL_KEY, code);
+  localStorage.setItem(REFERRAL_TS_KEY, Date.now().toString());
+  return code;
+}
+
+function getStoredReferralCode() {
+  const code = localStorage.getItem(REFERRAL_KEY);
+  const ts = parseInt(localStorage.getItem(REFERRAL_TS_KEY) || '0');
+  if (!code) return null;
+  const ttl = (CNG_CONFIG.REFERRAL_TTL_DAYS || 30) * 24 * 60 * 60 * 1000;
+  if (Date.now() - ts > ttl) {
+    localStorage.removeItem(REFERRAL_KEY);
+    localStorage.removeItem(REFERRAL_TS_KEY);
+    return null;
+  }
+  return code;
+}
+
+// Belt-and-suspenders: also append ?ref= to every link to agent-signup.html
+// so the code survives even if localStorage is unavailable (e.g. private
+// browsing across tabs), not just via the shared-origin storage above.
+function propagateReferralToSignupLinks(code) {
+  if (!code) return;
+  document.querySelectorAll('a[href^="agent-signup.html"]').forEach(a => {
+    const url = new URL(a.getAttribute('href'), window.location.href);
+    url.searchParams.set('ref', code);
+    a.setAttribute('href', url.pathname + url.search);
+  });
+}
+
+(async function initReferral() {
+  const captured = await captureReferral();
+  const code = captured || getStoredReferralCode();
+  if (code) propagateReferralToSignupLinks(code);
+})();
+</script>
+<script>
+  // Flat agent commission per service, plus a flat bonus per recruited agent.
+  const RATES = { biz: 3000, coy: 5000, ngo: 7000, agents: 1500 };
+  const NAMES = { biz: 'Business registrations', coy: 'Company registrations', ngo: 'NGO registrations', agents: 'Agents referred' };
+  const calcTotal = document.getElementById('calcTotal');
+  const calcBreak = document.getElementById('calcBreak');
+  const sliders = {
+    biz:    document.getElementById('bizSlider'),
+    coy:    document.getElementById('coySlider'),
+    ngo:    document.getElementById('ngoSlider'),
+    agents: document.getElementById('agentsSlider')
+  };
+  const vals = {
+    biz:    document.getElementById('bizVal'),
+    coy:    document.getElementById('coyVal'),
+    ngo:    document.getElementById('ngoVal'),
+    agents: document.getElementById('agentsVal')
+  };
+
+  function formatNaira(n){
+    return '₦' + Math.round(n).toLocaleString('en-NG');
+  }
+
+  function updateCalc(){
+    let total = 0, rows = '';
+    Object.keys(RATES).forEach(k => {
+      const count = parseInt(sliders[k].value, 10) || 0;
+      vals[k].textContent = count;
+      const amt = count * RATES[k];
+      total += amt;
+      if (count > 0) rows += '<li><span>' + NAMES[k] + ' × ' + count + '</span><b>' + formatNaira(amt) + '</b></li>';
+    });
+    calcBreak.innerHTML = rows || '<li><span>Move a slider to get started</span><b>₦0</b></li>';
+    calcTotal.textContent = formatNaira(total);
+  }
+
+  Object.keys(sliders).forEach(k => sliders[k].addEventListener('input', updateCalc));
+  updateCalc();
+</script>
+
+</body>
+</html>

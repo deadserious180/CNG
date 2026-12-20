@@ -1,0 +1,2199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ComplianceNG — Sort Your Paperwork. Fast.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --ink:       #0E1A14;
+  --forest:    #0D5C3A;
+  --green:     #1A8C58;
+  --lime:      #C6F135;
+  --lime-dim:  #E8F9A0;
+  --paper:     #F5F3EE;
+  --white:     #FFFFFF;
+  --muted:     #6B7068;
+  --border:    #D8D5CE;
+  --red:       #C0392B;
+
+  --radius:    14px;
+  --radius-sm: 8px;
+  --shadow:    0 2px 12px rgba(14,26,20,.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+h1, h2, h3 { font-family: 'Syne', sans-serif; }
+
+/* ── HEADER ───────────────────────────────────────────── */
+.header {
+  position: sticky; top: 0; z-index: 99;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1.5rem;
+  height: 58px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; color: var(--forest); text-decoration: none; }
+.logo span { color: var(--green); }
+.whatsapp-btn {
+  display: flex; align-items: center; gap: 6px;
+  background: #25D366; color: #fff;
+  border: none; border-radius: 20px;
+  padding: 7px 16px; font-size: 13px; font-weight: 600;
+  cursor: pointer; text-decoration: none; font-family: inherit;
+}
+
+/* ── PAGES ────────────────────────────────────────────── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ── PAGE 1: LANDING ──────────────────────────────────── */
+.hero {
+  background: var(--forest);
+  color: var(--white);
+  padding: 4rem 1.5rem 3.5rem;
+  text-align: center;
+}
+.hero-eyebrow {
+  display: inline-block;
+  background: var(--lime);
+  color: var(--forest);
+  font-size: 11px; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  padding: 5px 14px; border-radius: 20px;
+  margin-bottom: 1.25rem;
+}
+.hero h1 {
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+.hero h1 span { color: var(--lime); }
+.hero p {
+  font-size: 16px; color: rgba(255,255,255,.75);
+  max-width: 480px; margin: 0 auto 2rem;
+  line-height: 1.65;
+}
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--lime); color: var(--forest);
+  font-size: 15px; font-weight: 700;
+  padding: 14px 32px; border-radius: 50px;
+  border: none; cursor: pointer; font-family: 'Syne', sans-serif;
+  transition: transform .15s, box-shadow .15s;
+}
+.hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(198,241,53,.3); }
+/* ── APP PAGE HEADER (replaces full hero) ─────────────────── */
+.app-topbar {
+  background: var(--forest);
+  padding: 0;
+}
+.app-topbar-inner {
+  max-width: 680px; margin: 0 auto;
+  padding: 12px 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px;
+}
+.app-back-link {
+  font-size: 12px; font-weight: 600;
+  color: rgba(255,255,255,.6);
+  text-decoration: none; transition: color .15s;
+}
+.app-back-link:hover { color: var(--lime); }
+.app-topbar-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px; font-weight: 700;
+  color: var(--white);
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+}
+.app-topbar-step {
+  font-size: 10px; font-weight: 600;
+  color: var(--lime); letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.app-topbar-help {
+  font-size: 12px; font-weight: 600;
+  color: rgba(255,255,255,.65);
+  text-decoration: none; transition: color .15s;
+  white-space: nowrap;
+}
+.app-topbar-help:hover { color: var(--lime); }
+
+.app-page-header {
+  background: var(--white);
+  border-bottom: 1.5px solid var(--border);
+}
+.app-page-header-inner {
+  max-width: 680px; margin: 0 auto;
+  padding: 20px 1.5rem 18px;
+}
+.app-page-heading {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px; font-weight: 800;
+  color: var(--ink); margin-bottom: 4px;
+}
+.app-page-subheading {
+  font-size: 13.5px; color: var(--muted); line-height: 1.5;
+}
+
+
+
+.categories-section {
+  max-width: 900px; margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+.section-label {
+  font-size: 11px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+.category-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem 1.5rem;
+  cursor: pointer;
+  transition: all .18s;
+  position: relative;
+  overflow: hidden;
+}
+.category-card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0;
+  width: 100%; height: 3px;
+  background: var(--lime);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .2s;
+}
+.category-card:hover { border-color: var(--green); box-shadow: var(--shadow); transform: translateY(-2px); }
+.category-card:hover::after { transform: scaleX(1); }
+
+.cat-icon {
+  width: 44px; height: 44px;
+  background: var(--lime-dim);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; margin-bottom: 1rem;
+}
+.cat-title { font-size: 16px; font-weight: 700; margin-bottom: .4rem; }
+.cat-desc { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 1rem; }
+.cat-services {
+  display: flex; flex-wrap: wrap; gap: 5px;
+}
+.cat-tag {
+  font-size: 11px; font-weight: 500;
+  background: var(--paper); color: var(--muted);
+  padding: 3px 9px; border-radius: 20px;
+  border: 1px solid var(--border);
+}
+.cat-arrow {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 600; color: var(--green);
+  margin-top: 1.25rem;
+}
+
+.trust-strip {
+  background: var(--ink);
+  padding: 1.5rem;
+  text-align: center;
+}
+.trust-strip p {
+  font-size: 13px; color: rgba(255,255,255,.6);
+}
+.trust-strip strong { color: var(--lime); }
+
+/* ── INNER PAGE SHELL ─────────────────────────────────── */
+.inner-page {
+  max-width: 680px; margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+.back-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 600; color: var(--muted);
+  background: none; border: none; cursor: pointer;
+  font-family: inherit; margin-bottom: 1.75rem;
+  padding: 0;
+}
+.back-btn:hover { color: var(--forest); }
+
+.page-header { margin-bottom: 2rem; }
+.page-eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--green);
+  margin-bottom: .5rem;
+}
+.page-title { font-size: 26px; font-weight: 800; line-height: 1.2; }
+.page-subtitle { font-size: 14px; color: var(--muted); margin-top: .5rem; line-height: 1.6; }
+
+/* ── PAGE 2: SERVICE SELECTION ─────────────────────────── */
+.services-list { display: flex; flex-direction: column; gap: .6rem; }
+
+.service-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 1rem 1.1rem;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all .15s;
+  user-select: none;
+}
+.service-item:has(input:checked) {
+  border-color: var(--green);
+  background: #F0FAF4;
+}
+.service-item input[type="checkbox"], .service-item input[type="radio"] {
+  width: 18px; height: 18px;
+  accent-color: var(--green);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.service-item-body { flex: 1; }
+.service-item-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+.service-item-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.service-item-delivery {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; color: var(--green); font-weight: 600;
+  margin-top: 5px;
+}
+.service-item-price {
+  font-size: 13px; font-weight: 700; color: var(--forest);
+  white-space: nowrap;
+}
+
+.service-item-price-block {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 1px;
+  flex-shrink: 0;
+}
+.price-original {
+  font-size: 11px; color: var(--muted);
+  text-decoration: line-through;
+  white-space: nowrap;
+}
+.price-on-request {
+  font-size: 12.5px; font-weight: 700; color: var(--green);
+  white-space: nowrap;
+  background: #F0FAF4;
+  border: 1px solid #B8E8CB;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+.price-note {
+  font-size: 10px; color: var(--muted);
+  white-space: nowrap; margin-top: 1px;
+}
+
+.quote-notice {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: #F0FAF4; border: 1.5px solid #B8E8CB;
+  border-radius: var(--radius-sm);
+  padding: .85rem 1.1rem;
+  margin-top: 1rem;
+  font-size: 13px; color: var(--forest); line-height: 1.5;
+}
+
+.service-item-includes {
+  display: flex; flex-wrap: wrap; gap: 5px;
+  margin-top: 7px;
+}
+.includes-pill {
+  font-size: 10.5px; font-weight: 500;
+  background: var(--paper); color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 20px;
+}
+
+.delivery-note-banner {
+  display: flex; align-items: center; gap: 8px;
+  background: #EDF4FB; border: 1.5px solid #B8D4E8;
+  border-radius: var(--radius-sm);
+  padding: .7rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 12.5px; color: #1B4F72; font-weight: 600;
+}
+
+/* ── PAYMENT OPTIONS (Full / Installment) ─────────────── */
+.payment-options-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+.payment-options-title {
+  font-size: 14px; font-weight: 700; color: var(--ink);
+  margin-bottom: 1rem;
+}
+.payment-toggle {
+  display: flex; gap: 8px;
+  background: var(--paper);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+  margin-bottom: 1rem;
+}
+.payment-toggle-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 10px 14px;
+  font-size: 13px; font-weight: 700;
+  color: var(--muted);
+  border-radius: 7px;
+  cursor: pointer;
+  font-family: 'Syne', sans-serif;
+  transition: all .15s;
+}
+.payment-toggle-btn.active {
+  background: var(--white);
+  color: var(--forest);
+  box-shadow: 0 1px 4px rgba(14,26,20,.1);
+}
+
+.installment-input-wrap { margin-bottom: 1rem; }
+.installment-input-row {
+  display: flex; align-items: center;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.installment-currency {
+  background: var(--paper);
+  padding: 12px 14px;
+  font-size: 15px; font-weight: 700; color: var(--muted);
+  border-right: 1.5px solid var(--border);
+}
+.installment-input {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.installment-input:focus { box-shadow: none !important; }
+
+.nonrefundable-note {
+  display: flex; align-items: flex-start; gap: 8px;
+  background: #FDEDEC; border: 1.5px solid #F0B7B0;
+  border-radius: var(--radius-sm);
+  padding: .75rem 1rem;
+  font-size: 12px; color: #962E25; line-height: 1.5;
+}
+.nonrefundable-note strong { color: #7A2018; }
+
+.selection-footer {
+  position: sticky; bottom: 0;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  padding: 1rem 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem;
+}
+.selection-summary { font-size: 13px; color: var(--muted); }
+.selection-summary strong { color: var(--ink); font-size: 15px; display: block; }
+.continue-btn {
+  background: var(--green); color: var(--white);
+  border: none; border-radius: 50px;
+  padding: 12px 28px; font-size: 14px; font-weight: 700;
+  cursor: pointer; font-family: 'Syne', sans-serif;
+  white-space: nowrap; transition: background .15s;
+}
+.continue-btn:hover { background: var(--forest); }
+.continue-btn:disabled { background: var(--border); color: var(--muted); cursor: not-allowed; }
+
+/* ── PAGE 3: CONTACT + CRITICAL FIELDS + ADDONS ───────── */
+.contact-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 1.25rem;
+}
+.selected-services-summary {
+  background: #F0FAF4;
+  border: 1.5px solid #B8E8CB;
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.1rem;
+  margin-bottom: 1.5rem;
+}
+.summary-label {
+  font-size: 11px; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--green);
+  margin-bottom: .6rem;
+}
+.summary-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.summary-tag {
+  font-size: 12px; font-weight: 500;
+  background: var(--white); color: var(--forest);
+  border: 1px solid #B8E8CB;
+  padding: 4px 10px; border-radius: 20px;
+}
+.summary-total {
+  margin-top: .75rem; padding-top: .75rem;
+  border-top: 1px solid #B8E8CB;
+  font-size: 13px; color: var(--muted);
+}
+.summary-total strong { color: var(--forest); font-size: 16px; }
+
+.form-group { margin-bottom: 1.25rem; }
+.form-group:last-child { margin-bottom: 0; }
+label.field-label {
+  display: block;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: .04em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 7px;
+}
+.field-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 15px; color: var(--ink);
+  background: var(--white);
+  font-family: inherit;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.field-input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(26,140,88,.1);
+}
+.field-hint { font-size: 12px; color: var(--muted); margin-top: 5px; }
+
+.privacy-note {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 1rem; background: var(--paper);
+  border-radius: var(--radius-sm);
+  font-size: 12px; color: var(--muted); line-height: 1.5;
+  margin-top: 1.25rem;
+}
+
+.disclaimer-note {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: .9rem 1.1rem;
+  background: #FFFBEB;
+  border: 1.5px solid #F5DEA0;
+  border-radius: var(--radius-sm);
+  font-size: 11.5px; color: #6B5410; line-height: 1.55;
+}
+.disclaimer-note .d-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+.disclaimer-note strong { color: #4A3A0A; }
+
+.disclaimer-footer {
+  max-width: 900px; margin: 0 auto;
+  padding: 1.25rem 1.5rem 2rem;
+}
+.disclaimer-footer .disclaimer-note { max-width: none; }
+
+.section-divider-title {
+  font-size: 12px; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted);
+  display: flex; align-items: center; gap: 10px;
+  margin: 1.75rem 0 1rem;
+}
+.section-divider-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+.critical-field-card {
+  background: #FFFBEB;
+  border: 1.5px solid #F5DEA0;
+  border-radius: var(--radius-sm);
+  padding: 1.1rem 1.25rem;
+}
+.critical-field-flag {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 700; color: #92660B;
+  background: #FDF0CB; padding: 3px 10px; border-radius: 20px;
+  margin-bottom: .75rem;
+}
+
+.addon-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .85rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer; transition: all .15s; user-select: none;
+  margin-bottom: .5rem;
+}
+.addon-item:has(input:checked) { border-color: var(--green); background: #F0FAF4; }
+.addon-left { display: flex; align-items: center; gap: 10px; }
+.addon-left input { width: auto; accent-color: var(--green); }
+.addon-name { font-size: 13.5px; font-weight: 500; color: var(--ink); }
+.addon-price { font-size: 13px; font-weight: 700; color: var(--teal, var(--forest)); }
+.addon-service-label {
+  font-size: 11px; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .04em;
+  margin: 1rem 0 .5rem;
+}
+.addon-service-label:first-child { margin-top: 0; }
+.no-addons-msg { font-size: 13px; color: var(--muted); padding: .5rem 0; }
+
+/* ── ADD-ON PACKAGES ──────────────────────────────────── */
+.package-grid {
+  display: flex; flex-direction: column; gap: .65rem;
+}
+.package-card {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 1rem 1.1rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all .15s;
+  background: var(--white);
+}
+.package-card:has(input:checked) {
+  border-color: var(--green);
+  background: #F0FAF4;
+  box-shadow: 0 0 0 1px var(--green);
+}
+.package-card input[type="radio"] {
+  width: 18px; height: 18px;
+  accent-color: var(--green);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.package-card-none { padding: .75rem 1.1rem; }
+.package-card-none .package-card-name { font-size: 13px; color: var(--muted); font-weight: 600; }
+.package-card-none .package-card-tagline { font-size: 12px; color: var(--muted); }
+
+.package-card-body { flex: 1; }
+.package-card-top {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 2px;
+}
+.package-card-name { font-size: 14.5px; font-weight: 700; color: var(--ink); font-family: 'Syne', sans-serif; }
+.package-card-price { font-size: 15px; font-weight: 800; color: var(--forest); white-space: nowrap; }
+.package-card-tagline { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+.package-card-checklist {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 12px;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  background: var(--paper);
+  border-radius: 8px;
+}
+.package-check-item {
+  font-size: 12px; font-weight: 600; color: var(--ink);
+  line-height: 1.5;
+}
+.package-card:has(input:checked) .package-check-item { color: var(--forest); }
+.package-card-savings {
+  font-size: 11px; font-weight: 700; color: var(--green);
+}
+
+/* ── PAGE 4: REFERENCE ────────────────────────────────── */
+.ref-hero {
+  background: var(--forest);
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  margin-bottom: 1.25rem;
+  color: var(--white);
+}
+.ref-hero-label {
+  font-size: 12px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: rgba(255,255,255,.55);
+  margin-bottom: 1rem;
+}
+.ref-number {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.25rem; font-weight: 800;
+  color: var(--lime); letter-spacing: .04em;
+  margin-bottom: .5rem;
+}
+.ref-subtext { font-size: 13px; color: rgba(255,255,255,.6); }
+
+.ref-details-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.ref-details-title {
+  font-size: 11px; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 1rem;
+}
+.ref-detail-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 7px 0; border-bottom: 1px solid var(--paper);
+  font-size: 14px;
+}
+.ref-detail-row:last-child { border-bottom: none; }
+.ref-detail-label { color: var(--muted); }
+.ref-detail-value { font-weight: 600; color: var(--ink); text-align: right; max-width: 60%; }
+
+.delivery-banner {
+  display: flex; align-items: center; gap: 10px;
+  background: #EDF4FB; border: 1.5px solid #B8D4E8;
+  border-radius: var(--radius-sm);
+  padding: .85rem 1.1rem;
+  margin-top: 1rem; margin-bottom: .25rem;
+  font-size: 13px; color: #1B4F72;
+}
+.delivery-banner strong { font-weight: 700; }
+
+.total-display {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.1rem 1.25rem;
+  background: #F0FAF4;
+  border: 1.5px solid #B8E8CB;
+  border-radius: var(--radius-sm);
+  margin-top: 1rem;
+}
+.total-display-label { font-size: 13px; color: var(--green); font-weight: 600; }
+.total-display-amount { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--forest); }
+
+.pay-section { margin-top: 1.5rem; }
+.pay-now-btn {
+  width: 100%;
+  background: #0BA64C;
+  color: #fff;
+  border: none; border-radius: var(--radius-sm);
+  padding: 16px; font-size: 16px; font-weight: 700;
+  cursor: pointer; font-family: 'Syne', sans-serif;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  transition: background .15s;
+  margin-bottom: .75rem;
+}
+.pay-now-btn:hover { background: #098F40; }
+.pay-now-btn:disabled { background: var(--border); cursor: not-allowed; }
+
+.or-divider {
+  display: flex; align-items: center; gap: 10px;
+  margin: 1rem 0;
+  font-size: 12px; color: var(--muted); font-weight: 600;
+}
+.or-divider::before, .or-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+.whatsapp-continue-btn {
+  width: 100%;
+  background: #fff;
+  color: #25D366;
+  border: 1.5px solid #25D366;
+  border-radius: var(--radius-sm);
+  padding: 14px; font-size: 14px; font-weight: 700;
+  cursor: pointer; font-family: 'Syne', sans-serif;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: all .15s;
+}
+.whatsapp-continue-btn:hover { background: #F0FFF6; }
+
+.continue-details-btn {
+  width: 100%;
+  background: var(--lime); color: var(--forest); border: none;
+  border-radius: 50px;
+  padding: 15px 20px; font-size: 14.5px; font-weight: 800;
+  cursor: pointer; font-family: 'Syne', sans-serif;
+  display: none; align-items: center; justify-content: center; gap: 8px;
+  transition: all .15s; margin-bottom: 1.25rem; text-decoration: none;
+  box-shadow: 0 4px 14px rgba(198,241,53,.4);
+}
+.continue-details-btn.show { display: flex; }
+.continue-details-btn:hover { background: #D9F65C; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(198,241,53,.5); }
+
+.payment-success-banner {
+  display: none;
+  background: var(--forest); border: none;
+  border-radius: var(--radius);
+  padding: 1.4rem 1.3rem; margin-bottom: 1.25rem;
+  align-items: center; gap: 14px;
+  font-size: 15px; color: var(--white); font-weight: 700;
+  box-shadow: 0 6px 20px rgba(13,92,58,.28);
+}
+.payment-success-banner.show { display: flex; }
+.payment-success-banner .psb-badge {
+  flex-shrink: 0; width: 42px; height: 42px; border-radius: 50%;
+  background: var(--lime); color: var(--forest);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 800;
+}
+.payment-success-banner .psb-title {
+  font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 800;
+  margin-bottom: 3px; line-height: 1.25;
+}
+.payment-success-banner .psb-sub {
+  font-size: 13px; font-weight: 500; color: var(--lime-dim); line-height: 1.5;
+}
+
+/* ── TRACK-APPLICATION NOTICE (shown after payment) ──────── */
+.track-notice {
+  display: none; background: var(--white); border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); padding: .9rem 1rem; margin-bottom: 1.25rem;
+  font-size: 13px; color: var(--muted); align-items: flex-start; gap: 10px;
+}
+.track-notice.show { display: flex; }
+.track-notice .tn-icon { flex-shrink: 0; line-height: 1.5; }
+.track-notice .tn-text { line-height: 1.5; }
+.track-notice a { color: var(--forest); font-weight: 700; text-decoration: underline; }
+
+.consent-check {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin-top: 1rem; cursor: pointer;
+  font-size: 13px; color: #444; line-height: 1.5;
+}
+.consent-check input[type="checkbox"] {
+  flex-shrink: 0; width: 16px; height: 16px; margin: 0;
+  /* Browsers render checkboxes with inconsistent intrinsic vertical
+     alignment relative to surrounding line-height — this nudges it down
+     to sit level with the cap-height of the first line of text instead
+     of floating high above it. */
+  position: relative; top: 3px;
+  accent-color: var(--forest);
+}
+
+/* ── PROGRESS BAR ─────────────────────────────────────── */
+.progress-wrap {
+  max-width: 680px; margin: 1.25rem auto 0;
+  padding: 0 1.5rem;
+}
+.progress-steps {
+  display: flex; align-items: center; gap: 0;
+  margin-bottom: .5rem;
+}
+.p-step {
+  display: flex; align-items: center; gap: 0; flex: 1;
+}
+.p-step-dot {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  border: 2px solid var(--border);
+  background: var(--white); color: var(--muted);
+  flex-shrink: 0; transition: all .2s;
+  position: relative; z-index: 1;
+}
+.p-step.done .p-step-dot { background: var(--green); border-color: var(--green); color: #fff; }
+.p-step.active .p-step-dot { background: var(--forest); border-color: var(--forest); color: #fff; }
+.p-step-line {
+  flex: 1; height: 2px;
+  background: var(--border);
+  transition: background .2s;
+}
+.p-step.done .p-step-line { background: var(--green); }
+.p-step:last-child .p-step-line { display: none; }
+.p-step-label {
+  position: absolute; top: 32px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px; font-weight: 600; color: var(--muted);
+  white-space: nowrap;
+}
+.p-step.active .p-step-label { color: var(--forest); }
+.p-step.done .p-step-label { color: var(--green); }
+
+/* ── UTILS ────────────────────────────────────────────── */
+.error-msg {
+  font-size: 12px; color: var(--red);
+  margin-top: 5px; display: none;
+}
+.error-msg.show { display: block; }
+
+@media (max-width: 600px) {
+  .category-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 1.9rem; }
+  .ref-number { font-size: 1.75rem; }
+  .package-card-checklist { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <a href="index.html" class="logo">Compliance<span>NG</span></a>
+  <a class="whatsapp-btn" href="https://wa.me/2347047381886" target="_blank">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    Chat with us
+  </a>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 1: LANDING
+════════════════════════════════════════════════════════ -->
+<div class="page active" id="page-landing">
+
+  <div class="app-topbar">
+    <div class="app-topbar-inner">
+      <div class="app-topbar-left">
+        <a href="index.html" class="app-back-link">← Back to site</a>
+      </div>
+      <div class="app-topbar-title">
+        <span class="app-topbar-step">Step 1 of 3</span>
+        Choose your service
+      </div>
+      <div class="app-topbar-right">
+        <a href="https://wa.me/2347047381886" target="_blank" class="app-topbar-help">
+          💬 Need help?
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-page-header">
+    <div class="app-page-header-inner">
+      <h2 class="app-page-heading">What do you need help with?</h2>
+      <p class="app-page-subheading">Select a category below to see available services and pricing.</p>
+    </div>
+  </div>
+
+  <div class="categories-section" id="categories-section">
+    <div class="section-label">Choose a category to get started</div>
+    <div class="category-grid" id="category-grid">
+      <div style="grid-column:1/-1;text-align:center;padding:40px;color:#6B7068">
+        <div style="font-size:28px;margin-bottom:10px">⏳</div>Loading services…
+      </div>
+    </div>
+  </div>
+
+  <div class="trust-strip">
+    <p>Trusted by individuals and businesses across Nigeria &nbsp;·&nbsp; <strong>Vetted expert partners</strong> &nbsp;·&nbsp; <strong>100% legitimate processing</strong> &nbsp;·&nbsp; All fees included upfront</p>
+  </div>
+
+  <div class="disclaimer-footer">
+    <div class="disclaimer-note">
+      <span class="d-icon">ℹ️</span>
+      <span><strong>Please note:</strong> ComplianceNG does not approve applications. We facilitate and process your application in collaboration with our vetted compliance partners. Final approval rests solely with the relevant government ministries, departments, and agencies (CAC, NIS, FRSC, FIRS, FIPO, NAFDAC, and others as applicable).</span>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 2: SERVICE SELECTION
+════════════════════════════════════════════════════════ -->
+<div class="page" id="page-services">
+
+  <div style="max-width:680px; margin:0 auto; padding:1.25rem 1.5rem 0;">
+    <div class="progress-steps">
+      <div class="p-step active" id="ps1">
+        <div class="p-step-dot" style="position:relative">1<span class="p-step-label">Services</span></div>
+        <div class="p-step-line"></div>
+      </div>
+      <div class="p-step" id="ps2">
+        <div class="p-step-dot" style="position:relative">2<span class="p-step-label">Your details</span></div>
+        <div class="p-step-line"></div>
+      </div>
+      <div class="p-step" id="ps3">
+        <div class="p-step-dot" style="position:relative">3<span class="p-step-label">Reference</span></div>
+        <div class="p-step-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="inner-page" style="padding-top:2.5rem;">
+    <button class="back-btn" onclick="showPage('landing')">← Back</button>
+
+    <div class="page-header">
+      <div class="page-eyebrow" id="service-category-label">Business Compliance</div>
+      <h2 class="page-title">What do you need?</h2>
+      <p class="page-subtitle">Choose one service to continue. Need more than one? You'll get a separate reference number for each — just come back and start another application afterward.</p>
+    </div>
+
+    <div class="services-list" id="services-list"></div>
+
+    <div class="disclaimer-note" style="margin-top: 1.5rem;">
+      <span class="d-icon">ℹ️</span>
+      <span><strong>Please note:</strong> We facilitate your application in collaboration with our compliance partners. Approval is determined solely by the relevant government agency.</span>
+    </div>
+  </div>
+
+  <div class="selection-footer">
+    <div class="selection-summary">
+      <strong id="footer-total">₦0</strong>
+      <span id="footer-count">No services selected</span>
+    </div>
+    <button class="continue-btn" id="continue-to-contact" onclick="showContactPage()" disabled>
+      Continue →
+    </button>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 3: CONTACT + CRITICAL FIELDS + ADD-ONS
+════════════════════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+
+  <div style="max-width:680px; margin:0 auto; padding:1.25rem 1.5rem 0;">
+    <div class="progress-steps">
+      <div class="p-step done" id="cs1">
+        <div class="p-step-dot" style="position:relative">✓<span class="p-step-label">Services</span></div>
+        <div class="p-step-line"></div>
+      </div>
+      <div class="p-step active" id="cs2">
+        <div class="p-step-dot" style="position:relative">2<span class="p-step-label">Your details</span></div>
+        <div class="p-step-line"></div>
+      </div>
+      <div class="p-step" id="cs3">
+        <div class="p-step-dot" style="position:relative">3<span class="p-step-label">Reference</span></div>
+        <div class="p-step-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="inner-page" style="padding-top:2.5rem;">
+    <button class="back-btn" onclick="showPage('services')">← Back</button>
+
+    <div class="page-header">
+      <div class="page-eyebrow">Almost there</div>
+      <h2 class="page-title">Your details</h2>
+      <p class="page-subtitle">We'll use these to reach you and start preparing your application.</p>
+    </div>
+
+    <div class="selected-services-summary">
+      <div class="summary-label">Your selected services</div>
+      <div class="summary-tags" id="contact-service-tags"></div>
+      <div class="summary-total">
+        Estimated total: <strong id="contact-total">₦0</strong>
+        <span style="font-size:11px; display:block; margin-top:3px; color:var(--muted)">This amount includes all applicable government and ministry fees.</span>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <div class="form-group">
+        <label class="field-label">Full name <span style="color:var(--red)">*</span></label>
+        <input class="field-input" type="text" id="inp-name" placeholder="e.g. Adebayo Okafor" autocomplete="name">
+        <div class="error-msg" id="err-name">Please enter your full name</div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label">WhatsApp / Phone number <span style="color:var(--red)">*</span></label>
+        <input class="field-input" type="tel" id="inp-phone" placeholder="e.g. 08012345678" autocomplete="tel">
+        <div class="field-hint">📱 WhatsApp preferred — we'll send updates here</div>
+        <div class="error-msg" id="err-phone">Please enter a valid phone number</div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label">Email address <span style="color:var(--red)">*</span></label>
+        <input class="field-input" type="email" id="inp-email" placeholder="e.g. you@email.com" autocomplete="email">
+        <div class="error-msg" id="err-email">Please enter a valid email address</div>
+      </div>
+    </div>
+
+    <!-- Critical fields injected here, one card per selected service -->
+    <div class="section-divider-title">Let's get started on your application</div>
+    <div id="critical-fields-container"></div>
+
+    <!-- Add-ons injected here -->
+    <div class="section-divider-title">Add-on services (optional)</div>
+    <div class="contact-card" id="addons-container"></div>
+
+    <div class="privacy-note">
+      🔒 Your details are used to process this application and are shared only with the service providers needed to deliver it (see our <a href="privacy-policy.html" target="_blank">Privacy Policy</a>).
+    </div>
+
+    <div class="disclaimer-note" style="margin-top: .75rem;">
+      <span class="d-icon">ℹ️</span>
+      <span><strong>Please note:</strong> ComplianceNG does not approve applications. We facilitate the process in collaboration with our compliance partners — final approval rests with the relevant government agency.</span>
+    </div>
+
+    <label class="consent-check">
+      <input type="checkbox" id="consent-checkbox" onchange="document.getElementById('generate-ref-btn').disabled = !this.checked">
+      I've read and agree to the <a href="privacy-policy.html" target="_blank">Privacy Policy</a>, and I consent to ComplianceNG processing my data as described in it.
+    </label>
+
+    <button class="continue-btn" style="width:100%; padding:14px; margin-top:1.25rem;" id="generate-ref-btn" onclick="generateReference()" disabled>
+      Proceed →
+    </button>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE 4: REFERENCE & PAYMENT
+════════════════════════════════════════════════════════ -->
+<div class="page" id="page-reference">
+
+  <div style="max-width:680px; margin:0 auto; padding:1.25rem 1.5rem 0;">
+    <div class="progress-steps">
+      <div class="p-step done">
+        <div class="p-step-dot" style="position:relative">✓<span class="p-step-label">Services</span></div>
+        <div class="p-step-line"></div>
+      </div>
+      <div class="p-step done">
+        <div class="p-step-dot" style="position:relative">✓<span class="p-step-label">Your details</span></div>
+        <div class="p-step-line"></div>
+      </div>
+      <div class="p-step active">
+        <div class="p-step-dot" style="position:relative">3<span class="p-step-label">Reference</span></div>
+        <div class="p-step-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="inner-page" style="padding-top:2.5rem;">
+
+    <div class="ref-hero">
+      <div class="ref-hero-label">Your application reference</div>
+      <div class="ref-number" id="display-ref">VEH-2026-00000</div>
+      <div class="ref-subtext">Save this number — you'll need it to follow up on your application</div>
+    </div>
+
+    <div class="payment-success-banner" id="payment-success-banner">
+      <div class="psb-badge">✓</div>
+      <div>
+        <div class="psb-title" id="psb-title">Payment Confirmed</div>
+        <div class="psb-sub" id="psb-sub">Your application is now being assigned to our expert partner.</div>
+      </div>
+    </div>
+
+    <a class="continue-details-btn" id="continue-details-btn" href="#" target="_blank">
+      Continue to submit your details →
+    </a>
+
+    <div class="track-notice" id="track-notice">
+      <div class="tn-icon">📍</div>
+      <div class="tn-text">You can check your application's status anytime — go to
+        <a href="track-application.html" target="_blank" id="track-notice-link">Track Application</a>
+        and enter your reference plus the phone/email you used at checkout.
+      </div>
+    </div>
+
+    <div class="ref-details-card">
+      <div class="ref-details-title">Application summary</div>
+      <div class="ref-detail-row">
+        <span class="ref-detail-label">Name</span>
+        <span class="ref-detail-value" id="display-name">—</span>
+      </div>
+      <div class="ref-detail-row">
+        <span class="ref-detail-label">Phone</span>
+        <span class="ref-detail-value" id="display-phone">—</span>
+      </div>
+      <div class="ref-detail-row">
+        <span class="ref-detail-label">Category</span>
+        <span class="ref-detail-value" id="display-category">—</span>
+      </div>
+      <div class="ref-detail-row">
+        <span class="ref-detail-label">Services</span>
+        <span class="ref-detail-value" id="display-services">—</span>
+      </div>
+      <div class="ref-detail-row" id="display-addons-row" style="display:none;">
+        <span class="ref-detail-label">Add-ons</span>
+        <span class="ref-detail-value" id="display-addons">—</span>
+      </div>
+
+      <div class="delivery-banner">
+        ⏱️ <span><strong>Estimated delivery:</strong> <span id="display-delivery">—</span></span>
+      </div>
+
+      <div class="total-display" id="total-display-block">
+        <span class="total-display-label" id="total-display-label">Total to pay (all fees included)</span>
+        <span class="total-display-amount" id="display-total">₦0</span>
+      </div>
+
+      <div class="quote-notice" id="quote-notice" style="display:none;">
+        💬 <span id="quote-notice-text"><strong>One or more selected services are priced based on your specific needs.</strong> Our team will reach out with a personalized quote — no payment is required here.</span>
+      </div>
+    </div>
+
+    <div class="payment-options-card" id="payment-options-card">
+      <div class="payment-options-title">How would you like to pay?</div>
+
+      <div class="payment-toggle">
+        <button class="payment-toggle-btn active" id="toggle-full" onclick="setPaymentMode('full')">
+          Pay in Full
+        </button>
+        <button class="payment-toggle-btn" id="toggle-installment" onclick="setPaymentMode('installment')">
+          Pay an Installment
+        </button>
+      </div>
+
+      <div id="installment-input-wrap" class="installment-input-wrap" style="display:none;">
+        <label class="field-label">How much would you like to pay now?</label>
+        <div class="installment-input-row">
+          <span class="installment-currency">₦</span>
+          <input type="number" id="installment-amount" class="field-input installment-input"
+                 placeholder="e.g. 20000" min="1" oninput="updatePaymentButtonAmount()">
+        </div>
+        <div class="field-hint">Your job begins once full payment is completed. The remaining balance will be requested before work starts.</div>
+      </div>
+
+      <div class="nonrefundable-note">
+        ⚠️ <strong>All payments are non-refundable.</strong> Please ensure your details are correct before paying.
+      </div>
+    </div>
+
+    <div class="disclaimer-note" style="margin-bottom: 1.25rem;">
+      <span class="d-icon">ℹ️</span>
+      <span><strong>Please note:</strong> ComplianceNG does not approve applications. We facilitate and process your application in collaboration with our vetted compliance partners. Final approval rests solely with the relevant government agency (CAC, NIS, FRSC, FIRS, FIPO, NAFDAC, or others as applicable).</span>
+    </div>
+
+    <div class="pay-section">
+      <button class="pay-now-btn" id="pay-now-btn" onclick="payWithPaystack()">
+        🔒 Pay Now — <span id="pay-btn-amount">₦0</span>
+      </button>
+
+      <div class="or-divider" id="or-divider">or</div>
+
+      <button class="whatsapp-continue-btn" id="whatsapp-continue-btn" onclick="goWhatsApp()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        <span id="whatsapp-btn-text">Chat with an agent instead</span>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script>
+// ════════════════════════════════════════════════════════════════
+// COMPLIANCENG — CENTRAL CONFIG
+// Include this FIRST on every page, before any other script.
+// Only edit this one file to update credentials across the whole site.
+// ════════════════════════════════════════════════════════════════
+
+// Bump this whenever privacy-policy.html's content materially changes —
+// recorded against every submission so we can prove which version of the
+// policy someone actually consented to.
+const PRIVACY_POLICY_VERSION = '2026-07-12';
+
+const CNG_CONFIG = {
+
+  // ── API PROXY ────────────────────────────────────────────────
+  // Airtable calls go through our own serverless function instead of
+  // hitting api.airtable.com directly — the real token lives server-side
+  // only (Vercel env vars), never in this file. See /api/airtable.js.
+  API_BASE: '/api',
+
+  // ── TABLE NAMES ───────────────────────────────────────────────
+  // Safe to expose — just table names, not credentials.
+  TABLE_AGENTS:    'Agents',
+  TABLE_APPS:      'Applications',
+  TABLE_PAYMENTS:  'Confirmed Payments',
+  TABLE_CATEGORIES: 'Categories',
+  TABLE_SERVICES:   'Services',
+  TABLE_PACKAGES:   'Addon Packages',
+  CATALOG_CACHE_TTL_MS: 60 * 60 * 1000, // 1 hour
+
+  // ── PAYSTACK ─────────────────────────────────────────────────
+  // Public keys are meant to be client-side — safe to keep here.
+  // Get from: dashboard.paystack.com → Settings → API Keys
+  PAYSTACK_KEY: 'pk_live_1b3df5e2a5de04cc89faf451ce1b88eef0d7dbc8',
+
+  // ── SITE ─────────────────────────────────────────────────────
+  SITE_URL: 'https://compliance.ng',
+  WA_NUMBER: '2347047381886',
+
+  // ── REFERRAL ─────────────────────────────────────────────────
+  REFERRAL_TTL_DAYS: 30,
+  DEFAULT_COMMISSION_RATE: 0.30,             // 30% of ComplianceNG's cut
+
+};
+
+// ── AIRTABLE HELPER ───────────────────────────────────────────────
+// Calls our own serverless proxy (/api/airtable) instead of Airtable
+// directly, so no credentials ever ship to the browser.
+async function airtableFetch(path, options = {}) {
+  const res = await fetch(`${CNG_CONFIG.API_BASE}/airtable?path=${encodeURIComponent(path)}`, {
+    method: options.method || 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(options.headers || {})
+    },
+    body: options.body
+  });
+
+  let body;
+  try { body = await res.json(); } catch(e) { body = {}; }
+
+  if (!res.ok) {
+    const msg = body?.error?.message || body?.error || `HTTP ${res.status}`;
+    throw new Error(`API ${res.status}: ${msg}`);
+  }
+
+  return body;
+}
+
+// ── QUICK CHECK ───────────────────────────────────────────────────
+(function checkConfig() {
+  if (CNG_CONFIG.PAYSTACK_KEY === 'pk_test_YOUR_KEY_HERE') {
+    console.warn(
+      '%c⚠ ComplianceNG: Paystack key not set.\nOpen the config block and paste your public key into PAYSTACK_KEY.',
+      'color:#C0392B; font-weight:bold; font-size:13px'
+    );
+  }
+})();
+
+</script>
+<script>
+// ════════════════════════════════════════════════════════════════
+// COMPLIANCENG — REFERRAL SYSTEM
+// Requires: config.js loaded before this file
+// Include on: index.html, app.html
+// ════════════════════════════════════════════════════════════════
+
+const REFERRAL_KEY    = 'cng_ref_agent';
+const REFERRAL_TS_KEY = 'cng_ref_ts';
+
+// In-memory cache per page load
+let _agentCache = {};
+
+// ── FETCH AGENT BY CODE ──────────────────────────────────────────
+async function fetchAgentByCode(code) {
+  if (_agentCache[code] !== undefined) return _agentCache[code];
+
+  try {
+    // encodeURIComponent handles special chars in filterByFormula
+    const formula = encodeURIComponent(`AND({Code}='${code}',{Status}='Active')`);
+    const data    = await airtableFetch(
+      `${CNG_CONFIG.TABLE_AGENTS}?filterByFormula=${formula}&maxRecords=1`
+    );
+
+    if (!data.records || data.records.length === 0) {
+      _agentCache[code] = null;
+      return null;
+    }
+
+    const f = data.records[0].fields;
+    _agentCache[code] = {
+      code:            f['Code'],
+      name:            f['Name'],
+      phone:           f['Phone'],
+      commission_rate: parseFloat(f['Commission Rate'] || CNG_CONFIG.DEFAULT_COMMISSION_RATE),
+    };
+    return _agentCache[code];
+  } catch(e) {
+    console.warn('Referral agent lookup failed:', e.message);
+    _agentCache[code] = null;
+    return null;
+  }
+}
+
+// ── CAPTURE FROM URL ─────────────────────────────────────────────
+async function captureReferral() {
+  const params = new URLSearchParams(window.location.search);
+  const code   = (params.get('ref') || '').toUpperCase().trim();
+  if (!code) return null;
+
+  const agent = await fetchAgentByCode(code);
+  if (!agent) return null;
+
+  const ttl = (CNG_CONFIG.REFERRAL_TTL_DAYS || 30) * 24 * 60 * 60 * 1000;
+  localStorage.setItem(REFERRAL_KEY,    code);
+  localStorage.setItem(REFERRAL_TS_KEY, Date.now().toString());
+  return code;
+}
+
+// ── GET STORED CODE ──────────────────────────────────────────────
+function getStoredReferralCode() {
+  const code = localStorage.getItem(REFERRAL_KEY);
+  const ts   = parseInt(localStorage.getItem(REFERRAL_TS_KEY) || '0');
+  if (!code) return null;
+
+  const ttl = (CNG_CONFIG.REFERRAL_TTL_DAYS || 30) * 24 * 60 * 60 * 1000;
+  if (Date.now() - ts > ttl) {
+    localStorage.removeItem(REFERRAL_KEY);
+    localStorage.removeItem(REFERRAL_TS_KEY);
+    return null;
+  }
+  return code;
+}
+
+// ── REFERRAL BANNER ──────────────────────────────────────────────
+async function injectReferralBanner() {
+  const code = getStoredReferralCode();
+  if (!code) return;
+  if (document.getElementById('cng-referral-banner')) return;
+
+  const agent = await fetchAgentByCode(code);
+  if (!agent) return;
+
+  const banner = document.createElement('div');
+  banner.id = 'cng-referral-banner';
+  banner.style.cssText = `
+    position:fixed;bottom:16px;left:50%;transform:translateX(-50%);
+    z-index:9999;display:flex;align-items:center;gap:10px;
+    background:#0D5C3A;color:#fff;
+    padding:10px 18px 10px 14px;border-radius:50px;
+    box-shadow:0 4px 20px rgba(0,0,0,.25);
+    font-family:'Inter',sans-serif;font-size:13px;font-weight:500;
+    white-space:nowrap;animation:cng-slide-up .3s ease;
+  `;
+  banner.innerHTML = `
+    <style>
+      @keyframes cng-slide-up{
+        from{opacity:0;transform:translateX(-50%) translateY(16px)}
+        to{opacity:1;transform:translateX(-50%) translateY(0)}
+      }
+    </style>
+    <span style="font-size:15px">🤝</span>
+    <span>Referred by <strong style="color:#C6F135">${agent.name}</strong></span>
+    <button onclick="this.parentElement.remove()" style="
+      background:none;border:none;color:rgba(255,255,255,.5);
+      cursor:pointer;font-size:16px;padding:0 0 0 6px;line-height:1
+    ">×</button>
+  `;
+  document.body.appendChild(banner);
+  setTimeout(() => banner && banner.remove(), 6000);
+}
+
+// ── INIT ─────────────────────────────────────────────────────────
+(async function initReferral() {
+  await captureReferral();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', injectReferralBanner);
+  } else {
+    injectReferralBanner();
+  }
+})();
+
+</script>
+<script>
+// ════════════════════════════════════════════════════════════════════════
+// COMPLIANCENG — DATA MODULE
+// Services, critical capture fields, add-ons, delivery times, partner splits
+// ════════════════════════════════════════════════════════════════════════
+
+// Per-service/package profit and commission now live in the Services and
+// Addon Packages Airtable tables (Our Profit / Agent Commission) and are
+// computed authoritatively server-side by /api/checkout.js — not here.
+const DISCOUNT_MARKUP = 0.20; // "Original" price shown is current price + 20% — display only
+
+// Returns { original, discounted } — current `price` field is treated as the discounted price
+function getPricing(price) {
+  const original = Math.round(price * (1 + DISCOUNT_MARKUP));
+  return { original, discounted: price };
+}
+
+
+// ── CATALOG (Categories / Services / Add-on Packages) ─────────
+// Loaded from Airtable at runtime so the whole catalog is editable
+// from admin.html without touching this file. Cached in localStorage
+// for CNG_CONFIG.CATALOG_CACHE_TTL_MS so we don't hit Airtable on
+// every page load.
+let CATEGORIES = {};
+let catalogReady = false;
+const CATALOG_CACHE_KEY = 'cng_catalog_cache_v1';
+
+function parseLines(text) {
+  return (text || '').split('\n').map(s => s.trim()).filter(Boolean);
+}
+
+function buildCategoriesFromRecords(catRows, svcRows, pkgRows) {
+  const cats = {};
+  catRows
+    .filter(c => c['Active'] !== false)
+    .sort((a, b) => Number(a['Sort Order'] || 0) - Number(b['Sort Order'] || 0))
+    .forEach(c => {
+      const key = c['Category Key'];
+      if (!key) return;
+      cats[key] = {
+        key,
+        label: c['Label'] || key,
+        icon: c['Icon'] || '📁',
+        desc: c['Description'] || '',
+        tags: parseLines((c['Highlight Tags'] || '').replace(/,/g, '\n')),
+        prefix: c['Prefix'] || 'GEN',
+        sortOrder: Number(c['Sort Order'] || 0),
+        partner: { name: c['Partner Name'] || '', id: c['Partner ID'] || '' },
+        services: [],
+        addonPackages: [],
+      };
+    });
+
+  svcRows
+    .filter(s => s['Active'] !== false)
+    .sort((a, b) => Number(a['Sort Order'] || 0) - Number(b['Sort Order'] || 0))
+    .forEach(s => {
+      const cat = cats[s['Category']];
+      if (!cat) return; // orphaned service (category missing/inactive) — skip
+      cat.services.push({
+        id: s['Service ID'],
+        name: s['Name'] || '—',
+        price: Number(s['Price'] || 0),
+        priceOnRequest: !!s['Price On Request'],
+        priceNote: s['Price Note'] || '',
+        desc: s['Description'] || '',
+        delivery: s['Delivery Estimate'] || '',
+        includes: parseLines(s['Includes']),
+        criticalField: (s['Critical Field Label'] || '') ? {
+          label: s['Critical Field Label'] || '',
+          placeholder: s['Critical Field Placeholder'] || '',
+          hint: s['Critical Field Hint'] || '',
+        } : null,
+        addons: [], // per-service addons aren't used — bundles are handled via addonPackages
+      });
+    });
+
+  pkgRows
+    .filter(p => p['Active'] !== false)
+    .sort((a, b) => Number(a['Sort Order'] || 0) - Number(b['Sort Order'] || 0))
+    .forEach(p => {
+      const cat = cats[p['Category']];
+      if (!cat) return;
+      cat.addonPackages.push({
+        id: p['Package ID'],
+        name: p['Name'] || '—',
+        tagline: p['Tagline'] || '',
+        price: Number(p['Price'] || 0),
+        originalItemsValue: Number(p['Original Items Value'] || 0),
+        items: parseLines(p['Items']),
+      });
+    });
+
+  return cats;
+}
+
+async function loadCatalog() {
+  // Try cache first
+  try {
+    const cached = JSON.parse(localStorage.getItem(CATALOG_CACHE_KEY) || 'null');
+    if (cached && cached.ts && (Date.now() - cached.ts) < CNG_CONFIG.CATALOG_CACHE_TTL_MS && cached.categories) {
+      CATEGORIES = cached.categories;
+      catalogReady = true;
+      return true;
+    }
+  } catch(e) { /* corrupted cache — ignore and refetch */ }
+
+  try {
+    const [c, s, p] = await Promise.all([
+      airtableFetch(`${CNG_CONFIG.TABLE_CATEGORIES}?sort[0][field]=Sort Order&sort[0][direction]=asc&maxRecords=100`),
+      airtableFetch(`${CNG_CONFIG.TABLE_SERVICES}?sort[0][field]=Sort Order&sort[0][direction]=asc&maxRecords=500`),
+      airtableFetch(`${encodeURIComponent(CNG_CONFIG.TABLE_PACKAGES)}?sort[0][field]=Sort Order&sort[0][direction]=asc&maxRecords=200`),
+    ]);
+    const catRows = (c.records || []).map(r => r.fields);
+    const svcRows = (s.records || []).map(r => r.fields);
+    const pkgRows = (p.records || []).map(r => r.fields);
+
+    CATEGORIES = buildCategoriesFromRecords(catRows, svcRows, pkgRows);
+    catalogReady = true;
+
+    try {
+      localStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify({ ts: Date.now(), categories: CATEGORIES }));
+    } catch(e) { /* storage full/unavailable — fine, just won't cache */ }
+
+    return true;
+  } catch(e) {
+    console.error('Catalog load failed:', e.message);
+    return false;
+  }
+}
+
+
+</script>
+<script>
+// ════════════════════════════════════════════════════════════════════════
+// COMPLIANCENG — APP LOGIC
+// ════════════════════════════════════════════════════════════════════════
+
+// ── STATE ────────────────────────────────────────────────────────────────
+let currentCategory = 'vehicle';
+let selectedServices = [];   // [{id, name, price, delivery, criticalField, addons}]
+let selectedAddons = [];     // [{id, name, price, serviceId, serviceName}]
+let appData = {};
+let paymentMade = false;
+
+// ── PAGE NAVIGATION ──────────────────────────────────────────────────────
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── LANDING → SERVICE PAGE ───────────────────────────────────────────────
+function renderCategoryCards() {
+  const grid = document.getElementById('category-grid');
+  if (!grid) return;
+
+  const cats = Object.values(CATEGORIES).sort((a, b) => a.sortOrder - b.sortOrder);
+
+  if (!cats.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:#6B7068">
+      <div style="font-size:28px;margin-bottom:10px">😕</div>No services available right now. Please check back shortly.
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = cats.map(cat => `
+    <div class="category-card" onclick="showServicePage('${cat.key}')">
+      <div class="cat-icon">${cat.icon}</div>
+      <div class="cat-title">${cat.label}</div>
+      <div class="cat-desc">${cat.desc}</div>
+      ${cat.tags.length ? `
+        <div class="cat-services">
+          ${cat.tags.map(t => `<span class="cat-tag">${t}</span>`).join('')}
+        </div>` : ''}
+      <div class="cat-arrow">Start here <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </div>
+  `).join('');
+}
+
+function showServicePage(category) {
+  currentCategory = category;
+  selectedServices = [];
+  selectedAddons = [];
+
+  const cat = CATEGORIES[category];
+  document.getElementById('service-category-label').textContent = cat.label;
+
+  const list = document.getElementById('services-list');
+  list.innerHTML = cat.services.map(svc => {
+    const includesHtml = svc.includes && svc.includes.length
+      ? `<div class="service-item-includes">${svc.includes.map(i => `<span class="includes-pill">${i}</span>`).join('')}</div>`
+      : '';
+
+    let priceBlockHtml;
+    if (svc.priceOnRequest) {
+      priceBlockHtml = `
+        <div class="service-item-price-block">
+          <div class="price-on-request">Price on request</div>
+        </div>`;
+    } else {
+      const pricing = getPricing(svc.price);
+      const priceNoteHtml = svc.priceNote ? `<div class="price-note">${svc.priceNote}</div>` : '';
+      priceBlockHtml = `
+        <div class="service-item-price-block">
+          <div class="price-original">₦${pricing.original.toLocaleString()}</div>
+          <div class="service-item-price">₦${pricing.discounted.toLocaleString()}</div>
+          ${priceNoteHtml}
+        </div>`;
+    }
+
+    return `
+    <label class="service-item">
+      <input type="radio" name="service-select" value="${svc.id}" onchange="updateSelection()">
+      <div class="service-item-body">
+        <div class="service-item-name">${svc.name}</div>
+        <div class="service-item-desc">${svc.desc}</div>
+        <div class="service-item-delivery">⏱️ ${svc.delivery}</div>
+        ${includesHtml}
+      </div>
+      ${priceBlockHtml}
+    </label>
+  `}).join('');
+
+  // Delivery note banner (e.g. "Free delivery within Lagos & Abuja")
+  const existingNote = document.getElementById('category-delivery-note');
+  if (existingNote) existingNote.remove();
+  if (cat.deliveryNote) {
+    const note = document.createElement('div');
+    note.id = 'category-delivery-note';
+    note.className = 'delivery-note-banner';
+    note.innerHTML = `🚚 ${cat.deliveryNote}`;
+    list.parentNode.insertBefore(note, list);
+  }
+
+  updateSelection();
+  showPage('services');
+}
+
+// ── SELECTION UPDATES ────────────────────────────────────────────────────
+function updateSelection() {
+  const checked = document.querySelectorAll('#services-list input:checked');
+  const cat = CATEGORIES[currentCategory];
+
+  selectedServices = Array.from(checked).map(cb => {
+    return cat.services.find(s => s.id === cb.value);
+  });
+
+  const total = selectedServices.reduce((s, sv) => s + (sv.priceOnRequest ? 0 : sv.price), 0);
+  const count = selectedServices.length;
+  const hasPriceOnRequest = selectedServices.some(sv => sv.priceOnRequest);
+
+  document.getElementById('footer-total').textContent =
+    hasPriceOnRequest ? '₦' + total.toLocaleString() + '+' : '₦' + total.toLocaleString();
+  document.getElementById('footer-count').textContent =
+    count === 0 ? 'No service selected' : '1 service selected';
+
+  document.getElementById('continue-to-contact').disabled = count === 0;
+}
+
+
+// ── SERVICE → CONTACT PAGE ───────────────────────────────────────────────
+function showContactPage() {
+  if (selectedServices.length === 0) return;
+  selectedAddons = [];
+
+  const total = selectedServices.reduce((s, sv) => s + (sv.priceOnRequest ? 0 : sv.price), 0);
+
+  document.getElementById('contact-service-tags').innerHTML =
+    selectedServices.map(s => `<span class="summary-tag">${s.name}</span>`).join('');
+  document.getElementById('contact-total').textContent = '₦' + total.toLocaleString();
+
+  buildCriticalFields();
+  buildAddonFields();
+  updateContactTotal();
+
+  showPage('contact');
+}
+
+// ── CRITICAL FIELDS (one per selected service) ──────────────────────────
+function buildCriticalFields() {
+  const container = document.getElementById('critical-fields-container');
+
+  container.innerHTML = selectedServices.filter(svc => svc.criticalField).map((svc, i) => `
+    <div class="critical-field-card" style="margin-bottom: 0.75rem;">
+      <div class="critical-field-flag">📋 ${svc.name}</div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label class="field-label">${svc.criticalField.label}</label>
+        <input class="field-input" type="text" id="critical_${svc.id}"
+               placeholder="${svc.criticalField.placeholder}">
+        <div class="field-hint">${svc.criticalField.hint}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function collectCriticalFieldData() {
+  const data = {};
+  selectedServices.forEach(svc => {
+    const el = document.getElementById('critical_' + svc.id);
+    data[svc.name] = el ? el.value.trim() : '';
+  });
+  return data;
+}
+
+// ── ADD-ONS (per-service extras + category-level packages) ──────────────
+function buildAddonFields() {
+  const container = document.getElementById('addons-container');
+  const cat = CATEGORIES[currentCategory];
+  let html = '';
+  let hasAny = false;
+
+  // Per-service addons (small, specific extras — e.g. notarization, apostille)
+  selectedServices.forEach(svc => {
+    if (!svc.addons || svc.addons.length === 0) return;
+    hasAny = true;
+    html += `<div class="addon-service-label">${svc.name}</div>`;
+    svc.addons.forEach(addon => {
+      html += `
+        <label class="addon-item">
+          <div class="addon-left">
+            <input type="checkbox" value="${addon.id}" data-price="${addon.price}"
+                   data-name="${addon.name}" data-service-id="${svc.id}"
+                   data-service-name="${svc.name}" data-kind="addon"
+                   onchange="updateContactTotal()">
+            <div class="addon-name">${addon.name}</div>
+          </div>
+          <div class="addon-price">+₦${addon.price.toLocaleString()}</div>
+        </label>
+      `;
+    });
+  });
+
+  // Category-level packages (bundled add-ons, single-select)
+  if (cat.addonPackages && cat.addonPackages.length > 0) {
+    hasAny = true;
+    html += `<div class="addon-service-label">Optional bundles for your application</div>`;
+    html += `<div class="package-grid">`;
+    html += `
+      <label class="package-card package-card-none">
+        <input type="radio" name="addon_package" value="" checked onchange="updateContactTotal()">
+        <div class="package-card-body">
+          <div class="package-card-name">No bundle</div>
+          <div class="package-card-tagline">Just the service(s) selected above</div>
+        </div>
+      </label>
+    `;
+    cat.addonPackages.forEach(pkg => {
+      const savings = pkg.originalItemsValue - pkg.price;
+      html += `
+        <label class="package-card">
+          <input type="radio" name="addon_package" value="${pkg.id}" data-price="${pkg.price}" data-name="${pkg.name}" onchange="updateContactTotal()">
+          <div class="package-card-body">
+            <div class="package-card-top">
+              <div class="package-card-name">${pkg.name}</div>
+              <div class="package-card-price">₦${pkg.price.toLocaleString()}</div>
+            </div>
+            <div class="package-card-tagline">${pkg.tagline}</div>
+            <div class="package-card-checklist">${pkg.items.map(i => `<div class="package-check-item">✓ ${i}</div>`).join('')}</div>
+            ${savings > 0 ? `<div class="package-card-savings">Save ₦${savings.toLocaleString()} vs buying separately</div>` : ''}
+          </div>
+        </label>
+      `;
+    });
+    html += `</div>`;
+  }
+
+  container.innerHTML = hasAny ? html : '<div class="no-addons-msg">No add-ons available for your selected services.</div>';
+}
+
+function updateContactTotal() {
+  // Per-service addon checkboxes
+  const checkedAddons = document.querySelectorAll('#addons-container input[data-kind="addon"]:checked');
+  selectedAddons = Array.from(checkedAddons).map(cb => ({
+    id: cb.value,
+    name: cb.dataset.name,
+    price: parseInt(cb.dataset.price),
+    serviceId: cb.dataset.serviceId,
+    serviceName: cb.dataset.serviceName
+  }));
+
+  // Selected package (radio — at most one)
+  const checkedPackage = document.querySelector('input[name="addon_package"]:checked');
+  if (checkedPackage && checkedPackage.value) {
+    selectedAddons.push({
+      id: checkedPackage.value,
+      name: checkedPackage.dataset.name,
+      price: parseInt(checkedPackage.dataset.price),
+      serviceId: 'package',
+      serviceName: 'Add-on Package'
+    });
+  }
+
+  const serviceTotal = selectedServices.reduce((s, sv) => s + (sv.priceOnRequest ? 0 : sv.price), 0);
+  const addonTotal = selectedAddons.reduce((s, a) => s + a.price, 0);
+  const total = serviceTotal + addonTotal;
+
+  document.getElementById('contact-total').textContent = '₦' + total.toLocaleString();
+}
+
+
+// ── DELIVERY TIME (longest of all selected services) ────────────────────
+function getCombinedDelivery() {
+  if (selectedServices.length === 1) return selectedServices[0].delivery;
+  return selectedServices.map(s => `${s.name}: ${s.delivery}`).join(' · ');
+}
+
+// ── VALIDATE & GENERATE REFERENCE ────────────────────────────────────────
+async function generateReference() {
+  const name  = document.getElementById('inp-name').value.trim();
+  const phone = document.getElementById('inp-phone').value.trim();
+  const email = document.getElementById('inp-email').value.trim();
+
+  let valid = true;
+  const showErr = (id, show) => document.getElementById(id).classList.toggle('show', show);
+
+  if (!name) { showErr('err-name', true); valid = false; } else showErr('err-name', false);
+  if (!phone || phone.length < 8) { showErr('err-phone', true); valid = false; } else showErr('err-phone', false);
+
+  const emailRx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!email || !emailRx.test(email)) { showErr('err-email', true); valid = false; } else showErr('err-email', false);
+
+  if (!valid) return;
+
+  if (!document.getElementById('consent-checkbox').checked) {
+    alert('Please agree to the Privacy Policy to continue.');
+    return;
+  }
+
+  // Reset payment mode to default for fresh applications
+  paymentMode = 'full';
+
+  const btn = document.getElementById('generate-ref-btn');
+  btn.textContent = 'Generating...';
+  btn.disabled = true;
+
+  const cat = CATEGORIES[currentCategory];
+  const criticalData = collectCriticalFieldData();
+  const referralCode = getStoredReferralCode() || '';
+
+  let serverResult;
+  try {
+    const res = await fetch(`${CNG_CONFIG.API_BASE}/checkout`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        stage: 'lead',
+        categoryKey: currentCategory,
+        serviceIds: selectedServices.map(s => s.id),
+        packageIds: selectedAddons.map(a => a.id),
+        criticalData, name, phone, email, referralCode,
+        consentGiven: true,
+        privacyPolicyVersion: PRIVACY_POLICY_VERSION,
+      })
+    });
+    serverResult = await res.json();
+    if (!res.ok) throw new Error(serverResult.error || 'Could not submit your application');
+  } catch (e) {
+    alert(e.message);
+    btn.textContent = 'Proceed →';
+    btn.disabled = false;
+    return;
+  }
+
+  const refNumber   = serverResult.reference;
+  const total       = serverResult.grandTotal;
+  const hasQuoteOnly = serverResult.hasPriceOnRequest;
+  const isMixed      = serverResult.isMixed;
+  const isFullyQuoteOnly = hasQuoteOnly && !isMixed;
+  const quoteServices = serverResult.quoteServiceNames || [];
+  const delivery = serverResult.delivery || getCombinedDelivery();
+
+  appData = {
+    reference: refNumber,
+    category: cat.label,
+    services: selectedServices.map(s => s.name).join(', '),
+    addons: selectedAddons.map(a => a.name).join(', ') || 'None',
+    delivery_estimate: delivery,
+    service_total: serverResult.serviceTotal,
+    addon_total: serverResult.addonTotal,
+    total: total,
+    has_price_on_request: hasQuoteOnly,
+    is_mixed_pricing: isMixed,
+    quote_services: quoteServices.join(', ') || 'None',
+    name, phone, email,
+  };
+
+  localStorage.setItem('complianceng_ref', refNumber);
+  localStorage.setItem('complianceng_data', JSON.stringify(appData));
+
+  // Populate reference page
+  document.getElementById('display-ref').textContent = refNumber;
+  document.getElementById('display-name').textContent = name;
+  document.getElementById('display-phone').textContent = phone;
+  document.getElementById('display-category').textContent = cat.label;
+  document.getElementById('display-services').textContent = selectedServices.map(s => s.name).join(' · ');
+
+  if (selectedAddons.length > 0) {
+    document.getElementById('display-addons-row').style.display = 'flex';
+    document.getElementById('display-addons').textContent = selectedAddons.map(a => a.name).join(' · ');
+  } else {
+    document.getElementById('display-addons-row').style.display = 'none';
+  }
+
+  document.getElementById('display-delivery').textContent = delivery;
+
+  // ── Toggle payment UI based on pricing state (priced / quote-only / mixed) ──
+  const paymentOptionsCard = document.getElementById('payment-options-card');
+  const totalDisplayBlock = document.getElementById('total-display-block');
+  const totalDisplayLabel = document.getElementById('total-display-label');
+  const quoteNotice = document.getElementById('quote-notice');
+  const quoteNoticeText = document.getElementById('quote-notice-text');
+  const payNowBtn = document.getElementById('pay-now-btn');
+  const orDivider = document.getElementById('or-divider');
+  const whatsappBtnText = document.getElementById('whatsapp-btn-text');
+
+  if (isFullyQuoteOnly) {
+    // No priced items at all — hide payment entirely, WhatsApp only
+    if (paymentOptionsCard) paymentOptionsCard.style.display = 'none';
+    if (totalDisplayBlock) totalDisplayBlock.style.display = 'none';
+    if (quoteNotice) {
+      quoteNotice.style.display = 'flex';
+      quoteNoticeText.innerHTML = '<strong>Your selected service(s) are priced based on your specific needs.</strong> Our team will reach out with a personalized quote — no payment is required here.';
+    }
+    if (payNowBtn) payNowBtn.style.display = 'none';
+    if (orDivider) orDivider.style.display = 'none';
+    if (whatsappBtnText) whatsappBtnText.textContent = 'Continue with an agent';
+
+  } else if (isMixed) {
+    // Some priced, some quote-only — show both: pay for priced portion, agent for the rest
+    if (paymentOptionsCard) paymentOptionsCard.style.display = '';
+    if (totalDisplayBlock) totalDisplayBlock.style.display = '';
+    if (totalDisplayLabel) totalDisplayLabel.textContent = 'Total to pay now (priced items only)';
+    if (quoteNotice) {
+      quoteNotice.style.display = 'flex';
+      const quoteNames = quoteServices.join(', ');
+      quoteNoticeText.innerHTML = `<strong>${quoteServices.length} of your selected services need a custom quote:</strong> ${quoteNames}. Pay for the priced items below, and our team will follow up separately with a quote for the rest.`;
+    }
+    if (payNowBtn) payNowBtn.style.display = '';
+    if (orDivider) orDivider.style.display = '';
+    if (whatsappBtnText) whatsappBtnText.textContent = 'Continue with an agent for the rest';
+
+    document.getElementById('display-total').textContent = '₦' + total.toLocaleString();
+    document.getElementById('pay-btn-amount').textContent = '₦' + total.toLocaleString();
+
+  } else {
+    // Fully priced — standard flow
+    if (paymentOptionsCard) paymentOptionsCard.style.display = '';
+    if (totalDisplayBlock) totalDisplayBlock.style.display = '';
+    if (totalDisplayLabel) totalDisplayLabel.textContent = 'Total to pay (all fees included)';
+    if (quoteNotice) quoteNotice.style.display = 'none';
+    if (payNowBtn) payNowBtn.style.display = '';
+    if (orDivider) orDivider.style.display = '';
+    if (whatsappBtnText) whatsappBtnText.textContent = 'Chat with an agent instead';
+
+    document.getElementById('display-total').textContent = '₦' + total.toLocaleString();
+    document.getElementById('pay-btn-amount').textContent = '₦' + total.toLocaleString();
+  }
+
+  btn.textContent = 'Proceed →';
+  btn.disabled = false;
+
+  // Reset payment toggle UI to default state
+  const toggleFullEl = document.getElementById('toggle-full');
+  const toggleInstallmentEl = document.getElementById('toggle-installment');
+  const installmentWrapEl = document.getElementById('installment-input-wrap');
+  if (toggleFullEl) toggleFullEl.classList.add('active');
+  if (toggleInstallmentEl) toggleInstallmentEl.classList.remove('active');
+  if (installmentWrapEl) installmentWrapEl.style.display = 'none';
+
+  // Reset post-payment UI back to hidden for a fresh application
+  const successBanner = document.getElementById('payment-success-banner');
+  const trackNotice = document.getElementById('track-notice');
+  const continueBtn = document.getElementById('continue-details-btn');
+  if (successBanner) successBanner.classList.remove('show');
+  if (trackNotice) trackNotice.classList.remove('show');
+  if (continueBtn) continueBtn.classList.remove('show');
+
+  showPage('reference');
+}
+
+// ── PAYMENT MODE (Full vs Installment) ───────────────────────────────────
+let paymentMode = 'full'; // 'full' or 'installment'
+
+function setPaymentMode(mode) {
+  paymentMode = mode;
+  document.getElementById('toggle-full').classList.toggle('active', mode === 'full');
+  document.getElementById('toggle-installment').classList.toggle('active', mode === 'installment');
+  document.getElementById('installment-input-wrap').style.display = mode === 'installment' ? 'block' : 'none';
+  updatePaymentButtonAmount();
+}
+
+function getPaymentAmount() {
+  if (paymentMode === 'full') return appData.total;
+  const val = parseInt(document.getElementById('installment-amount').value) || 0;
+  return val;
+}
+
+function updatePaymentButtonAmount() {
+  const amount = getPaymentAmount();
+  document.getElementById('pay-btn-amount').textContent = '₦' + amount.toLocaleString();
+}
+
+// ── PAYSTACK PAYMENT ──────────────────────────────────────────────────────
+function payWithPaystack() {
+  if (appData.has_price_on_request && !appData.is_mixed_pricing) {
+    alert('Your selected service(s) require a custom quote. Please continue with an agent on WhatsApp instead.');
+    return;
+  }
+
+  const amount = getPaymentAmount();
+
+  if (paymentMode === 'installment' && (!amount || amount <= 0)) {
+    alert('Please enter how much you would like to pay now.');
+    return;
+  }
+
+  const btn = document.getElementById('pay-now-btn');
+  btn.disabled = true;
+  btn.innerHTML = 'Opening payment window...';
+
+  appData.payment_mode = paymentMode;
+  appData.amount_paid_now = amount;
+  appData.balance_remaining = appData.total - amount;
+
+  // IMPORTANT: Paystack references must be unique PER PAYMENT ATTEMPT, not
+  // per order. Reusing appData.reference (the application's reference,
+  // shown to the customer and stored in Airtable) as the Paystack ref meant
+  // that retrying, or switching between Full/Installment and paying again,
+  // could cause Paystack to reload/settle against an earlier initialization
+  // — charging or confirming a different amount than the one currently
+  // shown, which then fails the server-side amount check. The application
+  // reference is still recorded separately below and in Airtable via
+  // 'reference' / 'Payment Reference' — this only changes what's sent to
+  // Paystack itself.
+  const paystackRef = `${appData.reference}-${Date.now()}`;
+
+  const handler = PaystackPop.setup({
+    key: CNG_CONFIG.PAYSTACK_KEY,
+    email: appData.email,
+    amount: amount * 100, // Paystack expects kobo
+    currency: 'NGN',
+    ref: paystackRef,
+    metadata: {
+      custom_fields: [
+        { display_name: "Reference", variable_name: "reference", value: appData.reference },
+        { display_name: "Services", variable_name: "services", value: appData.services },
+        { display_name: "Phone", variable_name: "phone", value: appData.phone },
+        { display_name: "Payment Mode", variable_name: "payment_mode", value: paymentMode }
+      ]
+    },
+    callback: function(response) {
+      onPaymentSuccess(response);
+    },
+    onClose: function() {
+      btn.disabled = false;
+      btn.innerHTML = '🔒 Pay Now — <span id="pay-btn-amount">₦' + amount.toLocaleString() + '</span>';
+    }
+  });
+
+  handler.openIframe();
+}
+
+async function onPaymentSuccess(response) {
+  const btn = document.getElementById('pay-now-btn');
+  btn.innerHTML = 'Confirming payment...';
+
+  // Server verifies this payment actually happened (via Paystack's own API)
+  // before writing anything — the browser's callback firing is not proof
+  // of payment on its own, so nothing is trusted here except the reference
+  // to look up.
+  let result;
+  try {
+    const res = await fetch(`${CNG_CONFIG.API_BASE}/checkout`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        stage: 'payment',
+        categoryKey: currentCategory,
+        serviceIds: selectedServices.map(s => s.id),
+        packageIds: selectedAddons.map(a => a.id),
+        criticalData: collectCriticalFieldData(),
+        name: appData.name, phone: appData.phone, email: appData.email,
+        referralCode: getStoredReferralCode() || '',
+        reference: appData.reference,
+        paymentReference: response.reference,
+        amountPaid: appData.amount_paid_now,
+        paymentMode,
+        consentGiven: true,
+        privacyPolicyVersion: PRIVACY_POLICY_VERSION,
+      })
+    });
+    result = await res.json();
+    if (!res.ok) throw new Error(result.error || 'Payment could not be confirmed');
+  } catch (e) {
+    btn.disabled = false;
+    btn.innerHTML = '🔒 Pay Now — <span id="pay-btn-amount">₦' + appData.amount_paid_now.toLocaleString() + '</span>';
+    alert('We could not confirm your payment: ' + e.message + '\n\nIf you were charged, please contact us on WhatsApp with your reference: ' + appData.reference);
+    return;
+  }
+
+  paymentMade = true;
+  appData.payment_status = result.paymentStatus;
+  appData.payment_reference = response.reference;
+  appData.payment_timestamp = new Date().toISOString();
+  appData.balance_remaining = result.balanceRemaining;
+
+  // Show the bold confirmation banner — message depends on whether this was
+  // a full payment or an installment (balance still owed).
+  const psbTitle = document.getElementById('psb-title');
+  const psbSub = document.getElementById('psb-sub');
+  if (appData.payment_status === 'Partially Paid') {
+    psbTitle.textContent = `Payment Confirmed — ₦${result.amountPaid.toLocaleString()} received`;
+    psbSub.textContent = `Remaining balance of ₦${result.balanceRemaining.toLocaleString()} is due. You can pay the rest anytime from the Track Application page below.`;
+  } else {
+    psbTitle.textContent = 'Payment Confirmed';
+    psbSub.textContent = 'Your application is now being assigned to our expert partner.';
+  }
+  const successBannerEl = document.getElementById('payment-success-banner');
+  successBannerEl.classList.add('show');
+  successBannerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  // Point the "track your application" notice at this specific reference so
+  // the customer doesn't have to retype it, and show it now that there's
+  // something worth tracking.
+  const trackLink = document.getElementById('track-notice-link');
+  trackLink.href = `track-application.html?ref=${encodeURIComponent(appData.reference)}`;
+  document.getElementById('track-notice').classList.add('show');
+
+  // Send every customer on to data-capture.html regardless of which service
+  // they paid for — it does its own check of whether that service has a
+  // details form yet, and falls back to a WhatsApp hand-off itself if not.
+  // So this button doesn't need any category/service logic here at all.
+  const continueBtn = document.getElementById('continue-details-btn');
+  continueBtn.href = `data-capture.html?ref=${encodeURIComponent(appData.reference)}&email=${encodeURIComponent(appData.email || '')}`;
+  continueBtn.classList.add('show');
+
+  // Hide the "How would you like to pay?" box (and its full/installment
+  // toggle, WhatsApp fallback, and divider) now that payment has been made —
+  // leaving it visible after a successful payment was confusing customers
+  // into thinking they still needed to choose a payment method.
+  document.getElementById('payment-options-card').style.display = 'none';
+  const orDivider = document.getElementById('or-divider');
+  if (orDivider) orDivider.style.display = 'none';
+  const whatsappBtn = document.getElementById('whatsapp-continue-btn');
+  if (whatsappBtn) whatsappBtn.style.display = 'none';
+
+  // Update pay button (kept visible as a persistent confirmation marker)
+  btn.innerHTML = '✅ Payment Confirmed';
+  btn.disabled = true;
+  btn.style.background = '#0D5C3A';
+
+  localStorage.setItem('complianceng_data', JSON.stringify(appData));
+}
+
+// ── WHATSAPP REDIRECT (fallback / alternative to payment) ───────────────
+function goWhatsApp() {
+  const d = appData;
+  const serviceLines = selectedServices.map(s =>
+    s.priceOnRequest
+      ? `  • ${s.name} — Price on request`
+      : `  • ${s.name} — ₦${s.price.toLocaleString()}`
+  ).join('\n');
+  const addonLines = selectedAddons.length
+    ? '\n\n*Add-ons:*\n' + selectedAddons.map(a => `  • ${a.name} — ₦${a.price.toLocaleString()}`).join('\n')
+    : '';
+
+  let totalLine;
+  let introLine;
+
+  if (d.is_mixed_pricing) {
+    const paidNote = paymentMade ? ' — already paid via Paystack' : ' (not yet paid)';
+    totalLine = `*Priced items total:* ₦${d.total.toLocaleString()}${paidNote}\n*Still need a quote:* ${d.quote_services}`;
+    introLine = `I just submitted an application. Some items were paid for, and I'd like a quote for the rest.`;
+  } else if (d.has_price_on_request) {
+    totalLine = `*Total:* Price on request — awaiting your quote`;
+    introLine = `I just submitted an application and would like to continue with an agent.`;
+  } else {
+    totalLine = `*Total:* ₦${d.total.toLocaleString()} (all fees included)`;
+    introLine = `I just submitted an application and would like to continue with an agent.`;
+  }
+
+  const msg =
+    `Hello ComplianceNG 👋\n\n` +
+    `${introLine}\n\n` +
+    `*Reference Number:* ${d.reference}\n` +
+    `*Category:* ${d.category}\n\n` +
+    `*Services Requested:*\n${serviceLines}${addonLines}\n\n` +
+    `*Estimated Delivery:* ${d.delivery_estimate}\n` +
+    `${totalLine}\n\n` +
+    `*Name:* ${d.name}\n` +
+    `*Phone:* ${d.phone}\n\n` +
+    `Please confirm receipt and let me know the next steps. Thank you!`;
+
+  const WHATSAPP_NUMBER = '2347047381886'; // ComplianceNG WhatsApp
+  window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────
+// Loads the catalog (categories/services/packages) from Airtable, renders
+// the landing page category cards, then honors ?category=business style
+// deep links from the marketing site once the catalog is ready.
+async function initApp() {
+  const ok = await loadCatalog();
+
+  if (!ok) {
+    const grid = document.getElementById('category-grid');
+    if (grid) {
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:#6B7068">
+        <div style="font-size:28px;margin-bottom:10px">⚠️</div>
+        Couldn't load services right now.
+        <div style="margin-top:12px">
+          <button onclick="initApp()" style="padding:10px 20px;background:#0D5C3A;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-family:inherit">Try again</button>
+        </div>
+      </div>`;
+    }
+    return;
+  }
+
+  renderCategoryCards();
+
+  // Supports app.html?category=business (or travel/vehicle/personal/etc.)
+  // so "Start here" buttons on the marketing site jump straight to
+  // the service selection page for that category.
+  const params = new URLSearchParams(window.location.search);
+  const category = params.get('category');
+  if (category && CATEGORIES[category]) {
+    showServicePage(category);
+  }
+}
+initApp();
+
+
+</script>
+</body>
+</html>
